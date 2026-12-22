@@ -171,3 +171,54 @@ bin/rails db:migrate
 # start the server
 bin/rails server
 ```
+
+---
+
+## ✅ Continuous integration
+
+Every pull request and every push to `main` runs [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
+Run the same gates locally before pushing:
+
+```bash
+bin/ci
+```
+
+| Job | What it checks |
+|---|---|
+| Lint Ruby | RuboCop (rails-omakase) and `zeitwerk:check`, so production eager loading cannot break |
+| Lint workflows and Dockerfile | actionlint on the workflows, hadolint on the `Dockerfile` |
+| Scan Ruby | Brakeman (fails on any warning) and bundler-audit for gems with known CVEs |
+| Scan JavaScript | `bin/importmap audit` |
+| Scan for leaked secrets | Gitleaks over the whole git history (false positives go in `.gitleaksignore`, with the reason) |
+| Review new dependencies | Blocks pull requests that add a vulnerable dependency or a GPL/AGPL license |
+| Check migrations | `db/schema.rb` matches the migrations, and the migrations a pull request adds roll back cleanly |
+| Unit and integration tests | `bin/rails test`, with a SimpleCov coverage report in the job summary and artifacts |
+| System tests | `bin/rails test:system` in headless Chrome, with screenshots of failures |
+| Build and scan the Docker image | Builds the production image, boots it against PostgreSQL until `/up` answers, then Trivy fails on fixable HIGH/CRITICAL vulnerabilities |
+| CI passed | Passes only when every job above passed: the one check to require in branch protection |
+
+Two more workflows feed the repository's **Security** tab: [CodeQL](.github/workflows/codeql.yml)
+(Ruby, JavaScript and the workflows themselves, on every pull request and weekly) and
+[OpenSSF Scorecard](.github/workflows/scorecard.yml). Dependabot opens grouped update pull requests
+every Monday for gems, GitHub Actions and the Docker base image. Every third-party action is pinned
+to a commit SHA, and Dependabot keeps the pins current.
+
+## 🚢 Continuous delivery
+
+When CI passes on `main`, [`.github/workflows/cd.yml`](.github/workflows/cd.yml) builds the image
+from that exact commit and pushes it to `ghcr.io/thiagohrcosta/iron_cars_shop`, tagged with the
+commit SHA and `latest`, with an SBOM and a signed build provenance attestation.
+
+Deploying with Kamal stays off until you configure it. In **Settings → Environments**, create a
+`production` environment (add required reviewers if every deploy should wait for approval), then set:
+
+| Kind | Name | Value |
+|---|---|---|
+| Variable | `KAMAL_DEPLOY_ENABLED` | `true` |
+| Variable | `KAMAL_WEB_HOST` | The server's IP or hostname |
+| Variable | `KAMAL_PROXY_HOST` | The public domain, e.g. `ironcars.example.com` |
+| Secret | `KAMAL_SSH_PRIVATE_KEY` | A private key whose public half is in the server's `authorized_keys` |
+| Secret | `RAILS_MASTER_KEY` | The contents of `config/master.key` |
+
+The deploy job then runs `bin/kamal deploy --skip-push --version <sha>`: production runs the very
+image CI verified, never a rebuild. To roll back, run `bin/kamal rollback <previous-sha>`.
