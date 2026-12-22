@@ -49,7 +49,6 @@ class Negotiation::PayableTest < ActiveSupport::TestCase
 
       assert_raises(Negotiation::InvalidTransition) { @negotiation.start_payment!(by: @negotiation.buyer, **@urls) }
       assert first.reload.paid?
-      assert @negotiation.paid?
       assert_equal 1, kinko.created.size
     end
   end

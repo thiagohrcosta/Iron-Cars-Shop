@@ -11,10 +11,6 @@ module Negotiation::Payable
     payments.order(:created_at).last
   end
 
-  def paid?
-    payments.paid.exists?
-  end
-
   # Returns the buyer's charged payment: the pending one, or a new one when
   # there is none or Kinko says the last one expired or was canceled.
   def start_payment!(by:, success_url:, cancel_url:)
