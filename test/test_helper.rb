@@ -3,6 +3,7 @@ require_relative "../config/environment"
 require "rails/test_help"
 require "minitest/mock"
 require_relative "test_helpers/records_test_helper"
+require_relative "test_helpers/kinko_test_helper"
 
 module ActiveSupport
   class TestCase
@@ -13,6 +14,7 @@ module ActiveSupport
     fixtures :all
 
     include RecordsTestHelper
+    include KinkoTestHelper
 
     # Add more helper methods to be used by all tests here...
   end

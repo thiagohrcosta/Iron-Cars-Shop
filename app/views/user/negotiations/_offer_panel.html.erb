@@ -71,4 +71,8 @@
       <p>The maximum number of offers has been reached.</p>
     </div>
   <% end %>
+
+  <% if negotiation.accepted? %>
+    <%= render "user/negotiations/payment_panel", negotiation: negotiation, current_user_id: current_user_id %>
+  <% end %>
 </div>

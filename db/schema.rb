@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_10_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_21_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -123,6 +123,25 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_10_120000) do
     t.index ["seller_id"], name: "index_negotiations_on_seller_id"
     t.index ["vehicle_id"], name: "index_negotiations_on_vehicle_id"
     t.index ["vehicle_listing_id"], name: "index_negotiations_on_vehicle_listing_id"
+  end
+
+  create_table "payments", force: :cascade do |t|
+    t.bigint "negotiation_id", null: false
+    t.string "status", default: "pending", null: false
+    t.bigint "amount_cents", null: false
+    t.bigint "platform_fee_cents", null: false
+    t.bigint "seller_amount_cents", null: false
+    t.string "kinko_charge_id"
+    t.string "kinko_code"
+    t.string "kinko_checkout_url"
+    t.boolean "livemode", default: false, null: false
+    t.datetime "expires_at"
+    t.datetime "paid_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["kinko_charge_id"], name: "index_payments_on_kinko_charge_id", unique: true
+    t.index ["negotiation_id"], name: "index_payments_on_negotiation_id"
+    t.index ["negotiation_id"], name: "index_payments_on_negotiation_id_open", unique: true, where: "((status)::text = ANY ((ARRAY['pending'::character varying, 'paid'::character varying])::text[]))"
   end
 
   create_table "subscriptions", force: :cascade do |t|
@@ -244,6 +263,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_10_120000) do
   add_foreign_key "negotiations", "users", column: "seller_id"
   add_foreign_key "negotiations", "vehicles"
   add_foreign_key "negotiations", "veihcle_listings", column: "vehicle_listing_id"
+  add_foreign_key "payments", "negotiations"
   add_foreign_key "subscriptions", "users"
   add_foreign_key "vehicle_features", "vehicles"
   add_foreign_key "vehicles", "car_models"
