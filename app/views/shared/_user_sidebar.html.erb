@@ -15,7 +15,7 @@
       { key: :leads, label: "Leads", path: admin_leads_path, active: current_page?(admin_leads_path), badge: nil },
       { key: :sales, label: "Sales", path: "#", active: false, badge: nil },
       { key: :analytics, label: "Analytics", path: "#", active: false, badge: nil },
-      { key: :wallet, label: "Wallet", path: "#", active: false, badge: nil },
+      { key: :wallet, label: "Payouts", path: admin_payouts_path, active: current_page?(admin_payouts_path), badge: nil },
       { key: :settings, label: "Settings", path: "#", active: false, badge: nil }
     ] %>
 
@@ -57,7 +57,7 @@
       </a>
       <a href="<%= cars_path %>" class="block px-4 py-2 rounded-lg hover:bg-slate-800 <%= 'bg-slate-800/80 font-semibold' if current_page?(cars_path) rescue false %>">Sales</a>
       <a href="<%= user_analytics_path %>" class="block px-4 py-2 rounded-lg hover:bg-slate-800 <%= 'bg-slate-800/80 font-semibold' if current_page?(user_analytics_path) rescue false %>">Analytics</a>
-      <a href="#" class="block px-4 py-2 rounded-lg hover:bg-slate-800">Settings</a>
+      <a href="<%= edit_user_kinko_account_path %>" class="block px-4 py-2 rounded-lg hover:bg-slate-800 <%= 'bg-slate-800/80 font-semibold' if current_page?(edit_user_kinko_account_path) rescue false %>">Settings</a>
     </nav>
 
     <div class="px-4 pb-6">
