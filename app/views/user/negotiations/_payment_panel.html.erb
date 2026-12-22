@@ -1,0 +1,26 @@
+<%# Rendered for both participants, also over Turbo Streams: no current_user here. %>
+<% payment = negotiation.current_payment %>
+<% buyer_view = negotiation.buyer_id == current_user_id %>
+
+<div class="payment-panel">
+  <span class="payment-panel-brand">Kinko</span>
+
+  <% if payment&.paid? %>
+    <strong>Paid with Kinko</strong>
+    <p><%= cents_to_currency(payment.amount_cents) %> received on <%= l(payment.paid_at.to_date, format: :long) %>.</p>
+    <% unless buyer_view %>
+      <p>Your share: <%= cents_to_currency(payment.seller_amount_cents) %> after the <%= Payment::PLATFORM_FEE_PERCENT %>% platform fee (<%= cents_to_currency(payment.platform_fee_cents) %>).</p>
+    <% end %>
+  <% elsif buyer_view %>
+    <strong>Pay with Kinko</strong>
+    <p>Pay <%= cents_to_currency(negotiation.price_cents) %> from your Kinko account with a payment code or a QR code.</p>
+    <% if payment&.pending? && payment.charged? && !payment.lapsed? %>
+      <%= link_to "Continue payment", user_negotiation_payment_path(negotiation), class: "payment-panel-btn" %>
+    <% else %>
+      <%= button_to "Pay with Kinko", user_negotiation_payment_path(negotiation), class: "payment-panel-btn" %>
+    <% end %>
+  <% else %>
+    <strong>Awaiting payment</strong>
+    <p>The buyer pays <%= cents_to_currency(negotiation.price_cents) %> with Kinko. Iron Cars Shop keeps a <%= Payment::PLATFORM_FEE_PERCENT %>% platform fee.</p>
+  <% end %>
+</div>

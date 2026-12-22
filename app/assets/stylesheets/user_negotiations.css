@@ -864,3 +864,182 @@
   color: #ffffff;
   background: #e3342f;
 }
+
+/* Kinko payment: panel in the negotiation sidebar and the payment page */
+.payment-panel {
+  margin-top: 0.85rem;
+  border: 1px solid #d6e2f3;
+  border-radius: 14px;
+  padding: 0.9rem;
+  background: #ffffff;
+}
+
+.payment-panel-brand,
+.payment-test-badge {
+  display: inline-block;
+  margin-bottom: 0.45rem;
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  background: #fbe4ec;
+  color: #b0315f;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.payment-panel strong {
+  display: block;
+  color: #1a3156;
+  font-weight: 900;
+}
+
+.payment-panel p {
+  color: #667a97;
+  font-size: 0.9rem;
+  margin-top: 0.35rem;
+}
+
+.payment-panel-btn,
+.payment-checkout-btn {
+  display: block;
+  width: 100%;
+  margin-top: 0.85rem;
+  border: 0;
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  background: linear-gradient(135deg, #d94a7b, #b0315f);
+  color: #ffffff;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.payment-wrap {
+  width: min(860px, calc(100% - 2rem));
+  margin: 0 auto;
+}
+
+.payment-back {
+  color: #3d5f95;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.payment-header {
+  margin: 1rem 0 1.2rem;
+}
+
+.payment-header .eyebrow {
+  color: #b0315f;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.payment-header h1 {
+  font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: #172c4d;
+}
+
+.payment-amount {
+  margin-top: 0.3rem;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #1e365f;
+}
+
+.payment-card {
+  border-radius: 20px;
+  padding: 1.5rem;
+  background: #ffffff;
+  box-shadow: 0 18px 40px rgba(23, 44, 77, 0.12);
+}
+
+.payment-pay-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.6rem;
+  align-items: start;
+}
+
+.payment-qr {
+  text-align: center;
+  color: #667a97;
+  font-size: 0.85rem;
+}
+
+.payment-qr img {
+  border: 1px solid #d6e2f3;
+  border-radius: 14px;
+  padding: 0.6rem;
+  background: #ffffff;
+}
+
+.payment-steps ol {
+  padding-left: 1.2rem;
+  list-style: decimal;
+  color: #33496d;
+  line-height: 1.7;
+}
+
+.payment-code {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  margin-top: 1rem;
+  border-radius: 12px;
+  padding: 0.6rem 0.7rem;
+  background: #eef4fc;
+}
+
+.payment-code code {
+  flex: 1;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #172c4d;
+  word-break: break-all;
+}
+
+.payment-code button {
+  border: 1px solid #c4d4ec;
+  border-radius: 10px;
+  padding: 0.45rem 0.8rem;
+  background: #ffffff;
+  color: #1e365f;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.payment-hint {
+  margin-top: 0.8rem;
+  color: #667a97;
+  font-size: 0.85rem;
+}
+
+.payment-state {
+  border-radius: 14px;
+  padding: 1rem;
+  background: #eef4fc;
+}
+
+.payment-state.success {
+  background: #def5e5;
+}
+
+.payment-state p {
+  margin-top: 0.35rem;
+  color: #556a89;
+}
+
+@media (max-width: 640px) {
+  .payment-pay-grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+}

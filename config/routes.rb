@@ -46,6 +46,7 @@ Rails.application.routes.draw do
         resource :offer, only: :create
         resource :acceptance, only: :create
         resource :rejection, only: :create
+        resource :payment, only: [ :show, :create ]
       end
 
       resources :messages, only: :create, controller: "negotiation_messages"
@@ -54,6 +55,7 @@ Rails.application.routes.draw do
 
   post "webhooks/stripe", to: "webhooks/stripe#create"
   post "api/v1/webhooks/stripe", to: "webhooks/stripe#create"
+  post "webhooks/kinko", to: "webhooks/kinko#create"
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

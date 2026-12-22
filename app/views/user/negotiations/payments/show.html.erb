@@ -1,0 +1,63 @@
+<div class="min-h-screen bg-slate-100 flex">
+  <%= render "shared/user_sidebar" %>
+
+  <main class="flex-1">
+    <%= turbo_stream_from @payment %>
+
+    <section class="negotiations-page payment-page">
+      <div class="payment-wrap">
+        <%= link_to "← Back to the conversation", user_negotiation_path(@negotiation), class: "payment-back" %>
+
+        <header class="payment-header">
+          <p class="eyebrow">Pay with Kinko</p>
+          <h1><%= @negotiation.vehicle.full_name %></h1>
+          <p class="payment-amount"><%= cents_to_currency(@payment.amount_cents) %></p>
+        </header>
+
+        <div class="payment-card">
+          <% if @payment.paid? %>
+            <div class="payment-state success">
+              <strong>Payment received</strong>
+              <p>Kinko confirmed the payment on <%= l(@payment.paid_at, format: :long) %>. The seller's share is paid out after the platform fee.</p>
+            </div>
+          <% elsif @payment.pending? && @payment.charged? && !@payment.lapsed? %>
+            <div class="payment-pay-grid">
+              <figure class="payment-qr">
+                <%= image_tag @payment.kinko_qr_code_url, alt: "Kinko payment QR code", width: 220, height: 220 %>
+                <figcaption>Scan with the Kinko app</figcaption>
+              </figure>
+
+              <div class="payment-steps">
+                <ol>
+                  <li>Open the Kinko app and go to <strong>Pay</strong>.</li>
+                  <li>Scan the QR code, or paste the payment code below.</li>
+                  <li>Confirm. This page updates as soon as Kinko confirms the payment.</li>
+                </ol>
+
+                <div class="payment-code" data-controller="clipboard">
+                  <code data-clipboard-target="source"><%= @payment.kinko_code %></code>
+                  <button type="button" data-action="clipboard#copy" data-clipboard-target="button">Copy code</button>
+                </div>
+
+                <%= link_to "Pay on Kinko's website", @payment.kinko_checkout_url, class: "payment-checkout-btn", data: { turbo: false } %>
+                <p class="payment-hint">
+                  The money goes to Iron Cars Shop's Kinko account.
+                  <% if @payment.expires_at %>The code is valid until <%= l(@payment.expires_at, format: :long) %>.<% end %>
+                  <% unless @payment.livemode? %><span class="payment-test-badge">Test mode</span><% end %>
+                </p>
+              </div>
+            </div>
+          <% else %>
+            <div class="payment-state">
+              <strong><%= unpayable_payment_title(@payment) %></strong>
+              <p>Generate a new code to pay for the vehicle.</p>
+              <% if @negotiation.buyer?(current_user) %>
+                <%= button_to "Generate a new payment code", user_negotiation_payment_path(@negotiation), class: "payment-checkout-btn" %>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
