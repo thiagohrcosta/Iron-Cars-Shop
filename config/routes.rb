@@ -20,6 +20,9 @@ Rails.application.routes.draw do
 
   namespace :admin do
     get "dashboard", to: "dashboards#show"
+    resources :payouts, only: :index do
+      resource :retry, only: :create, module: :payouts
+    end
     resources :leads, only: [ :index, :create, :update ] do
       member do
         post :distribute
@@ -40,6 +43,7 @@ Rails.application.routes.draw do
     get "analytics", to: "analytics#show"
     get "analytics/data", to: "analytics#data"
     post "billing/checkout", to: "billing#create_checkout_session", as: :billing_checkout
+    resource :kinko_account, only: [ :edit, :update ]
 
     resources :negotiations, only: [ :index, :show, :create ] do
       scope module: :negotiations do

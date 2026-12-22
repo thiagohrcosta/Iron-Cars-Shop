@@ -1,0 +1,151 @@
+/* Kinko payouts: the seller's settings page, payout notes and the admin list */
+.kinko-settings-lead {
+  margin-top: 0.6rem;
+  max-width: 46rem;
+  color: #556a89;
+  line-height: 1.6;
+}
+
+.kinko-settings-form {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.kinko-settings-field label {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: #1a3156;
+  font-weight: 800;
+}
+
+.kinko-settings-field input {
+  width: 100%;
+  border: 1px solid #c4d4ec;
+  border-radius: 12px;
+  padding: 0.75rem 0.9rem;
+  font-size: 1rem;
+  color: #172c4d;
+}
+
+.kinko-settings-field input:focus {
+  outline: 2px solid #d94a7b;
+  outline-offset: 1px;
+}
+
+.kinko-settings-field p {
+  margin-top: 0.35rem;
+  color: #667a97;
+  font-size: 0.85rem;
+}
+
+.kinko-settings-notice {
+  margin-bottom: 1.1rem;
+  border-radius: 12px;
+  padding: 0.75rem 0.9rem;
+  background: #def5e5;
+  color: #146c3e;
+  font-weight: 600;
+}
+
+.kinko-settings-errors {
+  border-radius: 12px;
+  padding: 0.75rem 0.9rem;
+  background: #fce2e2;
+  color: #a02a2a;
+  font-weight: 600;
+}
+
+.payout-status-note {
+  margin-top: 0.6rem;
+  border-radius: 12px;
+  padding: 0.6rem 0.75rem;
+  background: #eef4fc;
+}
+
+.payout-status-note.payout-paid {
+  background: #def5e5;
+}
+
+.payout-status-note.payout-failed,
+.payout-status-note.payout-canceled {
+  background: #fff7d7;
+}
+
+.payout-status-note p:first-child {
+  margin-top: 0;
+}
+
+.payouts-admin {
+  padding: 2rem;
+  font-family: 'Roboto', sans-serif;
+  color: #1e365f;
+}
+
+.payouts-admin-header h1 {
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: #172c4d;
+}
+
+.payouts-admin-header p {
+  margin-top: 0.35rem;
+  color: #5b6f8d;
+}
+
+.payouts-table {
+  width: 100%;
+  margin-top: 1.4rem;
+  border-collapse: collapse;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(23, 44, 77, 0.08);
+}
+
+.payouts-table th,
+.payouts-table td {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid #e6edf7;
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+.payouts-table th {
+  background: #f4f8fd;
+  color: #3d5f95;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.payout-status {
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.payout-status-pending {
+  background: #eef4fc;
+  color: #2f5a9e;
+}
+
+.payout-status-failed {
+  background: #fce2e2;
+  color: #a02a2a;
+}
+
+.payouts-retry-btn {
+  border: 0;
+  border-radius: 10px;
+  padding: 0.45rem 0.9rem;
+  background: linear-gradient(135deg, #d94a7b, #b0315f);
+  color: #ffffff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.payouts-empty {
+  margin-top: 1.4rem;
+  color: #5b6f8d;
+}

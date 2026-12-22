@@ -15,6 +15,7 @@ module Negotiation::Payable
   # there is none or Kinko says the last one expired or was canceled.
   def start_payment!(by:, success_url:, cancel_url:)
     raise Negotiation::InvalidTransition, "Only the buyer can pay for an accepted offer." unless buyer?(by) && accepted?
+    raise Negotiation::InvalidTransition, "The seller hasn't set up a Kinko account to receive payments yet." unless seller.kinko_payouts?
 
     payment = current_payment
     payment.refresh_from_kinko! if payment&.lapsed?
