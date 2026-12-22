@@ -1,11 +1,25 @@
 require "net/http"
 
 module Kinko
-  # Iron Cars Shop's side of the Kinko Payments merchant API: it creates and
-  # reads charges with the shop's secret key and verifies the webhooks Kinko
-  # signs. See docs/integrating-kinko.md in the Kinko repository.
+  # Iron Cars Shop's side of the Kinko Payments merchant API: it charges buyers,
+  # pays sellers out with the shop's secret key, and verifies the webhooks
+  # Kinko signs. See docs/integrating-kinko.md in the Kinko repository.
   class Client
-    class Error < StandardError; end
+    class Error < StandardError
+      attr_reader :code, :http_status
+
+      def initialize(message = nil, code: nil, http_status: nil)
+        super(message)
+        @code = code
+        @http_status = http_status
+      end
+
+      # No answer, a 5xx or a 429: Kinko may not have acted, so the same
+      # Idempotency-Key can safely be tried again. A 4xx is a refusal.
+      def retryable?
+        http_status.nil? || http_status >= 500 || http_status == 429
+      end
+    end
 
     SIGNATURE_TOLERANCE = 5.minutes
 
@@ -24,6 +38,20 @@ module Kinko
       request.body = {
         amount_cents: amount_cents, description: description, external_reference: external_reference,
         success_url: success_url, cancel_url: cancel_url, metadata: metadata
+      }.to_json
+
+      perform(request)
+    end
+
+    # Pays another Kinko account (a seller) from the shop's balance. A 2xx
+    # means the money moved. Retrying with the same key never pays twice.
+    def create_payout(destination_account_uuid:, amount_cents:, description:, external_reference:, idempotency_key:, metadata: {})
+      request = Net::HTTP::Post.new(uri("/api/v1/merchant/payouts"))
+      request["Idempotency-Key"] = idempotency_key
+      request["Content-Type"] = "application/json"
+      request.body = {
+        destination_account_uuid: destination_account_uuid, amount_cents: amount_cents, description: description,
+        external_reference: external_reference, metadata: metadata
       }.to_json
 
       perform(request)
@@ -71,9 +99,10 @@ module Kinko
       response = Net::HTTP.start(request.uri.hostname, request.uri.port, use_ssl: request.uri.scheme == "https",
                                  open_timeout: 5, read_timeout: 15) { |http| http.request(request) }
       body = JSON.parse(response.body.to_s)
-      raise Error, "Kinko #{body.dig("error", "code") || response.code}: #{body.dig("error", "message")}" unless response.is_a?(Net::HTTPSuccess)
+      return body if response.is_a?(Net::HTTPSuccess)
 
-      body
+      code = body.dig("error", "code")
+      raise Error.new("Kinko #{code || response.code}: #{body.dig("error", "message")}", code: code, http_status: response.code.to_i)
     rescue JSON::ParserError, SystemCallError, IOError, Timeout::Error, OpenSSL::SSL::SSLError => error
       raise Error, "Kinko request failed: #{error.class}"
     end

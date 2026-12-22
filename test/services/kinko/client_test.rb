@@ -51,10 +51,28 @@ class Kinko::ClientTest < ActiveSupport::TestCase
     end
   end
 
-  test "an API error raises with Kinko's error code" do
-    stub_kinko_http(422, { error: { code: "validation_failed", message: "bad" } }) do
+  test "create_payout sends the net amount, the destination and the Idempotency-Key" do
+    stub_kinko_http(201, { id: "payout-1", status: "paid" }) do |sent|
+      @client.create_payout(destination_account_uuid: KinkoTestHelper::SELLER_KINKO_ACCOUNT, amount_cents: 2_880_000,
+                            description: "Sale", external_reference: "3", idempotency_key: "iron-cars-payout-3")
+
+      request = sent.sole
+      assert_equal "/api/v1/merchant/payouts", request.path
+      assert_equal "iron-cars-payout-3", request["Idempotency-Key"]
+      assert_equal({ "destination_account_uuid" => KinkoTestHelper::SELLER_KINKO_ACCOUNT, "amount_cents" => 2_880_000 },
+                   JSON.parse(request.body).slice("destination_account_uuid", "amount_cents"))
+    end
+  end
+
+  test "an API error carries Kinko's code; a refusal is final, a 5xx can be retried" do
+    stub_kinko_http(422, { error: { code: "insufficient_funds", message: "bad" } }) do
       error = assert_raises(Kinko::Client::Error) { @client.retrieve_charge("charge-1") }
-      assert_match "validation_failed", error.message
+      assert_equal "insufficient_funds", error.code
+      assert_not error.retryable?
+    end
+
+    stub_kinko_http(503, { error: { code: "api_error" } }) do
+      assert assert_raises(Kinko::Client::Error) { @client.retrieve_charge("charge-1") }.retryable?
     end
   end
 
