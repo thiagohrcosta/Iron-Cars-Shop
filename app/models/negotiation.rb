@@ -1,5 +1,5 @@
 class Negotiation < ApplicationRecord
-  include Offering, Broadcasting
+  include Offering, Payable, Broadcasting
 
   LEAD_STALE_WINDOW = 72.hours
 
