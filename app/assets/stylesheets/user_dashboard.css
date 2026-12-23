@@ -338,6 +338,10 @@ html:has(.app-shell) {
   gap: 1rem;
 }
 
+.kpi:not(:has(.kpi__trend)) {
+  grid-template-columns: auto 1fr;
+}
+
 .kpi__icon {
   display: grid;
   align-self: start;
@@ -692,6 +696,30 @@ html:has(.app-shell) {
 .stage--accepted,
 .stage--paid { background: #11693f }
 .stage--rejected { background: #3c4860 }
+.stage--failed { background: #a3262c }
+
+.leads--sales {
+  min-width: 900px;
+}
+
+.leads--sales td {
+  font-variant-numeric: tabular-nums;
+}
+
+.leads--sales td small {
+  display: block;
+  color: var(--text-soft);
+}
+
+.sales-pages {
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+}
+
+.sales-pages a {
+  color: #6cb0ff;
+}
 
 progress {
   display: block;

@@ -17,6 +17,16 @@ module User::NegotiationsHelper
     "insufficient_funds" => "Iron Cars Shop's Kinko balance is too low"
   }.freeze
 
+  PAYOUT_BADGES = {
+    "paid" => [ "Received", :paid ], "pending" => [ "On its way", :talking ],
+    "failed" => [ "Refused", :failed ], "canceled" => [ "Held: refunded", :rejected ]
+  }.freeze
+
+  def payout_badge(payout)
+    label, stage = PAYOUT_BADGES.fetch(payout&.status, [ "No payout", :rejected ])
+    tag.span label, class: "stage stage--#{stage}", title: (payout_failure_reason(payout) if payout)
+  end
+
   def payout_failure_reason(payout)
     return if payout.failure_code.blank?
 

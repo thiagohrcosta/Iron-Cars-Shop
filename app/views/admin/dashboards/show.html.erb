@@ -1,19 +1,23 @@
-<div class="min-h-screen bg-slate-100 flex">
+<% content_for :title, "Admin | Iron Cars Shop" %>
+<% content_for :app_shell, true %>
+
+<div class="app-shell">
   <%= render "shared/user_sidebar" %>
 
-  <div class="flex-1 flex flex-col">
-    <header class="bg-white shadow-sm px-6 py-4">
-      <h1 class="text-2xl font-bold text-slate-800">Admin Dashboard</h1>
-      <p class="mt-1 text-sm text-slate-500">Monitor users, listings, messages, and marketplace operations.</p>
-    </header>
+  <div class="app-main">
+    <%= render "shared/app_topbar" %>
 
-    <main class="p-6">
-      <section class="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-        <h2 class="text-lg font-semibold text-slate-900">Admin workspace</h2>
-        <p class="mt-2 max-w-2xl text-slate-600">
-          The admin navigation is ready. The linked sections can now be implemented one by one using this sidebar structure.
-        </p>
-      </section>
+    <main class="dash">
+      <header class="dash__head">
+        <div>
+          <h1>Marketplace Overview</h1>
+          <p>What was sold, what the shop earned and what sellers received.</p>
+        </div>
+      </header>
+
+      <%= render "admin/sales/totals", report: @report %>
+      <%= render "admin/sales/sales", payments: @payments, title: "Latest Sales", more: true %>
+      <%= render "admin/sales/sellers", sellers: @report.top_sellers %>
     </main>
   </div>
 </div>

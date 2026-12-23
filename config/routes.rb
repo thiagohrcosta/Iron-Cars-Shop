@@ -21,6 +21,7 @@ Rails.application.routes.draw do
 
   namespace :admin do
     get "dashboard", to: "dashboards#show"
+    resources :sales, only: :index
     resources :payouts, only: :index do
       resource :retry, only: :create, module: :payouts
     end

@@ -1,0 +1,11 @@
+<%# locals: (report:) %>
+<section class="kpis" aria-label="Sales totals">
+  <%= render "user/dashboards/kpi", icon: "car", label: "Total Sold", value: cents_to_currency(report.sold_cents),
+        change: tag.small(pluralize(report.count, "sale"), class: "change") %>
+  <%= render "user/dashboards/kpi", icon: "chart", label: "Shop Commission", value: cents_to_currency(report.commission_cents),
+        change: tag.small(report.refunded_cents.positive? ? "Before #{cents_to_currency(report.refunded_cents)} refunded" : "#{Payment::PLATFORM_FEE_PERCENT}% of each sale", class: "change") %>
+  <%= render "user/dashboards/kpi", icon: "check", label: "Received by Sellers", value: cents_to_currency(report.received_cents),
+        change: tag.small("In their Kinko accounts", class: "change") %>
+  <%= render "user/dashboards/kpi", icon: "clock", label: "Owed to Sellers", value: cents_to_currency(report.owed_cents),
+        change: report.owed_cents.positive? ? link_to("Review payouts", admin_payouts_path, class: "change") : tag.small("Nothing waiting", class: "change") %>
+</section>

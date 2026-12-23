@@ -1,0 +1,35 @@
+<%# locals: (payments:, title:, more: false) %>
+<section class="panel" aria-labelledby="sales-title">
+  <header class="panel__head">
+    <h2 class="panel__title" id="sales-title"><%= icon "handshake" %> <%= title %></h2>
+    <% if more %><%= link_to admin_sales_path do %>View All Sales <%= icon "arrow-right" %><% end %><% end %>
+  </header>
+
+  <% if payments.any? %>
+    <div class="leads-scroll">
+      <table class="leads leads--sales">
+        <thead><tr><th>Paid on</th><th>Vehicle</th><th>Seller</th><th>Buyer</th><th>Price</th><th>Commission</th><th>Seller's share</th><th>Payout</th></tr></thead>
+        <tbody>
+          <% payments.each do |payment| %>
+            <% negotiation = payment.negotiation %>
+            <tr id="<%= dom_id(payment) %>">
+              <td><%= l payment.paid_at, format: "%b %-d, %Y" %></td>
+              <td><%= negotiation.vehicle.full_name %></td>
+              <td><%= negotiation.seller.full_name %></td>
+              <td><%= negotiation.buyer&.full_name || "Deleted account" %></td>
+              <td>
+                <%= cents_to_currency payment.amount_cents %>
+                <% if payment.amount_refunded_cents.positive? %><small><%= cents_to_currency payment.amount_refunded_cents %> refunded</small><% end %>
+              </td>
+              <td><%= cents_to_currency payment.platform_fee_cents %></td>
+              <td><%= cents_to_currency payment.seller_amount_cents %></td>
+              <td><%= payout_badge payment.payout %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <p class="panel__empty">No sales yet. They show up here as soon as a buyer pays through Kinko.</p>
+  <% end %>
+</section>

@@ -17,6 +17,9 @@ class Payment < ApplicationRecord
 
   scope :awaiting_kinko, -> { pending.where.not(kinko_charge_id: nil).where(created_at: RECONCILE_WINDOW.ago..) }
 
+  # Real sales only: a test mode charge is paid without moving any money.
+  scope :sales, -> { paid.where(livemode: true) }
+
   broadcasts_refreshes
   after_update_commit -> { negotiation.broadcast_offer_state }, if: :saved_change_to_status?
 
