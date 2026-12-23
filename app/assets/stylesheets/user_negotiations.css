@@ -364,9 +364,13 @@
   padding: 0.65rem 0.75rem;
   color: var(--text);
   background: #0b1d3b;
+  /* Starts at three lines and grows with the text; then it scrolls. */
+  field-sizing: content;
+  min-height: 6.2rem;
+  max-height: 16rem;
+  font-size: 1.1rem;
+  line-height: 1.5;
   resize: vertical;
-  min-height: 52px;
-  max-height: 160px;
 }
 
 .chat-send-btn {
