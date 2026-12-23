@@ -240,10 +240,15 @@ module Admin
 
         negotiation.negotiation_messages.create!(
           user: @actor,
-          content: <<~TEXT.squish
-            LOCALIZEI ESTE LEAD PARA VOCÊ. Lead: #{@lead.name} (#{@lead.email}#{@lead.phone.present? ? ", #{@lead.phone}" : ""}).
-            Interesse: #{@lead.interested_in.join(", ")}.
-            Se houver interesse, inicie a conversa com o comprador. Nós cuidaremos de avisar ele.
+          content: <<~TEXT
+            We found a lead for you!
+
+            #{[ @lead.name, @lead.email, @lead.phone ].compact_blank.join("\n")}
+
+            Looking for:
+            #{@lead.interests.map { |interest| "• #{interest}" }.join("\n")}
+
+            Interested? Reply here and we will let the buyer know by email.
           TEXT
         )
 

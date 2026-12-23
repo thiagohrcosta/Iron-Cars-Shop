@@ -316,22 +316,31 @@
 }
 
 .chat-author {
-  font-size: 0.72rem;
+  font-size: 0.9rem;
   font-weight: 800;
   margin-bottom: 0.25rem;
   opacity: 0.9;
 }
 
 .chat-text {
-  font-size: 0.95rem;
+  font-size: 1.1rem;
   line-height: 1.5;
   word-break: break-word;
+}
+
+/* simple_format wraps each paragraph in a span */
+.chat-text > span {
+  display: block;
+}
+
+.chat-text > span + span {
+  margin-top: 0.8rem;
 }
 
 .chat-time {
   display: block;
   margin-top: 0.3rem;
-  font-size: 0.7rem;
+  font-size: 0.84rem;
   text-align: right;
   opacity: 0.85;
 }
@@ -540,7 +549,7 @@
 
 .conversation-title-row strong {
   color: var(--text);
-  font-size: 0.98rem;
+  font-size: 1.05rem;
   font-weight: 800;
 }
 
@@ -552,19 +561,30 @@
 }
 
 .conversation-title-row span {
-  font-size: 0.72rem;
+  font-size: 0.84rem;
   white-space: nowrap;
 }
 
 .conversation-vehicle {
-  font-size: 0.82rem;
+  font-size: 0.95rem;
   font-weight: 700;
   margin-top: 0.08rem;
 }
 
 .conversation-preview {
-  font-size: 0.8rem;
+  font-size: 0.94rem;
   margin-top: 0.18rem;
+}
+
+/* One line, and never under the badge in the corner */
+.conversation-preview {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conversation-item:has(.conversation-flag) .conversation-preview {
+  padding-right: 4.6rem;
 }
 
 .conversation-flag {
@@ -573,7 +593,7 @@
   bottom: 0.7rem;
   border-radius: 999px;
   padding: 0.18rem 0.45rem;
-  font-size: 0.68rem;
+  font-size: 0.76rem;
   font-weight: 800;
   text-transform: uppercase;
 }

@@ -130,6 +130,29 @@ module Admin
       assert_equal "contacted", lead.status
     end
 
+    test "opens the negotiation with a message in English telling the seller about the lead" do
+      admin = create_user("admin-message@example.com", role: :admin)
+      seller = create_user("seller-message@example.com")
+      listing = VehicleListing.create!(vehicle: create_vehicle(seller), seller: seller, status: :published)
+      lead = Lead.create!(name: "John Rambo", email: "rambo@example.com", interested_in: [ "brand:BYD", "min_price:41000", "Fast cars" ], source: :agent_lead)
+
+      message = LeadDistributionService.new(lead: lead, actor: admin).confirm!(listing: listing).negotiation.negotiation_messages.sole
+
+      assert_equal <<~TEXT, message.content
+        We found a lead for you!
+
+        John Rambo
+        rambo@example.com
+
+        Looking for:
+        • Brand: BYD
+        • Min price: $41,000
+        • Fast cars
+
+        Interested? Reply here and we will let the buyer know by email.
+      TEXT
+    end
+
     private
 
     def create_user!(email:, document_id:, role: :user, address_city: "Miami", address_state: "FL")
