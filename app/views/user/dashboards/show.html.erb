@@ -1,175 +1,77 @@
-<div class="min-h-screen bg-slate-100 flex">
+<% content_for :title, "Dashboard | Iron Cars Shop" %>
+<% content_for :app_shell, true %>
+<% month_name = @overview.month.strftime("%B") %>
 
+<div class="app-shell">
   <%= render "shared/user_sidebar" %>
 
-  <div class="flex-1 flex flex-col">
+  <div class="app-main">
+    <%= render "shared/app_topbar" %>
 
-    <header class="bg-white shadow-sm px-6 py-4 flex justify-between items-center">
-      <h1 class="text-2xl font-bold text-slate-800">Dashboard</h1>
+    <main class="dash">
+      <header class="dash__head">
+        <div>
+          <p>Welcome back, <%= current_user.full_name.split.first %>! 👋</p>
+          <h1>Your Dealership Overview</h1>
+          <p>Track sales, leads and inventory in one place.</p>
+        </div>
+        <details class="month-picker">
+          <summary><%= icon "calendar" %> <%= @overview.month.strftime("%b %-d") %> – <%= @overview.month.end_of_month.strftime("%b %-d, %Y") %> <%= icon "chevron" %></summary>
+          <ul>
+            <% SellerOverview.months_until(Date.current).reverse_each do |month| %>
+              <li><%= link_to month.strftime("%B %Y"), user_dashboard_path(month: month.strftime("%Y-%m")), "aria-current": ("true" if month == @overview.month) %></li>
+            <% end %>
+          </ul>
+        </details>
+      </header>
 
-      <%= link_to "+ Sell Your Car", new_user_vehicle_path, class: "bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg" %>
-    </header>
+      <section class="kpis" aria-label="Key numbers for <%= month_name %>">
+        <%= render "user/dashboards/kpi", icon: "car", label: "Total Sales", value: number_to_currency(@overview.revenue.values.last, precision: 0), series: @overview.revenue,
+              change: change_tag(@overview.change(@overview.revenue), note: "vs. last month") %>
+        <%= render "user/dashboards/kpi", icon: "users", label: "New Leads", value: number_with_delimiter(@overview.leads.values.last), series: @overview.leads,
+              change: change_tag(@overview.change(@overview.leads)) %>
+        <%= render "user/dashboards/kpi", icon: "car", label: "Active Listings", value: number_with_delimiter(@overview.active_listings), series: @overview.new_listings,
+              change: tag.small("#{@overview.new_listings.values.last} added in #{month_name}", class: "change") %>
+        <%= render "user/dashboards/kpi", icon: "target", label: "Conversion Rate", value: "#{@overview.conversion.values.last}%", series: @overview.conversion,
+              change: change_tag((@overview.conversion.values.last - @overview.conversion.values[-2]).round(1), suffix: " pp") %>
+      </section>
 
-    <main class="p-6 space-y-8">
-
-      <!-- Stats Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6">
-
-        <div class="bg-white p-6 rounded-xl shadow-sm">
-          <p class="text-sm text-slate-500">Earnings</p>
-          <h2 class="text-2xl font-bold mt-2">$12,450</h2>
-          <p class="text-green-500 text-sm mt-1">+12.4%</p>
+      <div class="dash__row dash__row--charts">
+        <div class="panel panel--split">
+          <%= render "user/dashboards/funnel", funnel: @overview.funnel %>
+          <%= render "user/dashboards/revenue", revenue: @overview.revenue, change: @overview.change(@overview.revenue) %>
         </div>
 
-        <div class="bg-white p-6 rounded-xl shadow-sm">
-          <p class="text-sm text-slate-500">Active Listings</p>
-          <h2 class="text-2xl font-bold mt-2">8</h2>
-        </div>
-
-        <div class="bg-white p-6 rounded-xl shadow-sm">
-          <p class="text-sm text-slate-500">Pending Offers</p>
-          <h2 class="text-2xl font-bold mt-2">3</h2>
-        </div>
-
-        <div class="bg-white p-6 rounded-xl shadow-sm">
-          <p class="text-sm text-slate-500">Total Views</p>
-          <h2 class="text-2xl font-bold mt-2">32,485</h2>
-        </div>
-
+        <section class="panel panel--ai" aria-labelledby="ai-title">
+          <header><span class="ai-mark" aria-hidden="true">AI</span><div><h2 id="ai-title">IRON AI Assistant</h2><p>Your lead capture co-pilot.</p></div></header>
+          <ul>
+            <% [ "Greets marketplace visitors 24/7", "Asks for model, budget and region", "Turns each chat into a structured lead", "Scores leads against published cars", "Suggests options when nothing fits exactly" ].each do |ability| %>
+              <li><%= icon "check" %> <%= ability %></li>
+            <% end %>
+          </ul>
+          <%= link_to crm_path(anchor: "funnel"), class: "button button--primary" do %><%= icon "spark" %> See IRON AI at work<% end %>
+        </section>
       </div>
 
+      <div class="dash__row dash__row--leads">
+        <%= render "user/dashboards/recent_leads", negotiations: @overview.recent_leads %>
 
-      <!-- Two Column Layout -->
-      <div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+        <div class="dash__stack">
+          <%= render "user/dashboards/goals", overview: @overview %>
 
-        <!-- Left Column -->
-        <div class="xl:col-span-2 space-y-8">
-
-          <!-- Ongoing Deals -->
-          <div class="bg-white p-6 rounded-xl shadow-sm">
-            <div class="flex justify-between items-center mb-6">
-              <h2 class="text-lg font-semibold">Ongoing Deals</h2>
-              <a href="#" class="text-blue-600 text-sm">View All</a>
+          <section class="panel" aria-labelledby="actions-title">
+            <h2 class="panel__title" id="actions-title"><%= icon "electric" %> Quick Actions</h2>
+            <div class="quick-actions">
+              <%= link_to new_user_vehicle_path do %><%= icon "car" %> Add Vehicle<% end %>
+              <%= link_to user_negotiations_path do %><%= icon "tag" %> Review Offers<% end %>
+              <%= link_to user_vehicles_path do %><%= icon "board" %> My Listings<% end %>
+              <%= link_to user_analytics_path do %><%= icon "chart" %> Analytics<% end %>
             </div>
-
-            <div class="space-y-4">
-
-              <div class="flex justify-between items-center border-b pb-4">
-                <div>
-                  <p class="font-medium">Mark Johnson</p>
-                  <p class="text-sm text-slate-500">2021 BMW M4</p>
-                </div>
-                <button class="bg-blue-600 text-white px-4 py-1 rounded-lg text-sm">
-                  Respond
-                </button>
-              </div>
-
-              <div class="flex justify-between items-center border-b pb-4">
-                <div>
-                  <p class="font-medium">Sarah Davis</p>
-                  <p class="text-sm text-slate-500">2020 Ford Mustang GT</p>
-                </div>
-                <button class="bg-blue-600 text-white px-4 py-1 rounded-lg text-sm">
-                  Respond
-                </button>
-              </div>
-
-            </div>
-          </div>
-
-
-          <!-- My Listings -->
-          <div class="bg-white p-6 rounded-xl shadow-sm">
-            <div class="flex items-center justify-between mb-6">
-              <h2 class="text-lg font-semibold">My Cars</h2>
-              <%= link_to "View All", user_vehicles_path, class: "text-blue-600 text-sm" %>
-            </div>
-
-            <div class="space-y-4">
-              <% if @my_listings.any? %>
-                <% @my_listings.each do |vehicle| %>
-                  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b pb-4 last:border-b-0 last:pb-0">
-                    <div class="flex items-center gap-4">
-                      <div>
-                        <%= image_tag vehicle.photos.first, class: "w-16 h-16 object-cover rounded-lg" if vehicle.photos.attached? %>
-                      </div>
-                      <div>
-                        <p class="font-medium"><%= vehicle.full_name.presence || "Vehicle ##{vehicle.id}" %></p>
-                        <p class="text-sm text-slate-500"><%= vehicle.title_status.to_s.humanize %> · <%= number_with_delimiter(vehicle.mileage || 0) %> miles</p>
-                      </div>
-                    </div>
-                    <div>
-                      <p class="text-2xl font-bold"><%= number_to_currency(vehicle.price || 0) %></p>
-                      <%= link_to "Edit", "#", class: "text-blue-600 text-sm" %>
-                      <% if vehicle.vehicle_listing&.sold_visible? %>
-                        <span class="text-red-600 text-sm ml-4 font-semibold">SOLD</span>
-                      <% elsif vehicle.vehicle_listing&.published? %>
-                        <span class="text-slate-400 text-sm ml-4">Listed</span>
-                      <% else %>
-                        <%= link_to "List to Marketplace", publish_user_vehicle_path(vehicle), data: { turbo_method: :post, turbo_confirm: "Are you sure you want to list this vehicle on the marketplace?" }, class: "text-green-600 font-medium text-sm ml-4" %>
-                      <% end %>
-                    </div>
-                  </div>
-                <% end %>
-              <% else %>
-                <div class="text-sm text-slate-500">
-                  You don’t have cars listed yet.
-                  <%= link_to "Create your first listing", new_user_vehicle_path, class: "text-blue-600" %>.
-                </div>
-              <% end %>
-
-            </div>
-
-          </div>
-
+          </section>
         </div>
-
-
-        <!-- Right Column -->
-        <div class="space-y-8">
-
-          <!-- Weekly Earnings -->
-          <div class="bg-white p-6 rounded-xl shadow-sm">
-            <h2 class="text-lg font-semibold mb-4">This Week</h2>
-            <p class="text-3xl font-bold">$1,250</p>
-            <p class="text-green-500 text-sm mt-2">+10% growth</p>
-          </div>
-
-          <!-- Listing Views -->
-          <div class="bg-white p-6 rounded-xl shadow-sm">
-            <h2 class="text-lg font-semibold mb-4">Top Listings</h2>
-
-            <div class="space-y-3 text-sm">
-
-              <div>
-                <div class="flex justify-between">
-                  <span>2020 Mustang GT</span>
-                  <span>1,200</span>
-                </div>
-                <div class="w-full bg-slate-200 h-2 rounded mt-1">
-                  <div class="bg-blue-600 h-2 rounded w-3/4"></div>
-                </div>
-              </div>
-
-              <div>
-                <div class="flex justify-between">
-                  <span>2021 BMW M4</span>
-                  <span>870</span>
-                </div>
-                <div class="w-full bg-slate-200 h-2 rounded mt-1">
-                  <div class="bg-blue-600 h-2 rounded w-2/3"></div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-        </div>
-
       </div>
 
+      <%= render "user/dashboards/my_cars", vehicles: @my_listings %>
     </main>
-
   </div>
-
 </div>

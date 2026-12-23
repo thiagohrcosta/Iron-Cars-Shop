@@ -1,0 +1,31 @@
+<%# locals: (revenue:, change:) %>
+<% ceiling = chart_ceiling(revenue.values) %>
+<% points = chart_points(revenue.values, width: 400, height: 130, ceiling: ceiling) %>
+<section aria-labelledby="revenue-title">
+  <header class="panel__head">
+    <h2 class="panel__title" id="revenue-title"><%= icon "chart" %> Revenue</h2>
+    <%= link_to user_analytics_path do %>View Report <%= icon "arrow-right" %><% end %>
+  </header>
+  <p class="revenue__total"><strong><%= number_to_currency(revenue.values.last, precision: 0) %></strong> <%= change_tag(change) %></p>
+
+  <div class="line-chart">
+    <ul class="line-chart__scale" aria-hidden="true">
+      <% [ 1, 0.5, 0 ].each do |ratio| %><li><%= number_to_human(ceiling * ratio, format: "$%n%u", units: { thousand: "K", million: "M" }) %></li><% end %>
+    </ul>
+    <div class="line-chart__plot">
+      <svg viewBox="0 0 400 130" preserveAspectRatio="none" aria-hidden="true">
+        <path class="line-chart__grid" d="M0 0H400M0 65H400M0 130H400" />
+        <polygon points="0,130 <%= points.map { |point| point.join(",") }.join(" ") %> 400,130" />
+        <polyline points="<%= points.map { |point| point.join(",") }.join(" ") %>" />
+      </svg>
+      <ol>
+        <% revenue.each_with_index do |(month, value), index| %>
+          <li tabindex="0" style="--x: <%= points[index][0] / 4.0 %>%; --y: <%= points[index][1] / 1.3 %>%">
+            <span><%= month.strftime("%b") %></span>
+            <b><%= number_to_currency(value, precision: 0) %></b>
+          </li>
+        <% end %>
+      </ol>
+    </div>
+  </div>
+</section>

@@ -9,6 +9,7 @@ class User::VehiclesController < ApplicationController
       .includes(:vehicle_listing, car_model: :brand)
       .where("veihcle_listings.id IS NULL OR veihcle_listings.status != ? OR veihcle_listings.expires_at >= ?", "sold", Time.current)
       .order(created_at: :desc)
+    @vehicles = @vehicles.matching(params[:q].to_s) if params[:q].present?
   end
 
   def new

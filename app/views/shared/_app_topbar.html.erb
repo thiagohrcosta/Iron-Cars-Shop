@@ -1,0 +1,25 @@
+<header class="app-topbar">
+  <details class="app-topbar__menu">
+    <summary aria-label="Menu"><%= icon "menu" %></summary>
+    <%= render "shared/user_nav" %>
+  </details>
+
+  <%= form_with url: user_vehicles_path, method: :get, class: "app-search", role: "search" do |form| %>
+    <%= icon "search" %>
+    <%= form.search_field :q, value: params[:q], placeholder: "Search your vehicles by brand, model, year or VIN", "aria-label": "Search your vehicles" %>
+  <% end %>
+
+  <div class="app-topbar__actions">
+    <% unread = Negotiation.unread_count_for(current_user) %>
+    <%= link_to user_negotiations_path, class: "app-topbar__icon", "aria-label": "#{pluralize(unread, "unread message")}" do %>
+      <%= icon "bell" %><% if unread.positive? %><i></i><% end %>
+    <% end %>
+    <%= mail_to "support@ironcars.com", class: "app-topbar__icon", "aria-label": "Help" do %><%= icon "help" %><% end %>
+    <%= link_to edit_user_registration_path, class: "app-profile" do %>
+      <%= render "shared/avatar", name: current_user.full_name, photo: current_user.photo %>
+      <span><strong><%= current_user.full_name %></strong><small><%= current_user.active_subscription&.plan_label || "Seller" %></small></span>
+    <% end %>
+  </div>
+</header>
+
+<% if flash[:notice] || flash[:alert] %><p class="app-flash" role="status"><%= flash[:alert] || flash[:notice] %></p><% end %>

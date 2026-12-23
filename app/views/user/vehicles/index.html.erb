@@ -1,25 +1,28 @@
-<div class="min-h-screen bg-slate-100 flex">
+<% content_for :app_shell, true %>
+<div class="app-shell">
   <%= render "shared/user_sidebar" %>
 
-  <div class="flex-1 flex flex-col p-6">
-    <div class="max-w-6xl mx-auto space-y-6 w-full">
+  <div class="app-main">
+    <%= render "shared/app_topbar" %>
+
+    <div class="p-6 max-w-6xl mx-auto space-y-6 w-full">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div>
-        <h1 class="text-2xl font-bold text-slate-800">My Listings</h1>
-        <p class="text-sm text-slate-500">Manage all vehicles you published.</p>
+        <h1 class="text-2xl font-bold">My Listings</h1>
+        <p class="text-sm app-soft">Manage all vehicles you published.</p>
       </div>
 
       <%= link_to "+ Sell Your Car", new_user_vehicle_path, class: "bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg" %>
     </div>
 
-    <div class="bg-white rounded-xl shadow-sm overflow-hidden">
+    <div class="panel overflow-hidden">
       <% if @vehicles.any? %>
-        <div class="divide-y divide-slate-100">
+        <div class="divide-y app-divide">
           <% @vehicles.each do |vehicle| %>
             <div class="p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
               <div>
-                <p class="font-semibold text-slate-900"><%= vehicle.full_name.presence || "Vehicle ##{vehicle.id}" %></p>
-                <p class="text-sm text-slate-500 mt-1">
+                <p class="font-semibold"><%= vehicle.full_name.presence || "Vehicle ##{vehicle.id}" %></p>
+                <p class="text-sm app-soft mt-1">
                   VIN: <%= vehicle.vin %> ·
                   <%= vehicle.title_status.to_s.humanize %> ·
                   <%= number_with_delimiter(vehicle.mileage || 0) %> miles
@@ -27,23 +30,23 @@
               </div>
 
               <div class="text-right flex flex-col items-end gap-1">
-                <p class="font-bold text-slate-900 text-lg"><%= number_to_currency(vehicle.price || 0) %></p>
+                <p class="font-bold text-lg"><%= number_to_currency(vehicle.price || 0) %></p>
                 <% if vehicle.vehicle_listing&.sold_visible? %>
-                  <span class="text-red-700 text-xs font-semibold bg-red-100 rounded px-2 py-1">SOLD</span>
+                  <span class="stage stage--rejected">SOLD</span>
                 <% elsif vehicle.vehicle_listing&.published? %>
-                  <span class="text-slate-400 text-xs font-semibold bg-slate-100 rounded px-2 py-1">Listed</span>
+                  <span class="app-soft text-xs font-semibold rounded px-2 py-1">Listed</span>
                 <% else %>
-                  <%= link_to "List to Marketplace", publish_user_vehicle_path(vehicle), data: { turbo_method: :post, turbo_confirm: "Are you sure you want to list this vehicle on the marketplace?" }, class: "text-green-600 font-semibold text-sm hover:underline" %>
+                  <%= link_to "List to Marketplace", publish_user_vehicle_path(vehicle), data: { turbo_method: :post, turbo_confirm: "Are you sure you want to list this vehicle on the marketplace?" }, class: "app-link font-semibold text-sm hover:underline" %>
                 <% end %>
-                <p class="text-xs text-slate-400 mt-1"><%= l(vehicle.created_at, format: :short) %></p>
+                <p class="text-xs app-soft mt-1"><%= l(vehicle.created_at, format: :short) %></p>
               </div>
             </div>
           <% end %>
         </div>
       <% else %>
-        <div class="p-10 text-center text-slate-500">
-          <p class="mb-3">You don’t have listings yet.</p>
-          <%= link_to "Create your first listing", new_user_vehicle_path, class: "text-blue-600" %>
+        <div class="p-10 text-center app-soft">
+          <p class="mb-3"><%= params[:q].present? ? "No vehicle matches “#{params[:q]}”." : "You don’t have listings yet." %></p>
+          <%= link_to "Create your first listing", new_user_vehicle_path, class: "app-link" %>
         </div>
       <% end %>
     </div>

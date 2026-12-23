@@ -31,7 +31,7 @@
     <main class="mx-auto">
       <%= render "shared/navbar" if public_page? %>
       <%= yield %>
-      <%= render "shared/footer" %>
+      <%= render "shared/footer" unless content_for?(:app_shell) %>
     </main>
     <%= render "shared/lead_chat_widget" unless user_signed_in? %>
   </body>

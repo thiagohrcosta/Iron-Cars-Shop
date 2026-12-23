@@ -1,0 +1,32 @@
+<%# locals: (vehicles:) %>
+<section class="panel" aria-labelledby="cars-title">
+  <header class="panel__head">
+    <h2 class="panel__title" id="cars-title"><%= icon "car" %> My Cars</h2>
+    <%= link_to user_vehicles_path do %>View All <%= icon "arrow-right" %><% end %>
+  </header>
+
+  <% if vehicles.any? %>
+    <ul class="my-cars">
+      <% vehicles.each do |vehicle| %>
+        <li>
+          <%= vehicle_cover vehicle, loading: "lazy" %>
+          <div>
+            <strong><%= vehicle.full_name %></strong>
+            <small><%= vehicle.title_status.humanize %> · <%= number_with_delimiter(vehicle.mileage) %> miles</small>
+          </div>
+          <b><%= number_to_currency(vehicle.price, precision: 0) %></b>
+          <% if vehicle.vehicle_listing&.sold_visible? %>
+            <span class="stage stage--rejected">Sold</span>
+          <% elsif vehicle.vehicle_listing&.published? %>
+            <span class="stage stage--accepted">Listed</span>
+          <% else %>
+            <%= link_to "List to Marketplace", publish_user_vehicle_path(vehicle), class: "button button--primary button--small",
+                  data: { turbo_method: :post, turbo_confirm: "Are you sure you want to list this vehicle on the marketplace?" } %>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="panel__empty">You don’t have cars yet. <%= link_to "Create your first listing", new_user_vehicle_path %></p>
+  <% end %>
+</section>

@@ -1,0 +1,19 @@
+<%# locals: (overview:) %>
+<section class="panel" aria-labelledby="goals-title">
+  <header class="panel__head">
+    <h2 class="panel__title" id="goals-title"><%= icon "target" %> <%= overview.month.strftime("%B") %> Goals</h2>
+    <strong><%= overview.goals_progress %>%</strong>
+  </header>
+  <progress max="100" value="<%= overview.goals_progress %>" aria-label="Progress toward beating last month"></progress>
+  <ul class="goals">
+    <% overview.goals.each do |goal| %>
+      <% show = ->(value) { goal.money ? number_to_currency(value, precision: 0) : number_with_delimiter(value) } %>
+      <li class="<%= "is-reached" if goal.reached? %>">
+        <i><%= icon "check" if goal.reached? %></i>
+        <span><%= show.(goal.target) %> <%= goal.label %></span>
+        <span><b><%= show.(goal.current) %></b> / <%= show.(goal.target) %></span>
+      </li>
+    <% end %>
+  </ul>
+  <p class="goals__note">Targets are last month's results.</p>
+</section>
