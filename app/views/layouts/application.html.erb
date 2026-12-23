@@ -11,6 +11,7 @@
     <%= tag.meta name: "description", content: content_for(:description) || "Buy and sell cars across the U.S. and Canada with curated listings and direct negotiation." %>
     <%= tag.meta name: "theme-color", content: "#020b1d" %>
 
+    <%= preload_link_tag "roboto.woff2" %>
     <%= yield :head %>
 
     <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>

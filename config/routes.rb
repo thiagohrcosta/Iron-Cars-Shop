@@ -4,6 +4,7 @@ Rails.application.routes.draw do
   devise_for :users, controllers: { registrations: "users/registrations" }
 
   root "pages#home"
+  get "crm", to: "pages#crm"
   get "cars", to: "cars#index", as: :cars
   get "cars/:id", to: "cars#show", as: :car
   post "lead_chat/messages", to: "lead_chat_messages#create", as: :lead_chat_messages

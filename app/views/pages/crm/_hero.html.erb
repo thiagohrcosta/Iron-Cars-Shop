@@ -1,0 +1,39 @@
+<section class="crm-hero" aria-labelledby="crm-title" data-controller="parallax">
+  <div class="crm-hero__photo" aria-hidden="true" data-parallax-target="layer" data-depth="-22">
+    <%= image_tag "crm/dealership.webp", alt: "", width: 789, height: 887, fetchpriority: "high" %>
+  </div>
+
+  <div class="container crm-hero__inner">
+    <div>
+      <p class="kicker">Iron Cars CRM</p>
+      <h1 class="crm-hero__title" id="crm-title">Every lead answered.<br><em>Every deal in view.</em></h1>
+      <p class="crm-hero__lead">AI greets your visitors, qualifies them and turns each chat into a lead matched to your inventory. You step in when it is time to negotiate and close.</p>
+      <div class="button-row">
+        <a href="#pricing" class="button button--primary">See plans</a>
+        <a href="#funnel" class="button button--ghost">How it works <%= icon "arrow-right" %></a>
+      </div>
+      <ul class="crm-hero__proof">
+        <li><%= icon "check" %> AI chat on duty 24/7</li>
+        <li><%= icon "check" %> Offers and chat in one place</li>
+        <li><%= icon "check" %> Plans from <%= plans.first[:price] %></li>
+      </ul>
+    </div>
+
+    <div class="crm-hero__cards" aria-hidden="true" data-parallax-target="layer" data-depth="34">
+      <div class="float-card float-card--lead">
+        <span class="float-card__tag"><%= icon "spark" %> New AI lead</span>
+        <strong>Emma R.</strong>
+        <p>2022+ SUV, up to $45,000, Miami</p>
+      </div>
+      <div class="float-card float-card--match">
+        <span class="float-card__tag"><%= icon "target" %> Match found</span>
+        <strong>2023 Toyota RAV4</strong>
+        <p>$36,900, Miami FL</p>
+      </div>
+      <div class="float-card float-card--won">
+        <span class="float-card__tag"><%= icon "check" %> Offer accepted</span>
+        <strong>$35,500</strong>
+      </div>
+    </div>
+  </div>
+</section>

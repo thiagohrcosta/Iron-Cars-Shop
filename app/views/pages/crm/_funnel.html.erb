@@ -1,0 +1,41 @@
+<% steps = [
+  { icon: "chat", title: "AI starts the conversation", text: "The assistant on the site asks about brand, model, budget and region, one or two short questions at a time." },
+  { icon: "user", title: "The lead writes itself", text: "Name, contact and preferences become a structured lead as soon as the visitor confirms. Nobody retypes anything." },
+  { icon: "target", title: "One click scores your inventory", text: "The lead is compared with published listings by brand, model, price and location. If nothing fits exactly, the search widens step by step." },
+  { icon: "mail", title: "Buyer and seller are connected", text: "A strong match opens the negotiation right away, and a weaker one waits for approval. When the seller replies, the buyer gets an email." },
+  { icon: "handshake", title: "You negotiate and close", text: "Chat, offers and acceptance happen in the same thread, so the deal never leaves the platform." }
+] %>
+
+<section class="crm-section container" id="funnel" aria-labelledby="funnel-title">
+  <p class="kicker">AI lead funnel</p>
+  <h2 class="display" id="funnel-title">From “just looking” to a live negotiation, <em>in one flow.</em></h2>
+
+  <div class="funnel">
+    <ol class="funnel__steps">
+      <% steps.each do |step| %>
+        <li class="reveal">
+          <span class="benefit-card__icon"><%= icon step[:icon] %></span>
+          <div>
+            <h3><%= step[:title] %></h3>
+            <p><%= step[:text] %></p>
+          </div>
+        </li>
+      <% end %>
+    </ol>
+
+    <figure class="funnel__demo">
+      <div class="chat-demo" role="img" aria-label="Example: the assistant asks what the visitor wants and turns the answers into a lead">
+        <header><%= icon "spark" %> Iron Cars Assistant</header>
+        <p class="chat-demo__ai">Hi there! What kind of car are you looking for?</p>
+        <p class="chat-demo__me">A family SUV, 2022 or newer. Up to 45k.</p>
+        <p class="chat-demo__ai">Great choice. Any city in particular, or the best offer anywhere?</p>
+        <p class="chat-demo__me">Miami, please. I'm Emma.</p>
+        <div class="chat-demo__lead">
+          <strong>Lead captured</strong>
+          <span>SUV</span><span>2022+</span><span>Up to $45,000</span><span>Miami</span>
+        </div>
+      </div>
+      <figcaption>Example conversation</figcaption>
+    </figure>
+  </div>
+</section>

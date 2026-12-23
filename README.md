@@ -55,6 +55,7 @@ Paid analytics area for sellers, with recurring plans:
 | **Iron Cars Premium** | $49/month | More than 5 listed cars |
 | **Iron Cars Premium AI** | $69/month | Everything in Premium + AI insights |
 
+- Public CRM and pricing page: `GET /crm`
 - Route: `GET /user/analytics`
 - Users with an active subscription can access the dashboard; without one, they see the paywall with plan options.
 

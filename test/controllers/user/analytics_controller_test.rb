@@ -49,6 +49,15 @@ class User::AnalyticsControllerTest < ActionDispatch::IntegrationTest
     assert_includes response.body, @vehicle.full_name
   end
 
+  test "shows the plans to a seller without a subscription" do
+    sign_in create_user("browsing@example.com", "Browsing Seller")
+
+    get user_analytics_url
+
+    assert_select ".plan-card h2", "Iron Cars Premium AI"
+    assert_select ".plan-card form[action=?]", user_billing_checkout_path(plan: "iron_cars_pro")
+  end
+
   test "forbids analytics data for user without subscription" do
     no_plan_user = create_user("noplan@example.com", "No Plan")
 

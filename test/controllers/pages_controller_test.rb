@@ -50,6 +50,29 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_equal with_one, with_three
   end
 
+  test "crm presents the funnel, every pipeline stage and the plans we sell" do
+    get crm_path
+
+    assert_response :success
+    assert_select "h1", /Every lead answered/
+    assert_select ".funnel__steps li", 5
+    assert_select ".board__column", Lead::PIPELINE_STAGES.size
+    Subscription::PLANS.each do |plan|
+      assert_select ".plan h3", plan[:title]
+      assert_select ".plan__price", plan[:price]
+    end
+    assert_select ".plan a[href=?]", user_analytics_path, count: Subscription::PLANS.size
+  end
+
+  test "the menu and the footer lead to the crm" do
+    get root_path
+    assert_select ".site-nav__links a[href=?]", crm_path, text: "CRM"
+    assert_select ".site-footer a[href=?]", crm_path
+
+    get crm_path
+    assert_select ".site-nav__links a[aria-current=page]", text: "CRM", count: 1
+  end
+
   private
 
   def count_queries(&block)

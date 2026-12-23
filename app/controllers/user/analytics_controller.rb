@@ -17,7 +17,7 @@ class User::AnalyticsController < ApplicationController
       load_analytics_data
       render :show
     else
-      @plans = analytics_plans
+      @plans = Subscription::PLANS
       render :paywall
     end
   end
@@ -67,31 +67,5 @@ class User::AnalyticsController < ApplicationController
       "6m" => "6 months",
       "12m" => "12 months"
     }.fetch(key, key)
-  end
-
-  def analytics_plans
-    [
-      {
-        key: :iron_cars_pro,
-        title: "Iron Cars Pro",
-        price: "$19/month",
-        description: "For stores with up to 5 cars listed.",
-        features: [ "Analytics dashboard", "Lead source insights", "Monthly performance report" ]
-      },
-      {
-        key: :iron_cars_premium,
-        title: "Iron Cars Premium",
-        price: "$49/month",
-        description: "For stores with more than 5 cars listed.",
-        features: [ "Everything in Pro", "Advanced conversion metrics", "Pipeline and funnel tracking" ]
-      },
-      {
-        key: :iron_cars_premium_ai,
-        title: "Iron Cars Premium AI",
-        price: "$69/month",
-        description: "Everything from Premium + AI insights.",
-        features: [ "Everything in Premium", "AI deal recommendations", "AI trend highlights" ]
-      }
-    ]
   end
 end

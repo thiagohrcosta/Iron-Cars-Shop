@@ -1,0 +1,29 @@
+<% board = {
+  "new" => [ [ "Emma R.", "SUV, up to $45,000" ], [ "Noah P.", "Electric, any region" ] ],
+  "contacted" => [ [ "Olivia S.", "2021 Ford F-150" ] ],
+  "negotiation" => [ [ "Liam T.", "Offer: $35,500" ], [ "Ava M.", "Offer: $28,000" ] ],
+  "won" => [ [ "Mason K.", "2022 BMW X3" ] ],
+  "lost" => [ [ "Lucas D.", "Budget changed" ] ]
+} %>
+
+<section class="crm-band" aria-labelledby="pipeline-title">
+  <div class="container crm-section">
+    <p class="kicker kicker--center">Sales pipeline</p>
+    <h2 class="display" id="pipeline-title">Five stages. <em>No lead left behind.</em></h2>
+    <p class="lead">Leads move on their own as things happen: matched, answered, accepted. The board always shows where each deal really stands.</p>
+
+    <figure>
+      <div class="board" tabindex="0" role="group" aria-label="Example of the lead pipeline">
+        <% Lead::PIPELINE_STAGES.each do |stage| %>
+          <div class="board__column board__column--<%= stage %>">
+            <h3><%= stage.humanize %> <span><%= board.fetch(stage).size %></span></h3>
+            <% board.fetch(stage).each do |name, detail| %>
+              <div class="board__card reveal"><strong><%= name %></strong><p><%= detail %></p></div>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+      <figcaption>Example data</figcaption>
+    </figure>
+  </div>
+</section>

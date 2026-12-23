@@ -15,4 +15,8 @@ class PagesController < ApplicationController
       { name: "Electric", image: "electric", body_type: "electric", count: 12_500 }
     ]
   end
+
+  def crm
+    @plans = Subscription::PLANS
+  end
 end

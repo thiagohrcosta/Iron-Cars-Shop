@@ -1,0 +1,18 @@
+<% questions = {
+  "Does the AI close deals for me?" => "No. It captures and qualifies the lead and points to the best match. Offers, acceptance and the final word are always yours.",
+  "What if no car matches the lead?" => "The search widens gradually, starting with region, color and mileage. A partial match is shown as a suggestion and only goes out after someone approves it.",
+  "Does the buyer need an account?" => "Not to start. The buyer gets a private link by email and can reply from there. Creating an account later keeps the conversation.",
+  "How do I subscribe?" => "Sign in, open Analytics in your dashboard and choose a plan. Payment is handled by Stripe, month by month."
+} %>
+
+<section class="crm-section container crm-faq" aria-labelledby="faq-title">
+  <h2 class="display" id="faq-title">Questions <em>dealers ask</em></h2>
+  <div>
+    <% questions.each do |question, answer| %>
+      <details name="crm-faq">
+        <summary><%= question %> <%= icon "plus" %></summary>
+        <p><%= answer %></p>
+      </details>
+    <% end %>
+  </div>
+</section>
