@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_21_120000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_22_120200) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -139,9 +139,25 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_120000) do
     t.datetime "paid_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "amount_refunded_cents", default: 0, null: false
     t.index ["kinko_charge_id"], name: "index_payments_on_kinko_charge_id", unique: true
     t.index ["negotiation_id"], name: "index_payments_on_negotiation_id"
     t.index ["negotiation_id"], name: "index_payments_on_negotiation_id_open", unique: true, where: "((status)::text = ANY (ARRAY[('pending'::character varying)::text, ('paid'::character varying)::text]))"
+  end
+
+  create_table "payouts", force: :cascade do |t|
+    t.bigint "payment_id", null: false
+    t.string "status", default: "pending", null: false
+    t.bigint "amount_cents", null: false
+    t.string "destination_account_uuid"
+    t.string "kinko_payout_id"
+    t.string "failure_code"
+    t.datetime "paid_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["kinko_payout_id"], name: "index_payouts_on_kinko_payout_id", unique: true
+    t.index ["payment_id"], name: "index_payouts_on_payment_id", unique: true
+    t.index ["status"], name: "index_payouts_on_status"
   end
 
   create_table "subscriptions", force: :cascade do |t|
@@ -181,6 +197,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_120000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "stripe_customer_id"
+    t.string "kinko_account_uuid"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
     t.index ["stripe_customer_id"], name: "index_users_on_stripe_customer_id", unique: true
@@ -264,6 +281,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_120000) do
   add_foreign_key "negotiations", "vehicles"
   add_foreign_key "negotiations", "veihcle_listings", column: "vehicle_listing_id"
   add_foreign_key "payments", "negotiations"
+  add_foreign_key "payouts", "payments"
   add_foreign_key "subscriptions", "users"
   add_foreign_key "vehicle_features", "vehicles"
   add_foreign_key "vehicles", "car_models"

@@ -1,0 +1,18 @@
+<% fee_note = "after the #{Payment::PLATFORM_FEE_PERCENT}% platform fee (#{cents_to_currency(payout.payment.platform_fee_cents)})" %>
+
+<div class="payout-status-note payout-<%= payout.status %>">
+  <% case payout.status %>
+  <% when "paid" %>
+    <p><strong>Payout sent: <%= cents_to_currency(payout.amount_cents) %></strong> to your Kinko account, <%= fee_note %>.</p>
+  <% when "pending" %>
+    <p><strong>Sending your payout of <%= cents_to_currency(payout.amount_cents) %></strong>, <%= fee_note %>.</p>
+  <% when "canceled" %>
+    <p><strong>Payout on hold.</strong> The buyer was refunded before your payout was sent. Our team will contact you.</p>
+  <% else %>
+    <p><strong>Your payout of <%= cents_to_currency(payout.amount_cents) %> is delayed.</strong> Our team is on it.</p>
+    <% if payout.failure_code.in?(Payout::DESTINATION_FAILURES) %>
+      <p>Kinko couldn't use your Kinko account. Check the account number, then we'll send it again.</p>
+      <%= link_to "Check my Kinko account", edit_user_kinko_account_path, class: "payment-panel-btn" %>
+    <% end %>
+  <% end %>
+</div>

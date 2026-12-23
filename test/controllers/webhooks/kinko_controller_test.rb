@@ -45,6 +45,30 @@ class Webhooks::KinkoControllerTest < ActionDispatch::IntegrationTest
     assert @payment.reload.pending?
   end
 
+  test "payment_request.refunded before the payout holds the payout back" do
+    @kinko.pay(@payment.kinko_charge_id)
+    deliver event("payment_request.paid")
+    @kinko.refund(@payment.kinko_charge_id, 3_200_000)
+
+    deliver event("payment_request.refunded")
+
+    assert_response :ok
+    assert @payment.reload.payout.canceled?
+  end
+
+  test "payout.paid settles the seller's payout" do
+    @kinko.pay(@payment.kinko_charge_id)
+    deliver event("payment_request.paid")
+    payout = @payment.reload.payout
+    data = @kinko.create_payout(destination_account_uuid: payout.destination_account_uuid, amount_cents: payout.amount_cents,
+                                description: "x", external_reference: payout.id.to_s, idempotency_key: "iron-cars-payout-#{payout.id}")
+
+    deliver({ id: "evt_p", object: "event", type: "payout.paid", data: data }.to_json)
+
+    assert_response :ok
+    assert payout.reload.paid?
+  end
+
   test "an event for a charge we don't know is acknowledged" do
     deliver({ id: "evt_x", type: "payment_request.paid", data: { id: "unknown", status: "paid" } }.to_json)
 

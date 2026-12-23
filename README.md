@@ -111,7 +111,12 @@ STRIPE_WEBHOOK_SECRET=whsec_xxx
 
 ### Kinko payments (buyers pay for cars)
 
-Once a seller accepts an offer, the buyer pays the agreed price with [Kinko](https://github.com/thiagohrcosta/Kinko-FinancialApp-Monorepo): a payment code, a QR code or Kinko's hosted checkout. The money goes to Iron Cars Shop's **Kinko business account**; the shop keeps a 10% platform fee (`Payment::PLATFORM_FEE_PERCENT`) and records the seller's share. Paying the seller out automatically is phase 2 (#78).
+Once a seller accepts an offer, the buyer pays the agreed price with [Kinko](https://github.com/thiagohrcosta/Kinko-FinancialApp-Monorepo): a payment code, a QR code or Kinko's hosted checkout. The money goes to Iron Cars Shop's **Kinko business account**, which keeps a 10% platform fee (`Payment::PLATFORM_FEE_PERCENT`) and **pays the rest out to the seller's Kinko account right away** (`POST /api/v1/merchant/payouts`).
+
+- Sellers add their Kinko account number under **Settings** (current password required). Buyers can pay with Kinko only once the seller has one.
+- The payout is created together with the payment's `paid` status (one per payment) and sent by `PayoutTransferJob` with `Idempotency-Key: iron-cars-payout-<id>`: retries never pay twice. Timeouts and Kinko 5xx are retried; refusals (`insufficient_funds`, `account_not_found`…) wait for an admin under **Admin → Payouts**, who retries once the cause is fixed.
+- A refund that arrives before the payout cancels it. Kinko payouts can't be reversed, so a refund after the payout comes out of the shop's balance.
+- `KinkoReconciliationJob` runs every 15 minutes (`config/recurring.yml`): it settles payments whose webhook never arrived and resends stalled payouts.
 
 ```bash
 KINKO_API_URL=http://localhost:3000        # Kinko API
@@ -119,7 +124,7 @@ KINKO_SECRET_KEY=kinko_sk_test_...         # business account → API & webhooks
 KINKO_WEBHOOK_SECRET=kinko_whsec_...       # signing secret of the webhook endpoint below
 ```
 
-Webhook endpoint (set it in Kinko under **API & webhooks**): `POST /webhooks/kinko`. Events used: `payment_request.paid`, `payment_request.canceled`, `payment_request.expired`. A payment is marked paid only from the signed webhook or from `GET /merchant/payment_requests/:id`, never from the success redirect.
+Webhook endpoint (set it in Kinko under **API & webhooks**): `POST /webhooks/kinko`. Events used: `payment_request.paid`, `.canceled`, `.expired`, `.refunded`, `payout.paid` and `payout.failed`. A payment is marked paid only from the signed webhook or from `GET /merchant/payment_requests/:id`, never from the success redirect.
 
 Running both apps locally: Kinko runs in Docker, so its webhook URL is `http://host.docker.internal:<port>/webhooks/kinko` (allowed in development). With a test key, open the checkout link and click **Simulate successful payment**.
 

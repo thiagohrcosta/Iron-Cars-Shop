@@ -2,6 +2,7 @@ require "test_helper"
 
 class User::Negotiations::PaymentsControllerTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
+  include ActiveJob::TestHelper
 
   setup do
     @negotiation = create_accepted_negotiation
@@ -15,7 +16,7 @@ class User::Negotiations::PaymentsControllerTest < ActionDispatch::IntegrationTe
 
     sign_in @negotiation.seller
     get user_negotiation_url(@negotiation)
-    assert_select ".payment-panel", text: /Awaiting payment.*10% platform fee/m
+    assert_select ".payment-panel", text: /Awaiting payment.*You receive\s+\$28,800\.00.*10% platform fee/m
     assert_select ".payment-panel button", count: 0
   end
 
@@ -58,15 +59,29 @@ class User::Negotiations::PaymentsControllerTest < ActionDispatch::IntegrationTe
     assert payment.reload.pending?
   end
 
-  test "the seller sees their share once the buyer has paid" do
+  test "the seller sees the payout once the buyer has paid" do
     payment = start_payment
     @kinko.pay(payment.kinko_charge_id)
-    payment.refresh_from_kinko!(kinko: @kinko)
+    with_fake_kinko(@kinko) { perform_enqueued_jobs { payment.refresh_from_kinko!(kinko: @kinko) } }
 
     sign_in @negotiation.seller
     get user_negotiation_url(@negotiation)
 
-    assert_select ".payment-panel", text: /Your share: \$28,800\.00 after the 10% platform fee \(\$3,200\.00\)/
+    assert_select ".payout-status-note.payout-paid",
+                  text: /Payout sent: \$28,800\.00 to your Kinko account, after the 10% platform fee \(\$3,200\.00\)/
+  end
+
+  test "Pay with Kinko waits for the seller's Kinko account" do
+    @negotiation.seller.update_column(:kinko_account_uuid, nil)
+
+    sign_in @negotiation.buyer
+    get user_negotiation_url(@negotiation)
+    assert_select ".payment-panel", text: /Kinko payment not available yet/
+    assert_select ".payment-panel button", count: 0
+
+    sign_in @negotiation.seller
+    get user_negotiation_url(@negotiation)
+    assert_select ".payment-panel a[href=?]", edit_user_kinko_account_path, text: "Add my Kinko account"
   end
 
   test "the seller cannot create a charge" do

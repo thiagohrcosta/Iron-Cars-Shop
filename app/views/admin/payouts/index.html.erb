@@ -1,0 +1,38 @@
+<div class="min-h-screen bg-slate-100 flex">
+  <%= render "shared/user_sidebar" %>
+
+  <main class="flex-1 payouts-admin">
+    <header class="payouts-admin-header">
+      <h1>Seller payouts</h1>
+      <p>Kinko payouts that are still on their way or that Kinko refused. Fix the cause, then retry: the same payout is never paid twice.</p>
+    </header>
+
+    <% if @payouts.any? %>
+      <table class="payouts-table">
+        <thead>
+          <tr><th>#</th><th>Sale</th><th>Seller</th><th>Amount</th><th>Status</th><th>Reason</th><th></th></tr>
+        </thead>
+        <tbody>
+          <% @payouts.each do |payout| %>
+            <% negotiation = payout.payment.negotiation %>
+            <tr id="<%= dom_id(payout) %>">
+              <td><%= payout.id %></td>
+              <td><%= negotiation.vehicle.full_name %></td>
+              <td><%= negotiation.seller.full_name %></td>
+              <td><%= cents_to_currency(payout.amount_cents) %></td>
+              <td><span class="payout-status payout-status-<%= payout.status %>"><%= payout.status.humanize %></span></td>
+              <td><%= payout_failure_reason(payout) %></td>
+              <td>
+                <% if payout.failed? %>
+                  <%= button_to "Retry", admin_payout_retry_path(payout), class: "payouts-retry-btn" %>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <p class="payouts-empty">Every seller has been paid.</p>
+    <% end %>
+  </main>
+</div>

@@ -16,6 +16,7 @@
   <%= app_nav_link "IRON AI", crm_path(anchor: "funnel"), icon: "spark" %>
 
   <p>Account</p>
+  <%= app_nav_link "Kinko Payouts", edit_user_kinko_account_path, icon: "card" %>
   <%= app_nav_link "Settings", edit_user_registration_path, icon: "settings" %>
   <%= button_to destroy_user_session_path, method: :delete, class: "app-nav__link" do %><%= icon "logout" %> <span>Log out</span><% end %>
 </nav>

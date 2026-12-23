@@ -22,7 +22,17 @@ class User < ApplicationRecord
             :address_country,
             presence: true
 
+  validates :kinko_account_uuid, format: { with: /\A\h{8}-\h{4}-\h{4}-\h{4}-\h{12}\z/, message: "must be a Kinko account number" },
+                                 allow_blank: true
+
+  normalizes :kinko_account_uuid, with: ->(uuid) { uuid.strip.downcase.presence }
+
   enum :role, { user: 0, admin: 1, agent: 2 }
+
+  # Sellers are paid their share of a Kinko sale on this account.
+  def kinko_payouts?
+    kinko_account_uuid.present?
+  end
 
   def active_subscription
     subscription if subscription&.active_access?
