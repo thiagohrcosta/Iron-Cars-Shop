@@ -1,0 +1,6 @@
+<% if user_signed_in? %>
+  <%= link_to user_dashboard_path, class: "button button--ghost" do %><%= icon "user" %> Dashboard<% end %>
+<% else %>
+  <%= link_to new_user_session_path, class: "button button--ghost" do %><%= icon "user" %> Login<% end %>
+<% end %>
+<%= link_to new_user_vehicle_path, class: "button button--primary" do %><%= icon "plus" %> List your car<% end %>

@@ -7,14 +7,16 @@
 
 .lead-chat__launcher {
   position: relative;
-  display: inline-flex;
+  display: flex;
+  margin-left: auto;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-width: 72px;
-  height: 72px;
-  border: none;
+  min-width: 80px;
+  height: 80px;
+  border: 1px solid rgb(90 140 235 / 0.6);
   border-radius: 999px;
-  background: linear-gradient(135deg, #0f172a, #1d4ed8);
+  background: linear-gradient(160deg, #0a1d4d, #0b46d8);
   color: #fff;
   font-weight: 700;
   box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
@@ -181,11 +183,10 @@
   .lead-chat {
     right: 12px;
     bottom: 12px;
-    left: 12px;
   }
 
   .lead-chat__panel {
-    width: 100%;
+    width: calc(100vw - 24px);
     height: 70vh;
   }
 }

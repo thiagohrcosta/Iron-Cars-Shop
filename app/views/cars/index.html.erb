@@ -70,6 +70,7 @@
 
         <%= form_with url: cars_path, method: :get, class: "filter-form", local: true do |f| %>
           <%= f.hidden_field :body_type, value: params[:body_type] if params[:body_type].present? %>
+          <%= f.hidden_field :car_model_id, value: params[:car_model_id] if params[:car_model_id].present? %>
           
           <div class="filter-row">
             <div class="filter-header" onclick="this.parentElement.classList.toggle('open')">
@@ -217,7 +218,7 @@
               <article>
                 <% if index == 0 %><span class="tag featured">Featured</span><% end %>
                 <% if index == 1 %><span class="tag special">Special offer</span><% end %>
-                <%= image_tag(vehicle.photos.attached? ? url_for(vehicle.photos.first) : "carbanner.png", alt: vehicle.full_name) %>
+                <%= vehicle_cover(vehicle, loading: (index < 3 ? "eager" : "lazy")) %>
                 <h3><%= vehicle.full_name %></h3>
                 <p class="meta"><%= number_with_delimiter(vehicle.mileage) %> mi - <%= vehicle.user&.address_city.presence || "Los Angeles" %></p>
                 <p class="price"><%= number_to_currency(vehicle.price_cents / 100.0, precision: 0) %></p>
@@ -229,7 +230,7 @@
               <article>
                 <% if index == 0 %><span class="tag featured">Featured</span><% end %>
                 <% if index == 1 %><span class="tag special">Special offer</span><% end %>
-                <%= image_tag "carbanner.png", alt: "Car" %>
+                <%= image_tag "vehicles/coupe.webp", alt: "" %>
                 <h3>Tesla Model 3 <%= 2022 - (index % 3) %></h3>
                 <p class="meta">44,000 mi - San Francisco</p>
                 <p class="price"><%= number_to_currency(44_500 - ((index % 4) * 1_100), precision: 0) %></p>

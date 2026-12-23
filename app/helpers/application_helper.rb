@@ -1,4 +1,14 @@
 module ApplicationHelper
+  # Draws a symbol from app/assets/images/icons.svg.
+  def icon(name, **options)
+    tag.svg(tag.use(href: "#{asset_path("icons.svg")}##{name}"), "aria-hidden": true, **options, class: [ "icon", options[:class] ])
+  end
+
+  # Marketing pages share the navbar and the dark theme; the signed-in area has its own shell.
+  def public_page?
+    controller_name.in?(%w[ pages cars ])
+  end
+
   def dashboard_sidebar_icon(name)
     icons = {
       dashboard: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h8V3H3v10Zm10 8h8V3h-8v18ZM3 21h8v-6H3v6Z" fill="currentColor"/></svg>',

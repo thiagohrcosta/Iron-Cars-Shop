@@ -1,0 +1,10 @@
+<%= link_to cars_path(body_type: category[:body_type]), class: "category-card reveal" do %>
+  <%= image_tag "home/category-#{category[:image]}.webp", alt: "", width: 720, height: 358, loading: "lazy" %>
+  <span class="category-card__label">
+    <%= icon category[:image] %>
+    <span>
+      <strong><%= category[:name] %></strong>
+      <small><%= number_with_delimiter(category[:count]) %> vehicles</small>
+    </span>
+  </span>
+<% end %>

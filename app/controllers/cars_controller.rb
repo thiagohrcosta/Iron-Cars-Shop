@@ -12,6 +12,7 @@ class CarsController < ApplicationController
       @vehicles_query = @vehicles_query.where(car_models: { body_type: params[:body_type] }) if params[:body_type].present?
       @vehicles_query = @vehicles_query.where(car_models: { brand_id: params[:brand_id] }) if params[:brand_id].present?
     end
+    @vehicles_query = @vehicles_query.where(car_model_id: params[:car_model_id]) if params[:car_model_id].present?
     @vehicles_query = @vehicles_query.where("vehicles.year >= ?", params[:min_year]) if params[:min_year].present?
     @vehicles_query = @vehicles_query.where("vehicles.year <= ?", params[:max_year]) if params[:max_year].present?
     @vehicles_query = @vehicles_query.where("vehicles.price_cents >= ?", params[:min_price].to_i * 100) if params[:min_price].present?

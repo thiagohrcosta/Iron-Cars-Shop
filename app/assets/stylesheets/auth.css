@@ -1,0 +1,46 @@
+.auth-page {
+  background: radial-gradient(70% 90% at 100% 0, #052357, transparent), var(--ink);
+}
+
+.auth-brand {
+  position: relative;
+  background:
+    linear-gradient(90deg, rgb(2 11 29 / 0.55), rgb(2 11 29 / 0.8)),
+    url("/home/benefits-car.webp") left center / cover;
+}
+
+.auth-brand__logo {
+  width: 300px;
+  height: auto;
+  margin: 0 0 1.5rem -1rem;
+}
+
+.auth-brand__title {
+  margin-bottom: 1.5rem;
+  font: italic 900 clamp(2rem, 3vw, 3rem) / 1.08 "Montserrat Black", sans-serif;
+  letter-spacing: -0.035em;
+}
+
+.auth-card {
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.auth-card :is(h2, label) {
+  color: var(--text);
+}
+
+.auth-card :is(p, span) {
+  color: var(--text-soft);
+}
+
+.auth-card a {
+  color: #6cb0ff;
+}
+
+.auth-card :is(input:not([type="submit"], [type="checkbox"]), select) {
+  border-color: var(--line);
+  background: var(--ink-raised);
+  color: var(--text);
+  color-scheme: dark;
+}

@@ -1,3 +1,5 @@
+![Iron Cars Shop: automotive CRM and marketplace](docs/images/readme-banner.webp)
+
 # 🚗 Iron Cars Shop
 
 A full-featured vehicle marketplace platform with **AI-driven lead generation**, **automatic offer matching**, **an integrated negotiation CRM**, and a **paid analytics dashboard (Stripe subscriptions)**.
