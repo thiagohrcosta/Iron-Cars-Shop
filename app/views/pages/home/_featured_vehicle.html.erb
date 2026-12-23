@@ -1,0 +1,11 @@
+<article class="vehicle-card reveal">
+  <div class="vehicle-card__photo"><%= vehicle_cover(vehicle, loading: "lazy") %></div>
+  <% if vehicle_iteration.first? %><span class="badge">Featured</span><% end %>
+  <button type="button" class="vehicle-card__save" aria-label="Save <%= vehicle.full_name %>" aria-pressed="false"
+    data-controller="favorite" data-favorite-id-value="<%= vehicle.id %>" data-action="favorite#toggle"><%= icon "heart" %></button>
+  <h3><%= vehicle.full_name %></h3>
+  <div class="vehicle-card__meta">
+    <p><%= number_to_currency(vehicle.price, precision: 0) %></p>
+    <%= link_to "View Details", car_path(vehicle), class: "button button--primary button--small", "aria-label": "View details of #{vehicle.full_name}" %>
+  </div>
+</article>

@@ -1,0 +1,34 @@
+<%# locals: (negotiations:) %>
+<section class="panel" aria-labelledby="leads-title">
+  <header class="panel__head">
+    <h2 class="panel__title" id="leads-title"><%= icon "users" %> Recent Leads</h2>
+    <%= link_to user_negotiations_path do %>View All Leads <%= icon "arrow-right" %><% end %>
+  </header>
+
+  <% if negotiations.any? %>
+    <div class="leads-scroll">
+      <table class="leads">
+        <thead><tr><th>Customer</th><th>Vehicle Interest</th><th>Stage</th><th>Last Activity</th><th>Actions</th></tr></thead>
+        <tbody>
+          <% negotiations.each do |negotiation| %>
+            <% customer = negotiation.counterpart_name_for(current_user) %>
+            <tr>
+              <td><span class="leads__customer"><%= render "shared/avatar", name: customer %> <%= customer %></span></td>
+              <td><%= negotiation.vehicle.full_name %></td>
+              <td><%= stage_badge negotiation %></td>
+              <td><%= time_ago_in_words negotiation.updated_at %> ago</td>
+              <td>
+                <span class="leads__actions">
+                  <%= link_to user_negotiation_path(negotiation), "aria-label": "Open chat with #{customer}" do %><%= icon "chat" %><% end %>
+                  <%= mail_to negotiation.counterpart_email_for(current_user), "aria-label": "Email #{customer}" do %><%= icon "mail" %><% end %>
+                </span>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% else %>
+    <p class="panel__empty">No leads yet. They show up here as soon as a buyer asks about one of your cars.</p>
+  <% end %>
+</section>

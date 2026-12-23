@@ -1,0 +1,265 @@
+/* Kinko, the payment gateway, on the public pages and the dashboard */
+
+.button--kinko {
+  border-color: #ff6a6f;
+  background: linear-gradient(180deg, #e0242b, #b9151c);
+  box-shadow: 0 8px 26px rgb(224 36 43 / 0.35);
+}
+
+.kinko {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(46% 60% at 82% 30%, rgb(224 36 43 / 0.24), transparent),
+    radial-gradient(46% 60% at 14% 40%, rgb(11 92 230 / 0.3), transparent),
+    var(--ink);
+  text-align: center;
+}
+
+.kinko .crm-section {
+  display: grid;
+  justify-items: center;
+}
+
+.kinko__logo {
+  width: 210px;
+  height: auto;
+  margin-bottom: 1.4rem;
+}
+
+.kinko .lead {
+  max-width: 46rem;
+}
+
+.kinko .display em {
+  color: #ff6a6f;
+}
+
+.kinko__note {
+  margin-top: 1rem;
+  color: var(--text-soft);
+  font-size: 0.88rem;
+}
+
+.kinko .crm-features {
+  width: 100%;
+  margin-block: 2.6rem 2.2rem;
+}
+
+.kinko-flow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2rem, 7vw, 7rem);
+  width: 100%;
+  max-width: 1120px;
+  margin-top: 2.6rem;
+}
+
+.kinko-flow li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  padding: 1.6rem 1rem 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--panel), #061329;
+}
+
+.kinko-flow__seller {
+  border-color: rgb(255 106 111 / 0.75) !important;
+  box-shadow: 0 0 60px rgb(224 36 43 / 0.3);
+}
+
+.kinko-flow li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: clamp(2rem, 7vw, 7rem);
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue-bright), #ff5a60);
+}
+
+/* The money moving from one account to the next. */
+.kinko-flow li:not(:last-child)::after {
+  content: "$";
+  position: absolute;
+  top: calc(50% - 14px);
+  left: 100%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #34d38c;
+  color: #03220f;
+  font-weight: 900;
+  offset-path: path("M0 15H75");
+  offset-rotate: 0deg;
+  animation: kinko-coin 3.2s var(--ease) infinite;
+}
+
+.kinko-flow li:nth-child(2)::after {
+  animation-delay: 1s !important;
+}
+
+@keyframes kinko-coin {
+  0% { opacity: 0; offset-distance: 0% }
+  15%, 45% { opacity: 1 }
+  60%, 100% { opacity: 0; offset-distance: 100% }
+}
+
+.kinko-flow__icon {
+  display: grid;
+  place-items: center;
+  height: 64px;
+  margin-bottom: 0.5rem;
+  color: #6cb0ff;
+  font-size: 2.6rem;
+}
+
+.kinko-flow__icon img {
+  width: auto;
+  height: 58px;
+}
+
+.kinko-flow strong {
+  font-size: clamp(1.4rem, 2vw, 1.9rem);
+  font-weight: 900;
+}
+
+.kinko-flow small {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+}
+
+.kinko-flow__seller small {
+  color: #5fe3a5;
+  font-weight: 700;
+}
+
+.kinko-strip,
+.kinko-panel {
+  display: flex;
+  align-items: center;
+  gap: 1rem 2rem;
+}
+
+.kinko-strip {
+  margin-top: 2.8rem;
+  padding: 1.5rem clamp(1.2rem, 2.5vw, 2.4rem);
+  border: 1px solid rgb(255 106 111 / 0.5);
+  text-align: left;
+  border-radius: 18px;
+  background: radial-gradient(60% 200% at 0 50%, rgb(224 36 43 / 0.26), transparent), #061329;
+}
+
+.kinko-strip > img,
+.kinko-panel > img {
+  flex: none;
+  width: 150px;
+  height: auto;
+}
+
+.kinko-panel > img {
+  width: 116px;
+}
+
+.kinko-strip > div,
+.kinko-panel > div {
+  flex: 1;
+}
+
+.kinko-strip h3 {
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.kinko-strip p {
+  color: #d5e0f3;
+}
+
+.kinko-panel {
+  border-color: rgb(255 106 111 / 0.45);
+  background: radial-gradient(40% 200% at 0 50%, rgb(224 36 43 / 0.2), transparent), rgb(6 19 41 / 0.85);
+}
+
+.kinko-panel h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.kinko-panel h2 .icon {
+  color: #5fe3a5;
+  stroke-width: 3;
+}
+
+.kinko-panel p,
+.kinko-panel dt {
+  color: var(--text-soft);
+  font-size: 0.92rem;
+}
+
+.kinko-panel dl {
+  display: flex;
+  gap: 2rem;
+}
+
+.kinko-panel dd {
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.site-footer__kinko {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.site-footer__kinko img {
+  width: 82px;
+  height: auto;
+}
+
+@media (max-width: 860px) {
+  .kinko-flow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+    max-width: 380px;
+  }
+
+  .kinko-flow li:not(:last-child)::before {
+    top: 100%;
+    left: 50%;
+    width: 2px;
+    height: 3rem;
+    background: linear-gradient(180deg, var(--blue-bright), #ff5a60);
+  }
+
+  .kinko-flow li:not(:last-child)::after {
+    top: calc(100% + 0.5rem);
+    left: calc(50% - 14px);
+    offset-path: none;
+  }
+
+  .kinko-strip,
+  .kinko-panel {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kinko-flow li::after {
+    animation: none !important;
+    offset-distance: 50%;
+  }
+}

@@ -46,7 +46,20 @@ class User::AnalyticsControllerTest < ActionDispatch::IntegrationTest
     get user_analytics_url
 
     assert_response :success
-    assert_includes response.body, @vehicle.full_name
+    assert_select ".leads td", @vehicle.full_name
+    assert_select ".range-tabs a[aria-current]", "30 days"
+  end
+
+  test "shows the plans to a seller without a subscription" do
+    sign_in create_user("browsing@example.com", "Browsing Seller")
+
+    get user_analytics_url
+
+    Subscription::PLANS.each do |plan|
+      assert_select ".plan h3", plan[:title]
+      assert_select ".plan__price", plan[:price]
+      assert_select ".plan form[action=?]", user_billing_checkout_path(plan: plan[:key])
+    end
   end
 
   test "forbids analytics data for user without subscription" do

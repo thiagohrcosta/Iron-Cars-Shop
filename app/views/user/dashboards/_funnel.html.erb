@@ -1,0 +1,21 @@
+<%# locals: (funnel:) %>
+<section id="funnel" aria-labelledby="funnel-title">
+  <header class="panel__head">
+    <h2 class="panel__title" id="funnel-title"><%= icon "funnel" %> Sales Funnel</h2>
+    <%= link_to user_negotiations_path do %>View Leads <%= icon "arrow-right" %><% end %>
+  </header>
+  <div class="funnel-chart">
+    <svg viewBox="0 0 150 175" aria-hidden="true">
+      <% funnel.size.times do |index| %>
+        <% inset = index * 12 %>
+        <polygon class="funnel-chart__step funnel-chart__step--<%= index + 1 %>"
+          points="<%= inset %>,<%= index * 35 %> <%= 150 - inset %>,<%= index * 35 %> <%= 140 - inset %>,<%= index * 35 + 33 %> <%= inset + 10 %>,<%= index * 35 + 33 %>" />
+      <% end %>
+    </svg>
+    <dl>
+      <% funnel.each do |stage, count| %>
+        <div><dt><%= stage %></dt><dd><%= number_with_delimiter(count) %></dd></div>
+      <% end %>
+    </dl>
+  </div>
+</section>

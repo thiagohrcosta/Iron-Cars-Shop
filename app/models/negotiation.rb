@@ -79,7 +79,7 @@ class Negotiation < ApplicationRecord
   end
 
   def seller_replied?
-    negotiation_messages.where(user_id: seller_id).exists?
+    negotiation_messages.any? { |message| message.user_id == seller_id }
   end
 
   def lead_stale_without_offers?

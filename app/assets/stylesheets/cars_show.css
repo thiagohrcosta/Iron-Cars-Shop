@@ -1,11 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800;900&display=swap');
-
 .listing-page {
-  background: radial-gradient(circle at top center, #ffffff 0%, #e2e8f1 100%);
+  container-type: inline-size;
+  background: radial-gradient(90% 600px at 50% 0, #052357, transparent), var(--ink);
   min-height: 100vh;
   padding: 2rem 0 4rem;
-  font-family: 'Roboto', sans-serif;
-  color: #1e365f;
+  color: var(--text);
 }
 
 .listing-wrap {
@@ -14,7 +12,7 @@
 }
 
 .listing-header h1 {
-  color: #1a2b49;
+  color: var(--text);
   font-size: clamp(2rem, 3.5vw, 3.2rem);
   font-weight: 800;
   letter-spacing: -0.03em;
@@ -22,14 +20,14 @@
 }
 
 .listing-header p {
-  color: #5b6f8d;
+  color: var(--text-soft);
   font-size: 1.1rem;
   font-weight: 500;
 }
 
 .listing-header p span {
   margin: 0 0.4rem;
-  color: #a0aec0;
+  color: var(--text-soft);
 }
 
 .listing-grid {
@@ -47,11 +45,9 @@
 .price-card,
 .dealer-card,
 .similar-cars-card {
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  border: 1px solid var(--line);
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.65);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 10px 30px rgba(10, 29, 65, 0.05), inset 0 2px 4px rgba(255, 255, 255, 0.8);
+  background: var(--panel);
 }
 
 .gallery-card {
@@ -76,10 +72,9 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background: rgba(255, 255, 255, 0.3);
-  backdrop-filter: blur(5px);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  color: #333;
+  background: rgb(2 11 29 / 0.65);
+  border: 1px solid var(--line);
+  color: #fff;
   width: 50px;
   height: 50px;
   border-radius: 25px;
@@ -93,7 +88,7 @@
 }
 
 .gallery-nav-btn:hover {
-  background: rgba(255, 255, 255, 0.7);
+  background: var(--blue);
 }
 
 .gallery-nav-btn.left {
@@ -113,7 +108,7 @@
   font-size: 0.85rem;
   font-weight: 700;
   color: #fff;
-  background: linear-gradient(135deg, #4ad194, #22a969);
+  background: linear-gradient(135deg, #14804f, #0d6b40);
   box-shadow: 0 4px 10px rgba(34, 169, 105, 0.3);
   display: flex;
   align-items: center;
@@ -157,12 +152,12 @@
   align-items: baseline;
   gap: 1.5rem;
   margin-bottom: 1.2rem;
-  border-bottom: 2px solid #dde6f1;
+  border-bottom: 1px solid var(--line);
   padding-bottom: 0.5rem;
 }
 
 .spec-tabs strong {
-  color: #1f3f75;
+  color: var(--text);
   font-size: 1.6rem;
   font-weight: 800;
   position: relative;
@@ -180,7 +175,7 @@
 }
 
 .spec-tabs span {
-  color: #7a8ba3;
+  color: var(--text-soft);
   font-size: 1.1rem;
   font-weight: 500;
 }
@@ -196,17 +191,17 @@
   justify-content: space-between;
   align-items: center;
   padding: 0.5rem 0;
-  border-bottom: 1px dotted #cbd5e1;
+  border-bottom: 1px dotted var(--line);
 }
 
 .spec-grid b {
-  color: #5b6f8d;
+  color: var(--text-soft);
   font-size: 1.05rem;
   font-weight: 500;
 }
 
 .spec-grid span {
-  color: #1f3861;
+  color: var(--text);
   font-weight: 700;
   font-size: 1.05rem;
   text-align: right;
@@ -214,14 +209,14 @@
 
 .about-card h2,
 .history-card h2 {
-  color: #1f3861;
+  color: var(--text);
   font-size: 1.6rem;
   font-weight: 800;
   margin-bottom: 0.8rem;
 }
 
 .about-card p {
-  color: #506482;
+  color: var(--text-soft);
   line-height: 1.7;
   font-size: 1.05rem;
 }
@@ -233,9 +228,9 @@
 }
 
 .history-row article {
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--line);
   border-radius: 12px;
-  background: linear-gradient(180deg, #ffffff 0%, #f4f7fb 100%);
+  background: linear-gradient(180deg, #101a29, #061022);
   padding: 0.6rem;
   box-shadow: 0 6px 15px rgba(0, 0, 0, 0.04);
   text-align: center;
@@ -250,7 +245,7 @@
 }
 
 .history-row h3 {
-  color: #1a2e51;
+  color: var(--text);
   font-size: 0.9rem;
   font-weight: 700;
   min-height: 2lh;
@@ -264,7 +259,7 @@
 }
 
 .history-row p {
-  color: #15458f;
+  color: #8fbdff;
   font-size: 1.15rem;
   font-weight: 900;
 }
@@ -277,11 +272,11 @@
 .price-top {
   display: flex;
   justify-content: space-between;
-  color: #667894;
+  color: var(--text-soft);
   font-size: 1rem;
   font-weight: 600;
   padding-bottom: 1rem;
-  border-bottom: 1px solid #e1e8f3;
+  border-bottom: 1px solid var(--line);
 }
 
 .price-top div {
@@ -293,12 +288,12 @@
 }
 
 .price-top div:hover {
-  color: #1a2b49;
+  color: var(--text);
 }
 
 .price-card h3 {
   margin-top: 1rem;
-  color: #1a2b49;
+  color: var(--text);
   font-size: 1.8rem;
   font-weight: 800;
   line-height: 1.2;
@@ -306,12 +301,12 @@
 
 .price-card .meta {
   margin-top: 0.4rem;
-  color: #5b6f8d;
+  color: var(--text-soft);
   font-size: 1rem;
 }
 
 .value {
-  color: #0e3b81;
+  color: #8fbdff;
   font-size: 2.8rem;
   line-height: 1;
   font-weight: 900;
@@ -350,14 +345,13 @@
 }
 
 .btn-secondary {
-  color: #334c72;
-  background: linear-gradient(180deg, #fdfdfd, #e3e9f3);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06), inset 0 2px 0 #fff;
-  border: 1px solid #d4def0;
+  color: #fff;
+  background: transparent;
+  border: 1px solid rgb(255 255 255 / 0.6);
 }
 
 .btn-secondary:hover {
-  background: linear-gradient(180deg, #ffffff, #d8e0ed);
+  background: rgb(255 255 255 / 0.1);
   transform: translateY(-1px);
 }
 
@@ -366,17 +360,17 @@
   display: flex;
   flex-direction: column;
   gap: 0.8rem;
-  background: #f4f7fb;
+  background: rgb(120 160 220 / 0.08);
   padding: 1.2rem;
   border-radius: 12px;
-  border: 1px solid #e2e8f0;
+  border: 1px solid rgb(140 170 220 / 0.16);
 }
 
 .checks li {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  color: #2d4566;
+  color: var(--text);
   font-size: 1.05rem;
   font-weight: 500;
   list-style: none;
@@ -391,8 +385,7 @@
 
 .feature-box {
   margin-top: 1rem;
-  border: 1px dashed #cbd5e1;
-  background: #fbfcfd;
+  border: 1px dashed var(--line);
   border-radius: 12px;
   padding: 1rem;
   display: flex;
@@ -405,18 +398,17 @@
   align-items: center;
   gap: 0.6rem;
   font-size: 0.95rem;
-  color: #506482;
+  color: var(--text-soft);
 }
 
 .btn-delivery {
   margin-top: 1rem;
   height: 48px;
-  background: linear-gradient(180deg, #f0f4f9, #dce4f0);
-  border: 1px solid #cbd5e1;
-  color: #1e365f;
+  background: rgb(120 160 220 / 0.1);
+  border: 1px solid var(--line);
+  color: var(--text);
   font-size: 0.95rem;
   font-weight: 700;
-  box-shadow: inset 0 1px 0 #fff;
 }
 
 .dealer-card {
@@ -465,7 +457,6 @@
 
 .dealer-info {
   padding: 1.2rem;
-  background: #fff;
   display: flex;
   flex-direction: column;
 }
@@ -489,7 +480,7 @@
 }
 
 .dealer-title-wrap h4 {
-  color: #152b4e;
+  color: var(--text);
   font-size: 1.1rem;
   font-weight: 800;
 }
@@ -500,7 +491,7 @@
 }
 
 .dealer-title-wrap p {
-  color: #617390;
+  color: var(--text-soft);
   font-size: 0.85rem;
   margin-top: 0.1rem;
 }
@@ -530,7 +521,7 @@
   margin: 3rem 0 1.5rem;
   font-size: 1.8rem;
   font-weight: 800;
-  color: #1a2b49;
+  color: var(--text);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -541,15 +532,15 @@
   content: '';
   flex: 1;
   height: 1px;
-  background: #d0d8e4;
+  background: var(--line);
   margin: 0 1rem;
 }
 
 .calculator-card {
   padding: 1.5rem;
-  background: rgba(255, 255, 255, 0.8);
+  background: var(--panel);
   border-radius: 12px;
-  border: 1px solid #d4def0;
+  border: 1px solid var(--line);
   display: flex;
   align-items: flex-end;
   gap: 1rem;
@@ -566,17 +557,19 @@
 .calc-field label {
   font-size: 0.9rem;
   font-weight: 600;
-  color: #3b4d66;
+  color: var(--text-soft);
 }
 
 .calc-field select,
 .calc-field input {
   height: 45px;
   border-radius: 8px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--line);
   padding: 0 0.8rem;
   font-size: 1rem;
-  background: #fff;
+  background: var(--ink-raised);
+  color: var(--text);
+  color-scheme: dark;
 }
 
 .btn-simulate {
@@ -591,13 +584,13 @@
   box-shadow: 0 5px 15px rgba(20, 73, 170, 0.25);
 }
 
-@media (max-width: 1060px) {
+@container (max-width: 1060px) {
   .listing-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-@media (max-width: 760px) {
+@container (max-width: 760px) {
   .gallery-thumbs {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

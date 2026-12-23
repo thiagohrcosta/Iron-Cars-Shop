@@ -1,7 +1,9 @@
-<div class="min-h-screen bg-slate-100 flex">
+<% content_for :app_shell, true %>
+<div class="app-shell">
   <%= render "shared/user_sidebar" %>
 
-  <main class="flex-1">
+  <main class="app-main">
+    <%= render "shared/app_topbar" %>
     <%= render "user/negotiations/workspace" %>
   </main>
 </div>

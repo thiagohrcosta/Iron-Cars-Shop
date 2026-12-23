@@ -5,6 +5,9 @@ class NegotiationMessage < ApplicationRecord
   validates :content, presence: true, length: { maximum: 2000 }
   validate :author_present
 
+  scope :offers, -> { where("negotiation_messages.content LIKE ?", "#{Negotiation::OFFER_MESSAGE_PREFIX}%") }
+  scope :from_customers, -> { joins(:negotiation).where("negotiation_messages.user_id IS DISTINCT FROM negotiations.seller_id") }
+
   def author_name
     return "You" if user.present?
     return negotiation.lead.name if negotiation.lead&.name.present?

@@ -3,6 +3,10 @@
 # for (sold_price_cents), never by the SOLD badge's expiry or the asking price.
 class SellerReport
   TOP_VEHICLES_LIMIT = 5
+  SOURCE_NAMES = {
+    nil => "Marketplace", "agent_lead" => "AI assistant", "iron_cars_website" => "Website",
+    "facebook_ads" => "Facebook Ads", "referral" => "Referral"
+  }.freeze
 
   attr_reader :seller, :days
 
@@ -42,7 +46,42 @@ class SellerReport
       .limit(TOP_VEHICLES_LIMIT)
   end
 
+  def funnel
+    SalesFunnel.new(negotiations_in_period).stages
+  end
+
+  # Where the period's leads came from, most common first. A buyer who opened
+  # the negotiation from the listing has no Lead behind it.
+  def lead_sources
+    counts = negotiations_in_period.left_joins(:lead).group("leads.source").count
+
+    counts.map { |source, count| { name: SOURCE_NAMES.fetch(source), count: count, percent: (count * 100.0 / counts.values.sum).round } }
+      .sort_by { |source| -source[:count] }
+  end
+
+  # Leads and offers per vehicle, keyed by vehicle id.
+  def interest_in(vehicles)
+    negotiations = seller.negotiations_as_seller.where(vehicle: vehicles)
+    offers = NegotiationMessage.offers.joins(:negotiation).merge(negotiations).group("negotiations.vehicle_id").count
+    leads = negotiations.group(:vehicle_id).count
+
+    vehicles.to_h { |vehicle| [ vehicle.id, { leads: leads.fetch(vehicle.id, 0), offers: offers.fetch(vehicle.id, 0) } ] }
+  end
+
+  # How long the cars on the marketplace have been waiting for a buyer.
+  def inventory_ages
+    {
+      "Up to 7 days" => published_listings.where(published_at: 7.days.ago..).count,
+      "8 to 30 days" => published_listings.where(published_at: 30.days.ago...7.days.ago).count,
+      "Over 30 days" => published_listings.where(published_at: ...30.days.ago).count
+    }
+  end
+
   private
+
+  def negotiations_in_period
+    seller.negotiations_as_seller.where(created_at: dates.first.beginning_of_day..)
+  end
 
   def dates
     @dates ||= (days.days.ago.to_date..Date.current).to_a
@@ -69,9 +108,10 @@ class SellerReport
     count.positive? ? sales.sum(:sold_price_cents) / count.to_f : 0
   end
 
+  # Accepted negotiations only: a car sold outside the platform has no negotiation to convert.
   def conversion_rate
-    negotiations = seller.negotiations_as_seller.count
-    negotiations.positive? ? (sales.count * 100.0 / negotiations).round(1) : 0.0
+    total = negotiations_in_period.count
+    total.positive? ? (negotiations_in_period.accepted.count * 100.0 / total).round(1) : 0.0
   end
 
   def revenue_by_day

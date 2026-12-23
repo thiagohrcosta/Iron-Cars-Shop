@@ -1,0 +1,23 @@
+<% content_for :title, "Dealership CRM with AI lead capture | Iron Cars Shop" %>
+<% content_for :description, "Capture leads with an AI assistant, match them to your inventory, negotiate in real time and get paid automatically with Kinko. Plans from #{@plans.first[:price]}." %>
+<% content_for :head, preload_link_tag("montserrat-black-italic.woff2") %>
+
+<div class="home crm">
+  <%= render "pages/crm/hero", plans: @plans %>
+  <%= render "pages/crm/journey" %>
+  <%= render "pages/crm/funnel" %>
+  <%= render "pages/crm/pipeline" %>
+  <%= render "pages/crm/kinko" %>
+  <%= render "pages/crm/advantages" %>
+  <%= render "pages/crm/features" %>
+  <%= render "pages/crm/pricing", plans: @plans %>
+  <%= render "pages/crm/faq" %>
+
+  <section class="crm-closing container reveal" aria-labelledby="closing-title">
+    <h2 class="display" id="closing-title">Your next buyer is already asking. <em>Be the one who answers.</em></h2>
+    <div class="button-row">
+      <%= link_to "Create your account", new_user_registration_path, class: "button button--primary" %>
+      <%= mail_to "support@ironcars.com", "Request a demo", subject: "Iron Cars CRM demo", class: "button button--ghost" %>
+    </div>
+  </section>
+</div>

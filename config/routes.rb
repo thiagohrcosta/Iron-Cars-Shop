@@ -4,6 +4,7 @@ Rails.application.routes.draw do
   devise_for :users, controllers: { registrations: "users/registrations" }
 
   root "pages#home"
+  get "crm", to: "pages#crm"
   get "cars", to: "cars#index", as: :cars
   get "cars/:id", to: "cars#show", as: :car
   post "lead_chat/messages", to: "lead_chat_messages#create", as: :lead_chat_messages
@@ -20,6 +21,10 @@ Rails.application.routes.draw do
 
   namespace :admin do
     get "dashboard", to: "dashboards#show"
+    resources :sales, only: :index
+    resources :payouts, only: :index do
+      resource :retry, only: :create, module: :payouts
+    end
     resources :leads, only: [ :index, :create, :update ] do
       member do
         post :distribute
@@ -40,6 +45,7 @@ Rails.application.routes.draw do
     get "analytics", to: "analytics#show"
     get "analytics/data", to: "analytics#data"
     post "billing/checkout", to: "billing#create_checkout_session", as: :billing_checkout
+    resource :kinko_account, only: [ :edit, :update ]
 
     resources :negotiations, only: [ :index, :show, :create ] do
       scope module: :negotiations do

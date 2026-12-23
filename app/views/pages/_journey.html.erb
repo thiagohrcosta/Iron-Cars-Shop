@@ -1,0 +1,17 @@
+<% steps = [
+  { icon: "spark", title: "AI greets", text: "The chat qualifies every visitor, day and night." },
+  { icon: "user", title: "Lead is born", text: "Name, contact, budget and region, already organized." },
+  { icon: "target", title: "Best match", text: "The lead is scored against your published cars." },
+  { icon: "mail", title: "Email connects", text: "New messages reach both sides by email." },
+  { icon: "handshake", title: "Deal closes", text: "Chat, offers and acceptance in a single thread." },
+  { icon: "card", title: "Kinko pays", text: "The buyer pays and your share is sent automatically." }
+] %>
+<ol class="journey">
+  <% steps.each do |step| %>
+    <li class="reveal">
+      <span class="benefit-card__icon"><%= icon step[:icon] %></span>
+      <h3><%= step[:title] %></h3>
+      <p><%= step[:text] %></p>
+    </li>
+  <% end %>
+</ol>

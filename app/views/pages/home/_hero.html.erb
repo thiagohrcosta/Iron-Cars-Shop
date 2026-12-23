@@ -1,0 +1,37 @@
+<%# Back to front: wall, floor, smoke, car, headlight glow, front smoke, copy. Depth is how far each layer travels, in pixels. %>
+<section class="hero" data-controller="parallax intro" data-intro-ready-class="is-ready">
+  <div class="hero__stage" aria-hidden="true">
+    <div class="hero__scene">
+      <div class="hero__layer hero__wall" data-parallax-target="layer" data-depth="-10">
+        <%= image_tag "home/hero-wall.webp", alt: "", srcset: { "home/hero-wall-1000.webp" => "1000w", "home/hero-wall.webp" => "1920w" }, sizes: "(max-width: 760px) 125vw, 72vw", fetchpriority: "high" %>
+      </div>
+      <div class="hero__layer hero__floor" data-parallax-target="layer" data-depth="-18">
+        <%= image_tag "home/hero-wall.webp", alt: "", srcset: { "home/hero-wall-1000.webp" => "1000w", "home/hero-wall.webp" => "1920w" }, sizes: "(max-width: 760px) 125vw, 72vw" %>
+      </div>
+      <div class="hero__layer hero__smoke hero__smoke--back" data-parallax-target="layer" data-depth="12"><div></div></div>
+
+      <div class="hero__layer hero__car" data-parallax-target="layer" data-depth="26">
+        <div class="hero__car-body">
+          <%= image_tag "home/hero-car.webp", alt: "", width: 1920, height: 819, srcset: { "home/hero-car-1000.webp" => "1000w", "home/hero-car.webp" => "1920w" }, sizes: "(max-width: 760px) 96vw, 53vw", fetchpriority: "high", data: { intro_target: "image" } %>
+          <div class="hero__sheen"><div></div></div>
+        </div>
+        <%= image_tag "home/hero-lamps.webp", alt: "", class: "hero__lamps", data: { intro_target: "image" } %>
+        <%= image_tag "home/hero-bloom.webp", alt: "", class: "hero__bloom" %>
+        <div class="hero__beam hero__beam--left"></div>
+        <div class="hero__beam hero__beam--right"></div>
+      </div>
+
+      <div class="hero__layer hero__smoke hero__smoke--front" data-parallax-target="layer" data-depth="44"><div></div></div>
+    </div>
+  </div>
+
+  <div class="hero__copy container">
+    <p class="kicker">Premium car marketplace</p>
+    <h1><span>Find your</span> <span>next car</span></h1>
+    <p class="hero__lead">A curated selection of vehicles, from daily drivers to high-performance models.</p>
+    <div class="button-row">
+      <%= link_to cars_path, class: "button button--primary" do %><%= icon "search" %> Browse cars<% end %>
+      <%= link_to new_user_vehicle_path, class: "button button--ghost" do %><%= icon "tag" %> Sell your car<% end %>
+    </div>
+  </div>
+</section>

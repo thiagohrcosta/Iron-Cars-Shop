@@ -1,13 +1,10 @@
 class Admin::DashboardsController < ApplicationController
-  before_action :authenticate_user!
-  before_action :require_admin!
+  include AdminOnly
+
+  LATEST_SALES = 5
 
   def show
-  end
-
-  private
-
-  def require_admin!
-    redirect_to user_dashboard_path unless current_user.admin?
+    @report = SalesReport.new
+    @payments = @report.latest.limit(LATEST_SALES)
   end
 end

@@ -1,49 +1,61 @@
 <footer class="site-footer">
-  <div class="site-footer__inner">
+  <div class="site-footer__inner container">
     <div class="site-footer__brand">
-      <%= image_tag "logo.png", alt: "Iron Cars Shop", class: "site-footer__logo" %>
+      <%= image_tag "logo.webp", alt: "Iron Cars Shop", class: "site-footer__logo", width: 618, height: 206, loading: "lazy" %>
       <p>Automotive marketplace with curated listings, direct negotiation, and a buying and selling flow built for confidence.</p>
       <div class="site-footer__metrics">
-        <span>120,000+ active listings</span>
-        <span>Serving the U.S. and Canada</span>
+        <span><%= icon "car" %> 120,000+ active listings</span>
+        <span><%= icon "globe" %> Serving the U.S. and Canada</span>
       </div>
     </div>
 
     <div>
-      <h3>Navigation</h3>
+      <h2>Navigation</h2>
       <ul>
-        <li><%= link_to "Buy", cars_path %></li>
-        <li><%= link_to "Sell", cars_path %></li>
         <li><%= link_to "Home", root_path %></li>
+        <li><%= link_to "Buy", cars_path %></li>
+        <li><%= link_to "Sell", new_user_vehicle_path %></li>
+        <li><%= link_to "CRM for dealers", crm_path %></li>
+        <li><a href="#">Blog</a></li>
+        <li><%= link_to "About Us", root_path(anchor: "why-iron-cars") %></li>
       </ul>
     </div>
 
     <div>
-      <h3>Account</h3>
+      <h2>Account</h2>
       <ul>
         <% if user_signed_in? %>
           <li><%= link_to "My dashboard", user_dashboard_path %></li>
         <% else %>
           <li><%= link_to "Sign in", new_user_session_path %></li>
         <% end %>
-        <li><%= link_to "List your car", cars_path %></li>
-        <li><a href="mailto:support@ironcars.com">support@ironcars.com</a></li>
+        <li><%= link_to "List your car", new_user_vehicle_path %></li>
+        <li><%= link_to "My listings", user_vehicles_path %></li>
+        <li><%= link_to "Settings", edit_user_registration_path %></li>
       </ul>
     </div>
 
     <div>
-      <h3>Contact</h3>
-      <ul>
-        <li><a href="tel:+18005550199">+1 (800) 555-0199</a></li>
-        <li>Mon to Fri, 9am to 6pm EST</li>
-        <li>New York, NY</li>
+      <h2>Contact</h2>
+      <ul class="site-footer__contact">
+        <li><%= icon "phone" %> <a href="tel:+18005550199">+1 (800) 555-0199</a></li>
+        <li><%= icon "clock" %> Mon to Fri, 9am to 6pm EST</li>
+        <li><%= icon "pin" %> New York, NY</li>
+        <li><%= icon "mail" %> <a href="mailto:support@ironcars.com">support@ironcars.com</a></li>
       </ul>
     </div>
+
+    <ul class="site-footer__social">
+      <% %w[ YouTube Instagram Facebook LinkedIn ].each do |network| %>
+        <li><a href="#" aria-label="<%= network %>"><%= icon network.downcase %></a></li>
+      <% end %>
+    </ul>
   </div>
 
-  <div class="site-footer__bottom">
+  <div class="site-footer__bottom container">
     <p>© <%= Date.current.year %> Iron Cars Shop. All rights reserved.</p>
-    <div class="site-footer__bottom-links">
+    <%= link_to crm_path(anchor: "kinko"), class: "site-footer__kinko" do %>Payments by <%= image_tag "kinko/logo-white.webp", alt: "Kinko", width: 849, height: 222, loading: "lazy" %><% end %>
+    <div>
       <a href="mailto:support@ironcars.com">Support</a>
       <a href="mailto:support@ironcars.com">Privacy</a>
       <a href="mailto:support@ironcars.com">Terms</a>

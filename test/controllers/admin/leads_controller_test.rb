@@ -34,6 +34,26 @@ class Admin::LeadsControllerTest < ActionDispatch::IntegrationTest
     assert_includes response.body, @lead.name
   end
 
+  test "the board shows real totals and readable interests" do
+    sign_in @admin
+    @lead.update!(interested_in: [ "brand:BYD", "max_price:43000" ])
+
+    get admin_leads_url
+
+    assert_select "##{ActionView::RecordIdentifier.dom_id(@lead)} li", text: "Max price: $43,000"
+    assert_select ".kpi", text: /Total Leads\s+#{Lead.count}\s/
+    assert_select ".kpi", text: /Revenue Potential/, count: 0
+  end
+
+  test "a lead that can't be saved comes back in the open form" do
+    sign_in @admin
+
+    post admin_leads_url, params: { lead: { name: "No Email", interested_in: [ "SUV" ] } }
+
+    assert_response :unprocessable_entity
+    assert_select "[data-manual-lead-open-value=true] input[value='No Email']"
+  end
+
   test "admin can move a lead to another status" do
     sign_in @admin
 

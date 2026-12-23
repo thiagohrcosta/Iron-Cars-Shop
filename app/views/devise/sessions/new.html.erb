@@ -1,9 +1,9 @@
-<div class="min-h-screen flex bg-slate-100">
-  <div class="hidden lg:flex w-1/2 bg-gradient-to-br from-[#0A1F44] to-[#1E3A8A] text-white items-center">
+<div class="auth-page min-h-screen flex">
+  <div class="auth-brand hidden lg:flex w-1/2 text-white items-center">
     <div class="px-16">
-      <%= image_tag "logo.png", alt: "Iron Cars Shop", style: "height: 120px; width: 320px; display: flex; justify-content: center; margin: auto" %>
+      <%= image_tag "logo.webp", alt: "Iron Cars Shop", width: 618, height: 206, class: "auth-brand__logo" %>
 
-      <h1 class="text-5xl font-bold leading-tight mb-6">
+      <h1 class="auth-brand__title">
         Welcome back to <span class="text-blue-400">Iron Cars Shop</span>
       </h1>
 
@@ -26,7 +26,7 @@
   </div>
 
   <div class="flex w-full lg:w-1/2 items-center justify-center px-6 py-12">
-    <div class="w-full max-w-md bg-white rounded-2xl shadow-xl p-10">
+    <div class="auth-card w-full max-w-md rounded-2xl p-10">
       <div class="mb-8 text-center">
         <h2 class="text-3xl font-bold text-[#0A1F44]">Log In</h2>
         <p class="text-slate-500 mt-2 text-sm">

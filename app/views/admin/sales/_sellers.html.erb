@@ -1,0 +1,22 @@
+<%# locals: (sellers:) %>
+<% if sellers.any? %>
+  <section class="panel" aria-labelledby="sellers-title">
+    <header class="panel__head"><h2 class="panel__title" id="sellers-title"><%= icon "users" %> Top Sellers</h2></header>
+    <div class="leads-scroll">
+      <table class="leads leads--sales">
+        <thead><tr><th>Seller</th><th>Cars sold</th><th>Total sold</th><th>Shop commission</th><th>Received by seller</th></tr></thead>
+        <tbody>
+          <% sellers.each do |total| %>
+            <tr id="<%= dom_id(total.seller, :sales) %>">
+              <td><span class="leads__customer"><%= render "shared/avatar", name: total.seller.full_name %> <%= total.seller.full_name %></span></td>
+              <td><%= total.sales %></td>
+              <td><%= cents_to_currency total.sold_cents %></td>
+              <td><%= cents_to_currency total.commission_cents %></td>
+              <td><%= cents_to_currency total.received_cents %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+<% end %>

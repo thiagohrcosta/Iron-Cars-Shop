@@ -1,6 +1,6 @@
 class Admin::LeadsController < ApplicationController
-  before_action :authenticate_user!
-  before_action :require_admin!
+  include AdminOnly
+
   before_action :set_lead, only: [ :distribute, :confirm_distribution, :retry_distribution, :update, :update_status ]
 
   def index
@@ -64,10 +64,6 @@ class Admin::LeadsController < ApplicationController
 
   private
 
-  def require_admin!
-    redirect_to user_dashboard_path unless current_user.admin?
-  end
-
   def set_lead
     @lead = Lead.find(params[:id])
   end
@@ -77,11 +73,7 @@ class Admin::LeadsController < ApplicationController
   end
 
   def load_board
-    @leads = Lead.includes(:matched_vehicle_listing, :matched_seller, negotiations: :negotiation_messages)
-      .order(updated_at: :desc, created_at: :desc)
-    @leads_by_stage = Lead::PIPELINE_STAGES.index_with do |stage|
-      @leads.select { |lead| lead.pipeline_stage == stage }
-    end
+    @board = LeadBoard.new
   end
 
   def handle_distribution_result(result)
@@ -90,7 +82,6 @@ class Admin::LeadsController < ApplicationController
     elsif result.suggested?
       @new_lead = Lead.new(source: :referral, status: :new)
       @distribution_recommendation = result
-      @show_distribution_modal = true
       load_board
       render :index, status: :ok
     else

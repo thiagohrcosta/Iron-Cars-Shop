@@ -1,0 +1,31 @@
+<% content_for :title, "Sales | Iron Cars Shop" %>
+<% content_for :app_shell, true %>
+
+<div class="app-shell">
+  <%= render "shared/user_sidebar" %>
+
+  <div class="app-main">
+    <%= render "shared/app_topbar" %>
+
+    <main class="dash">
+      <header class="dash__head">
+        <div>
+          <h1>Sales</h1>
+          <p>Every car paid through Kinko: who sold it, who bought it and where the money went.</p>
+        </div>
+      </header>
+
+      <%= render "admin/sales/totals", report: @report %>
+      <%= render "admin/sales/sellers", sellers: @report.top_sellers %>
+      <%= render "admin/sales/sales", payments: @payments, title: "All Sales" %>
+
+      <% if @pages > 1 %>
+        <nav class="sales-pages" aria-label="Sales pages">
+          <%= link_to "Newer", admin_sales_path(page: @page - 1), rel: "prev" if @page > 1 %>
+          <span>Page <%= @page %> of <%= @pages %></span>
+          <%= link_to "Older", admin_sales_path(page: @page + 1), rel: "next" if @page < @pages %>
+        </nav>
+      <% end %>
+    </main>
+  </div>
+</div>

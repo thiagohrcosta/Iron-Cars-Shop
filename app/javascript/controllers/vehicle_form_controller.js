@@ -15,6 +15,7 @@ export default class extends Controller {
     "seats",
     "titleStatus",
     "price",
+    "currency",
     "photos",
     "photoCount",
     "photoGallery",
@@ -40,94 +41,42 @@ export default class extends Controller {
   }
 
   checkVin() {
-    if (!this.hasVinTarget || !this.hasVinStatusTarget) return
+    const { value } = this.vinTarget
+    const valid = /^\d{17}$/.test(value)
 
-    const isValid = /^\d{17}$/.test(this.vinTarget.value)
-    if (this.vinTarget.value.length === 0) {
-      this.vinStatusTarget.textContent = "VIN must contain exactly 17 digits."
-      this.vinStatusTarget.className = "mt-2 text-sm text-slate-500"
-      return
-    }
-
-    if (isValid) {
-      this.vinStatusTarget.textContent = "VIN valid!"
-      this.vinStatusTarget.className = "mt-2 text-sm text-emerald-600"
-    } else {
-      this.vinStatusTarget.textContent = "VIN invalid. Use exactly 17 digits."
-      this.vinStatusTarget.className = "mt-2 text-sm text-red-600"
-    }
+    this.vinStatusTarget.dataset.state = value === "" ? "" : valid ? "valid" : "invalid"
+    this.vinStatusTarget.textContent = valid ? "Looks good: 17 digits." : `Exactly 17 digits${value ? ` (${value.length} so far)` : ""}.`
   }
 
-  photosChanged(event) {
-    const files = Array.from(event.target.files || [])
-    const imageFiles = files.filter((file) => file.type.startsWith("image/"))
+  photosChanged() {
+    const photos = [ ...this.photosTarget.files ].filter((file) => file.type.startsWith("image/"))
 
-    this.photoCountTarget.textContent = imageFiles.length > 0
-      ? `${imageFiles.length} photo(s) selected`
-      : "No photos selected"
+    this.photoCountTarget.textContent = photos.length
+      ? `${photos.length} ${photos.length === 1 ? "photo" : "photos"} selected. The first one is the cover.`
+      : "The first photo is the cover."
+    this.photoUrls?.forEach((url) => URL.revokeObjectURL(url))
+    this.photoUrls = photos.map((photo) => URL.createObjectURL(photo))
+    this.photoGalleryTarget.replaceChildren(...this.photoUrls.map((url) => Object.assign(new Image(), { src: url, alt: "" })))
 
-    this.photoGalleryTarget.innerHTML = ""
-
-    imageFiles.slice(0, 4).forEach((file, index) => {
-      const reader = new FileReader()
-      reader.onload = (e) => {
-        const wrapper = document.createElement("div")
-        wrapper.className = "rounded-lg overflow-hidden border border-slate-200"
-
-        const image = document.createElement("img")
-        image.src = e.target.result
-        image.className = "h-20 w-full object-cover"
-
-        wrapper.appendChild(image)
-        this.photoGalleryTarget.appendChild(wrapper)
-
-        if (index === 0) {
-          this.previewImageTarget.src = e.target.result
-        }
-      }
-
-      reader.readAsDataURL(file)
-    })
-
-    if (imageFiles.length > 4) {
-      const extra = document.createElement("div")
-      extra.className = "rounded-lg border border-slate-200 bg-slate-100 h-20 flex items-center justify-center text-sm font-semibold text-slate-600"
-      extra.textContent = `+${imageFiles.length - 4}`
-      this.photoGalleryTarget.appendChild(extra)
-    }
+    this.placeholder ??= this.previewImageTarget.src
+    this.previewImageTarget.src = this.photoUrls[0] ?? this.placeholder
   }
 
   updatePreview() {
-    const year = this.selectedText(this.yearTarget) || "Year"
-    const brand = this.selectedText(this.brandTarget) || "Brand"
-    const model = this.selectedText(this.modelTarget) || "Model"
+    this.previewNameTarget.textContent = [ this.chosen(this.yearTarget), this.chosen(this.brandTarget) || "Brand", this.chosen(this.modelTarget) || "Model" ].join(" ")
+    this.previewMileageTarget.textContent = `${Number(this.mileageTarget.value).toLocaleString("en-US")} miles`
+    this.previewTitleTarget.textContent = `${this.chosen(this.titleStatusTarget)} title`
 
-    this.previewNameTarget.textContent = `${year} ${brand} ${model}`
+    const doors = this.chosen(this.doorsTarget)
+    const seats = this.chosen(this.seatsTarget)
+    this.previewSpecsTarget.textContent = [
+      this.chosen(this.transmissionTarget), this.chosen(this.fuelTypeTarget), this.chosen(this.drivetrainTarget),
+      doors && `${doors} doors`, seats && `${seats} seats`
+    ].filter(Boolean).join(" · ")
 
-    const mileageValue = this.mileageTarget.value
-    const mileageLabel = mileageValue ? `${Number(mileageValue).toLocaleString()} miles` : "0 miles"
-    this.previewMileageTarget.textContent = mileageLabel
-
-    const transmission = this.selectedText(this.transmissionTarget) || "Transmission"
-    const drivetrain = this.selectedText(this.drivetrainTarget) || "Drivetrain"
-    const fuelType = this.selectedText(this.fuelTypeTarget) || "Fuel Type"
-    const doors = this.selectedText(this.doorsTarget)
-    const seats = this.selectedText(this.seatsTarget)
-    const doorsText = doors ? `${doors} doors` : "Doors"
-    const seatsText = seats ? `${seats} seats` : "Seats"
-
-    this.previewSpecsTarget.textContent = `${transmission} · ${fuelType} · ${drivetrain} · ${doorsText} · ${seatsText}`
-
-    const titleStatus = this.selectedText(this.titleStatusTarget) || "Title"
-    this.previewTitleTarget.textContent = `${titleStatus} Title`
-
-    const priceValue = this.priceTarget.value
-    const parsedPrice = Number(priceValue)
-    const formattedPrice = Number.isNaN(parsedPrice) || priceValue === ""
-      ? "$0"
-      : new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(parsedPrice)
-
-    this.previewPriceTarget.textContent = formattedPrice
+    this.previewPriceTarget.textContent = new Intl.NumberFormat("en-US", {
+      style: "currency", currency: this.chosen(this.currencyTarget), maximumFractionDigits: 0
+    }).format(Number(this.priceTarget.value))
   }
 
   populateModels() {
@@ -136,7 +85,7 @@ export default class extends Controller {
     const models = this.modelsByBrandValue[brandId] || []
 
     this.modelTarget.innerHTML = ""
-    this.modelTarget.add(new Option("Select Model", ""))
+    this.modelTarget.add(new Option("Select model", ""))
 
     models.forEach(([name, id]) => {
       this.modelTarget.add(new Option(name, id))
@@ -148,10 +97,8 @@ export default class extends Controller {
     if (hasCurrent) this.modelTarget.value = currentModel
   }
 
-  selectedText(selectElement) {
-    if (!selectElement) return ""
-    const selectedOption = selectElement.options[selectElement.selectedIndex]
-    if (!selectedOption) return ""
-    return selectedOption.textContent.trim()
+  // The label of the chosen option, or "" while the select is on its blank prompt.
+  chosen(select) {
+    return select.value ? select.selectedOptions[0].textContent.trim() : ""
   }
 }

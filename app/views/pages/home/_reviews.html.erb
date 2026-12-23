@@ -1,0 +1,32 @@
+<% testimonials = [
+  { name: "Megan Carter", role: "Bought a 2023 Jeep Compass", initials: "MC", quote: "Fast support, accurate listing photos, and a transparent process from start to finish. I closed the deal in just a few days." },
+  { name: "Ryan Green", role: "Sold a Corolla XSE", initials: "RG", quote: "My listing got strong visibility and I received serious buyer inquiries quickly. The whole selling process felt simple and efficient." },
+  { name: "Paula Lewis", role: "Financed a T-Cross Comfortline", initials: "PL", quote: "The payment simulation made my decision much easier. I compared offers, adjusted monthly payments, and found the right vehicle for my budget." }
+] %>
+
+<section class="reviews" aria-labelledby="reviews-title" data-controller="parallax">
+  <div class="streak streak--left" aria-hidden="true" data-parallax-target="layer" data-depth="-60"></div>
+
+  <div class="container">
+    <p class="kicker kicker--center">Real customer experiences</p>
+    <h2 class="display" id="reviews-title">What our <em>customers say</em></h2>
+    <p class="lead">Real experiences from buyers and sellers who closed better deals with speed and confidence.</p>
+
+    <div class="review-grid">
+      <% testimonials.each do |testimonial| %>
+        <article class="review-card reveal">
+          <header>
+            <span class="review-card__avatar" aria-hidden="true"><%= testimonial[:initials] %></span>
+            <div>
+              <h3><%= testimonial[:name] %></h3>
+              <p><%= testimonial[:role] %></p>
+            </div>
+            <span class="review-card__stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
+          </header>
+          <blockquote>“<%= testimonial[:quote] %>”</blockquote>
+          <footer><%= icon "shield-check" %> Verified customer</footer>
+        </article>
+      <% end %>
+    </div>
+  </div>
+</section>

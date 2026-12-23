@@ -1,0 +1,40 @@
+<% stats = [
+  { icon: "car", value: "120k+", label: "Active listings" },
+  { icon: "pin", value: "50 States + Canada", label: "Market coverage" },
+  { icon: "star", value: "4.9 / 5", label: "Buyer satisfaction" }
+] %>
+<% benefits = [
+  { icon: "search", title: "Smart Search", text: "Filter by make, model, location, and budget to find your best match in minutes." },
+  { icon: "shield-check", title: "Trusted Listings", text: "Quality-first listings with clear details, transparent pricing, and verified seller profiles." },
+  { icon: "handshake", title: "Direct Negotiation", text: "Talk directly with the other party, compare offers, and close the deal with less friction." },
+  { icon: "card", title: "Payment Guidance", text: "Estimate monthly payments and align financing options before you commit." }
+] %>
+
+<section class="benefits" id="why-iron-cars" aria-labelledby="benefits-title" data-controller="parallax">
+  <div class="benefits__car" aria-hidden="true" data-parallax-target="layer" data-depth="40">
+    <%= image_tag "home/benefits-car.webp", alt: "", width: 840, height: 1170, loading: "lazy" %>
+  </div>
+  <div class="streak streak--right" aria-hidden="true" data-parallax-target="layer" data-depth="-60"></div>
+
+  <div class="container benefits__inner">
+    <p class="kicker kicker--center">Why Iron Cars</p>
+    <h2 class="display" id="benefits-title">Buying and selling a car should feel easy, <em>clear, and secure.</em></h2>
+    <p class="lead">From first search to final signature, we help drivers across North America move faster with confidence.</p>
+
+    <ul class="stat-grid" aria-label="Marketplace highlights">
+      <% stats.each do |stat| %>
+        <li class="stat reveal"><%= icon stat[:icon] %><div><strong><%= stat[:value] %></strong><span><%= stat[:label] %></span></div></li>
+      <% end %>
+    </ul>
+
+    <div class="benefit-grid">
+      <% benefits.each do |benefit| %>
+        <article class="benefit-card reveal">
+          <span class="benefit-card__icon"><%= icon benefit[:icon] %></span>
+          <h3><%= benefit[:title] %></h3>
+          <p><%= benefit[:text] %></p>
+        </article>
+      <% end %>
+    </div>
+  </div>
+</section>

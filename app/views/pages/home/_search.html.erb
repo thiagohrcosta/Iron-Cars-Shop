@@ -1,0 +1,8 @@
+<%= form_with url: cars_path, method: :get, class: "search-strip container", role: "search", "aria-label": "Search vehicles", data: { controller: "model-filter" } do |form| %>
+  <%= form.collection_select :brand_id, brands, :id, :name, { include_blank: "Brand" }, { "aria-label": "Brand", data: { model_filter_target: "brand", action: "model-filter#narrow" } } %>
+  <%= form.grouped_collection_select :car_model_id, brands, :car_models, :name, :id, :name, { include_blank: "Model" }, { "aria-label": "Model", data: { model_filter_target: "model" } } %>
+  <%= form.select :min_year, year_options, { include_blank: "Year" }, { "aria-label": "Year" } %>
+  <%= form.select :max_price, price_options, { include_blank: "Price Range" }, { "aria-label": "Price range" } %>
+  <%= form.search_field :location, placeholder: "Location", "aria-label": "City or state" %>
+  <%= form.button type: :submit, name: nil, class: "button button--primary" do %><%= icon "search" %> Search<% end %>
+<% end %>

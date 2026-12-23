@@ -1,7 +1,9 @@
-<div class="min-h-screen bg-slate-100 flex">
+<% content_for :app_shell, true %>
+<div class="app-shell">
   <%= render "shared/user_sidebar" %>
 
-  <main class="flex-1">
+  <main class="app-main">
+    <%= render "shared/app_topbar" %>
     <%= turbo_stream_from @payment %>
 
     <section class="negotiations-page payment-page">
@@ -9,7 +11,7 @@
         <%= link_to "← Back to the conversation", user_negotiation_path(@negotiation), class: "payment-back" %>
 
         <header class="payment-header">
-          <p class="eyebrow">Pay with Kinko</p>
+          <%= image_tag "kinko/logo-white.webp", alt: "Pay with Kinko", width: 849, height: 222 %>
           <h1><%= @negotiation.vehicle.full_name %></h1>
           <p class="payment-amount"><%= cents_to_currency(@payment.amount_cents) %></p>
         </header>

@@ -20,6 +20,17 @@ class Lead < ApplicationRecord
     super(Array(value).filter_map { |item| item.to_s.strip.presence }.uniq)
   end
 
+  # The tags as people read them: "min_price:41000" becomes "Min price: $41,000".
+  def interests
+    interested_in.map do |tag|
+      label, value = tag.to_s.split(":", 2).map { |part| part.strip.tr("_", " ") }
+      next label if value.blank?
+
+      value = ActiveSupport::NumberHelper.number_to_currency(value, precision: 0) if label.match?(/price|budget/i) && value.match?(/\A\d+\z/)
+      "#{label.humanize}: #{value}"
+    end
+  end
+
   def distributed?
     distributed_at.present?
   end
@@ -40,6 +51,11 @@ class Lead < ApplicationRecord
     return "contacted" if contacted_pipeline?
 
     "new"
+  end
+
+  # A finished negotiation decides the stage; until then an admin can change the status.
+  def movable?
+    !won? && !latest_negotiation&.lost_for_lead_pipeline?
   end
 
   def won?

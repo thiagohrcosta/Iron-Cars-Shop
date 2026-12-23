@@ -1,0 +1,22 @@
+<%# locals: (plans:, checkout: false) %>
+<%# The same cards on the CRM page and on the paywall, where the button goes straight to Stripe. %>
+<div class="pricing">
+  <% plans.each do |plan| %>
+    <% with_ai = plan[:key] == "iron_cars_premium_ai" %>
+    <% button = { class: "button #{with_ai ? "button--primary" : "button--ghost"}" } %>
+    <article class="plan <%= "plan--ai" if with_ai %>">
+      <% if with_ai %><span class="plan__tag"><%= icon "spark" %> With AI</span><% end %>
+      <h3><%= plan[:title] %></h3>
+      <p class="plan__price"><%= plan[:price] %></p>
+      <p><%= plan[:description] %></p>
+      <ul>
+        <% plan[:features].each do |feature| %><li><%= icon "check" %> <%= feature %></li><% end %>
+      </ul>
+      <% if checkout %>
+        <%= button_to "Subscribe", user_billing_checkout_path(plan: plan[:key]), **button, "aria-label": "Subscribe to #{plan[:title]}", data: { turbo: false } %>
+      <% else %>
+        <%= link_to "Choose plan", user_analytics_path, **button, "aria-label": "Choose plan #{plan[:title]}" %>
+      <% end %>
+    </article>
+  <% end %>
+</div>

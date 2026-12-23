@@ -35,15 +35,11 @@ export default class extends Controller {
 
   openModal() {
     this.toggleModal(true)
-    this.inputTarget.focus()
+    this.nameTarget.focus()
   }
 
   close() {
     this.toggleModal(false)
-  }
-
-  closeOnEscape(event) {
-    if (event.key === "Escape") this.close()
   }
 
   updateDraft() {
@@ -87,7 +83,7 @@ export default class extends Controller {
     this.tags.forEach((tag) => {
       const chip = document.createElement("button")
       chip.type = "button"
-      chip.className = "rounded-full bg-blue-50 px-3 py-1.5 text-sm font-medium text-blue-700 transition hover:bg-blue-100"
+      chip.className = "lead-tag"
       chip.dataset.value = tag
       chip.dataset.action = "manual-lead#removeTag"
       chip.textContent = `${tag} ×`
@@ -102,8 +98,8 @@ export default class extends Controller {
   }
 
   toggleModal(show) {
-    this.modalTarget.hidden = !show
-    document.body.classList.toggle("overflow-hidden", show)
+    this.modalTarget.close()
+    if (show) this.modalTarget.showModal()
   }
 
   prepareCreateForm() {

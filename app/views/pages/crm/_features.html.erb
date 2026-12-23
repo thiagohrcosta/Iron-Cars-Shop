@@ -1,0 +1,23 @@
+<% features = [
+  { icon: "chat", title: "Real-time negotiation room", text: "One thread per vehicle, with unread counts and email alerts, so no message waits." },
+  { icon: "tag", title: "Offers with history", text: "Buyers send offers, you accept or decline in a click, and every number stays on record." },
+  { icon: "shield-check", title: "Sold means sold", text: "Accept an offer and the vehicle is marked as sold for #{VehicleListing::SOLD_BADGE_DURATION.in_days.to_i} days, with no double booking." },
+  { icon: "card", title: "Payment inside the deal", text: "Once an offer is accepted, the buyer pays with Kinko from the negotiation and your share is sent to you automatically." },
+  { icon: "chart", title: "Sales analytics", text: "Revenue, daily sales, average deal, conversion rate and most viewed cars, from the last 30 days to 12 months." },
+  { icon: "mail", title: "No account needed to reply", text: "A matched buyer answers through a private link sent by email. If they sign up later, the conversation follows them." }
+] %>
+
+<section class="crm-section container" aria-labelledby="features-title">
+  <p class="kicker">What you get</p>
+  <h2 class="display" id="features-title">Everything after the first hello, <em>in one place.</em></h2>
+
+  <div class="crm-features">
+    <% features.each do |feature| %>
+      <article class="benefit-card reveal">
+        <span class="benefit-card__icon"><%= icon feature[:icon] %></span>
+        <h3><%= feature[:title] %></h3>
+        <p><%= feature[:text] %></p>
+      </article>
+    <% end %>
+  </div>
+</section>

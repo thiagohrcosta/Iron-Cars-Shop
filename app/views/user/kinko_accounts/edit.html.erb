@@ -1,0 +1,45 @@
+<% content_for :app_shell, true %>
+<div class="app-shell">
+  <%= render "shared/user_sidebar" %>
+
+  <main class="app-main">
+    <%= render "shared/app_topbar" %>
+    <section class="negotiations-page kinko-settings-page">
+      <div class="payment-wrap">
+        <header class="payment-header">
+          <%= image_tag "kinko/logo-white.webp", alt: "Kinko", width: 849, height: 222 %>
+          <h1>Get paid with Kinko</h1>
+          <p class="kinko-settings-lead">
+            When a buyer pays for your car with Kinko, Iron Cars Shop keeps a <%= Payment::PLATFORM_FEE_PERCENT %>% platform fee
+            and sends the rest to this Kinko account right away. Buyers can only pay with Kinko once it's set.
+          </p>
+        </header>
+
+        <div class="payment-card">
+
+          <%= form_with model: current_user, url: user_kinko_account_path, method: :patch, scope: :user, class: "kinko-settings-form" do |f| %>
+            <% if current_user.errors.any? %>
+              <div class="kinko-settings-errors" role="alert">
+                <%= current_user.errors.full_messages.to_sentence %>
+              </div>
+            <% end %>
+
+            <div class="kinko-settings-field">
+              <%= f.label :kinko_account_uuid, "Kinko account number" %>
+              <%= f.text_field :kinko_account_uuid, placeholder: "0b8f8a3e-5f0c-4a52-9d53-0e3a3b1f7c11", autocomplete: "off", spellcheck: false %>
+              <p>Find it on your Kinko dashboard, on the account card (copy button).</p>
+            </div>
+
+            <div class="kinko-settings-field">
+              <%= f.label :current_password %>
+              <%= f.password_field :current_password, autocomplete: "current-password", required: true %>
+              <p>Needed to change where your money goes.</p>
+            </div>
+
+            <%= f.submit "Save Kinko account", class: "payment-checkout-btn" %>
+          <% end %>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

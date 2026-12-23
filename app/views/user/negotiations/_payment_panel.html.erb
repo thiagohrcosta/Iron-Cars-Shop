@@ -1,16 +1,20 @@
 <%# Rendered for both participants, also over Turbo Streams: no current_user here. %>
 <% payment = negotiation.current_payment %>
 <% buyer_view = negotiation.buyer_id == current_user_id %>
+<% seller_ready = negotiation.seller.kinko_payouts? %>
 
 <div class="payment-panel">
-  <span class="payment-panel-brand">Kinko</span>
+  <span class="payment-panel-brand"><%= image_tag "kinko/logo-white.webp", alt: "Kinko", width: 849, height: 222 %></span>
 
   <% if payment&.paid? %>
     <strong>Paid with Kinko</strong>
     <p><%= cents_to_currency(payment.amount_cents) %> received on <%= l(payment.paid_at.to_date, format: :long) %>.</p>
     <% unless buyer_view %>
-      <p>Your share: <%= cents_to_currency(payment.seller_amount_cents) %> after the <%= Payment::PLATFORM_FEE_PERCENT %>% platform fee (<%= cents_to_currency(payment.platform_fee_cents) %>).</p>
+      <%= render "user/negotiations/payout_status", payout: payment.payout if payment.payout %>
     <% end %>
+  <% elsif buyer_view && !seller_ready %>
+    <strong>Kinko payment not available yet</strong>
+    <p>The seller hasn't set up a Kinko account to receive payments. Ask them in the chat.</p>
   <% elsif buyer_view %>
     <strong>Pay with Kinko</strong>
     <p>Pay <%= cents_to_currency(negotiation.price_cents) %> from your Kinko account with a payment code or a QR code.</p>
@@ -19,8 +23,16 @@
     <% else %>
       <%= button_to "Pay with Kinko", user_negotiation_payment_path(negotiation), class: "payment-panel-btn" %>
     <% end %>
-  <% else %>
+  <% elsif seller_ready %>
     <strong>Awaiting payment</strong>
-    <p>The buyer pays <%= cents_to_currency(negotiation.price_cents) %> with Kinko. Iron Cars Shop keeps a <%= Payment::PLATFORM_FEE_PERCENT %>% platform fee.</p>
+    <p>
+      The buyer pays <%= cents_to_currency(negotiation.price_cents) %> with Kinko. You receive
+      <%= cents_to_currency(Payment.seller_share_of(negotiation.price_cents.round)) %> on your Kinko account right away,
+      after the <%= Payment::PLATFORM_FEE_PERCENT %>% platform fee.
+    </p>
+  <% else %>
+    <strong>Set up Kinko to get paid</strong>
+    <p>The buyer can pay with Kinko once you add the Kinko account you want to be paid on.</p>
+    <%= link_to "Add my Kinko account", edit_user_kinko_account_path, class: "payment-panel-btn" %>
   <% end %>
 </div>

@@ -1,0 +1,6 @@
+<%# locals: (name:, photo: nil) %>
+<% if photo&.attached? %>
+  <%= image_tag photo, alt: "", class: "avatar" %>
+<% else %>
+  <span class="avatar" aria-hidden="true"><%= name.to_s.split.values_at(0, -1).uniq.filter_map { |part| part&.first }.join.upcase %></span>
+<% end %>

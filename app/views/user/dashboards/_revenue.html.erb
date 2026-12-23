@@ -1,0 +1,10 @@
+<%# locals: (revenue:, change:) %>
+<section aria-labelledby="revenue-title">
+  <header class="panel__head">
+    <h2 class="panel__title" id="revenue-title"><%= icon "chart" %> Revenue</h2>
+    <%= link_to user_analytics_path do %>View Report <%= icon "arrow-right" %><% end %>
+  </header>
+  <p class="revenue__total"><strong><%= number_to_currency(revenue.values.last, precision: 0) %></strong> <%= change_tag(change) %></p>
+
+  <%= render "shared/line_chart", points: revenue.map { |month, value| { label: month.strftime("%b"), title: nil, value: value } } %>
+</section>

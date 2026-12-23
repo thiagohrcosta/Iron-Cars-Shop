@@ -1,114 +1,179 @@
+![Iron Cars Shop: automotive CRM and marketplace](docs/images/readme-banner.webp)
+
 # 🚗 Iron Cars Shop
 
-A full-featured vehicle marketplace platform with **AI-driven lead generation**, **automatic offer matching**, **an integrated negotiation CRM**, and a **paid analytics dashboard (Stripe subscriptions)**.
+**The automotive CRM and marketplace that takes a customer from the first question to the money in the seller's account.**
 
-> Buying and selling a car should feel easy, clear, and secure.
+An AI assistant captures and qualifies the lead, the CRM matches it to the inventory, buyer and seller negotiate in one thread with email alerts, and [Kinko](https://github.com/thiagohrcosta/Kinko-FinancialApp-Monorepo) collects the payment and pays the seller automatically.
 
-![Iron Cars Shop](https://github.com/user-attachments/assets/af48828e-e076-4811-abf3-7afb28720632)
+[Why Iron Cars Shop](#-why-iron-cars-shop) · [Customer journey](#-the-customer-journey) · [Features](#-features) · [Kinko payments](#-kinko-the-integrated-payment-gateway) · [Plans](#-plans) · [Run it locally](#-running-locally) · [CI/CD](#-continuous-integration)
 
----
-
-## 📌 About the project
-
-Iron Cars Shop connects car buyers and sellers by automating the slowest parts of a traditional marketplace: **lead qualification**, **matching against the right inventory**, and **negotiation**.
-
-The flow was designed to reduce friction at every step:
-
-1. **AI chatbot capture** — A conversational assistant on the landing page asks questions to identify the vehicle the visitor is looking for (make, model, budget, location, etc.) and collects their contact information.
-2. **Automatic lead creation** — Using the collected data, the system generates a structured lead that enters the queue in the **admin panel**.
-3. **AI-powered distribution** — From the admin panel, an operator can trigger automatic distribution: the AI scans the vehicle database and looks for the **best matching offer** for that lead's profile.
-4. **Match & notification** — Once a match is found, the buyer receives a **match email**, and the buyer and seller are connected directly within the platform.
-5. **CRM negotiation** — Inside the user area, buyer and seller can chat, adjust terms, and the buyer can submit **bids (offers)** until a deal is closed.
+![The public home page](docs/images/home.webp)
 
 ---
 
-## ✨ Key features
+## 💡 Why Iron Cars Shop
 
-### 🤖 AI-powered lead funnel
-- Conversational chatbot for lead qualification on the landing page
-- Structured intent extraction (make, model, price range, etc.)
-- Automatic lead creation from the conversation
+Dealers usually sell across a chat app, a spreadsheet, an inbox and a bank statement. Iron Cars Shop puts all of it on one record.
 
-### 🗂️ Admin Panel (Leads CRM)
-- Real-time metrics dashboard: total leads, new leads today, open negotiations, revenue potential
-- Visual Kanban pipeline by status: **New → Contacted → Negotiation → Won / Lost**
-- AI-assisted lead distribution, searching for the best matching offer in the inventory
-- Filters by status, sales agent, and date range
-
-### 🔄 Automatic matching
-- Recommendation engine that cross-references lead criteria against available vehicles in the database
-- Automatic email notification to the buyer when a match is found
-
-### 💬 Negotiation CRM (user area)
-- Conversations organized by vehicle/negotiation
-- Offer history (sent, rejected, and accepted offers)
-- Negotiation status (e.g., accepted, vehicle reserved for N days)
-
-### 💳 Analytics + Subscription (Stripe)
-Paid analytics area for sellers, with recurring plans:
-
-| Plan | Price | Benefits |
+| | Separate tools | Iron Cars Shop |
 |---|---|---|
-| **Iron Cars Pro** | $19/month | Up to 5 listed cars |
-| **Iron Cars Premium** | $49/month | More than 5 listed cars |
+| **Leads** | Wait until someone is free to answer | Answered and qualified by AI, 24/7 |
+| **Customer data** | Retyped from chat to spreadsheet | Written by the conversation itself |
+| **Finding the car** | Someone searches the stock by hand | Inventory scored in one click |
+| **Conversation** | Spread across apps and inboxes | One thread per vehicle, with email alerts |
+| **Getting paid** | Chase the transfer, calculate the commission | Split and paid out automatically with Kinko |
+
+---
+
+## 🧭 The customer journey
+
+```mermaid
+flowchart LR
+    A["💬 AI chat<br/>qualifies the visitor"] --> B["👤 Lead<br/>created by the AI"]
+    B --> C["🎯 Match<br/>scored against inventory"]
+    C --> D["✉️ Email<br/>connects both sides"]
+    D --> E["🤝 Negotiation<br/>chat and offers"]
+    E --> F["💳 Payment<br/>with Kinko"]
+    F --> G["💸 Payout<br/>90% to the seller"]
+```
+
+1. **AI chat**: the assistant on the site asks about brand, model, budget and region, one or two short questions at a time.
+2. **Lead**: once the visitor gives a name, an email and what they want, and confirms, a structured lead lands in the CRM.
+3. **Match**: from the leads board, an operator distributes the lead in one click. Every candidate listing gets a score: a strong match opens the negotiation right away, a weaker one is suggested and waits for approval.
+4. **Email**: when the seller writes, the lead gets an email with a private link and can reply **without creating an account**. If they sign up later with the same email, the conversation follows them.
+5. **Negotiation**: real-time chat and up to 3 offers per buyer. Accepting one marks the vehicle as sold.
+6. **Payment and payout**: the buyer pays with Kinko; the platform keeps 10% and the seller's share is sent as soon as the payment is confirmed.
+
+---
+
+## ✨ Features
+
+### 🤖 AI lead capture
+- Conversational assistant on the public pages, built on the OpenAI Responses API with a strict JSON schema, so the answer is always structured data
+- Collects name, email, phone and interests (brand, model, year, body style, budget, city, state)
+- Creates the lead only after the visitor confirms
+
+### 🎯 Lead matching
+- Rule-based score by brand, model, price, location, transmission, color and mileage
+- The search widens step by step when nothing fits exactly
+- Internal listings API for other AI agents: `GET /api/v1/listings` (token protected)
+
+### 🗂️ CRM
+- Leads board by stage: **New → Contacted → Negotiation → Won / Lost**, with totals and revenue potential
+- **Seller dashboard**: sales, new leads, conversion, sales funnel, revenue for six months, goals against last month and Kinko payouts
+- Search across the seller's own vehicles and conversations
+
+![Seller dashboard](docs/images/dashboard.webp)
+
+### 💬 Negotiation and email
+- One real-time thread per vehicle (Turbo Streams), with unread counts
+- Email alerts for new messages, at most one every 30 minutes per conversation for account holders, so nobody is flooded
+- Offers, acceptance, rejection, payment and payout status side by side with the chat
+
+![Negotiation with the offer accepted, paid with Kinko and paid out](docs/images/negotiation.webp)
+
+### 📈 Analytics
+- Revenue, daily sales, average deal, conversion rate and most viewed vehicles, from 30 days to 12 months (`GET /user/analytics`, for subscribers)
+
+---
+
+## 💸 Kinko: the integrated payment gateway
+
+![How a sale is split with Kinko](docs/images/kinko.webp)
+
+Sellers with a Kinko account set in Iron Cars Shop are paid with no manual step, which matters most to dealers who close many deals a day.
+
+```mermaid
+sequenceDiagram
+    actor B as Buyer
+    participant I as Iron Cars Shop
+    participant K as Kinko
+    actor S as Seller
+    S->>I: Accepts the offer ($35,500)
+    I->>K: Creates the charge
+    K-->>B: Payment code, QR code or checkout
+    B->>K: Pays $35,500
+    K->>I: Signed webhook: paid
+    Note over I: Keeps 10% ($3,550)
+    I->>K: Payout of $31,950
+    K->>S: $31,950 in the seller's Kinko account
+```
+
+- **Set up once**: sellers add their Kinko account number under **Kinko Payouts** (current password required). Buyers can pay with Kinko only once the seller has one.
+- **Exactly one payout per sale**: it is created together with the payment's `paid` status and sent by `PayoutTransferJob` with `Idempotency-Key: iron-cars-payout-<id>`, so retries never pay twice.
+- **Failures are visible**: timeouts and Kinko 5xx are retried; refusals (`insufficient_funds`, `account_not_found`…) wait for an admin under **Admin → Payouts**, who retries once the cause is fixed.
+- **Nothing gets stuck**: `KinkoReconciliationJob` runs every 15 minutes in production, settles payments whose webhook never arrived and resends stalled payouts.
+- **Refunds**: one that arrives before the payout cancels it. Kinko payouts can't be reversed, so a refund after the payout comes out of the shop's balance.
+- **Trust**: a payment is marked paid only from the signed webhook or from `GET /merchant/payment_requests/:id`, never from the success redirect.
+
+The fee is `Payment::PLATFORM_FEE_PERCENT`. Setup is under [Kinko configuration](#kinko).
+
+---
+
+## 🏷️ Plans
+
+| Plan | Price | For |
+|---|---|---|
+| **Iron Cars Pro** | $19/month | Stores with up to 5 cars listed |
+| **Iron Cars Premium** | $49/month | Stores with more than 5 cars listed |
 | **Iron Cars Premium AI** | $69/month | Everything in Premium + AI insights |
 
-- Route: `GET /user/analytics`
-- Users with an active subscription can access the dashboard; without one, they see the paywall with plan options.
-
----
-
-## 🖼️ Screenshots
-
-**Landing page with lead-qualification chatbot**
-> AI assistant identifies the desired vehicle and collects the visitor's contact information.
-<img width="1917" height="900" alt="Captura de tela 2026-07-20 104811" src="https://github.com/user-attachments/assets/e193ba91-301b-4c16-bd42-2a4afd0111ae" />
-
-**Leads Management (Admin)**
-> Kanban pipeline with leads across New, Contacted, Negotiation, Won, and Lost, plus revenue potential metrics.
-<img width="1917" height="940" alt="Captura de tela 2026-07-20 105228" src="https://github.com/user-attachments/assets/35c5571a-410b-4a0a-be20-01716f441104" />
-
-**Negotiations (user area)**
-> Negotiation chat between buyer and seller, with offer history and transaction status.
-<img width="1917" height="955" alt="image" src="https://github.com/user-attachments/assets/017b264e-3793-413a-b80d-efa9c39c96da" />
-
----
-
-## 🏎️ Performance & architecture
-
-The system was designed to handle high data volume and request throughput with fast, lean queries:
-
-- **Eager loading** (`includes(:vehicle_listing)`) to avoid **N+1** issues when loading analytics data
-- **In-memory aggregation** from preloaded collections, avoiding multiple database round-trips to build the dashboard cards
-- Backend queries optimized for high-traffic scenarios
+Plans are billed monthly through Stripe and shown publicly at `GET /crm`. They live in `Subscription::PLANS`.
 
 ---
 
 ## ⚙️ Tech stack
 
-> Adjust this section to match the project's actual technologies.
+| | |
+|---|---|
+| **Backend** | Ruby 3.3, Rails 8.1, PostgreSQL |
+| **Front end** | Hotwire (Turbo and Stimulus), Tailwind CSS 4, importmap, no Node build |
+| **Jobs, cache, websockets** | Solid Queue, Solid Cache and Solid Cable |
+| **AI** | OpenAI Responses API |
+| **Payments** | Kinko (vehicle sales and payouts), Stripe (subscriptions) |
+| **Authentication** | Devise |
+| **Quality and delivery** | Minitest, RuboCop, Brakeman, GitHub Actions, Docker, Kamal |
 
-- **Backend:** Ruby on Rails
-- **Database:** PostgreSQL (or the DBMS in use)
-- **Payments:** Stripe (recurring subscriptions)
-- **AI:** chatbot engine + lead-matching engine
+---
+
+## 🚀 Running locally
+
+You need Ruby 3.3.14 and PostgreSQL.
+
+```bash
+git clone https://github.com/thiagohrcosta/Iron-Cars-Shop.git
+cd Iron-Cars-Shop
+bundle install
+bin/rails db:prepare
+bin/dev
+```
+
+A new database is seeded with 12,000 users and 250,000 vehicles. For a lighter one, set the size first:
+
+```bash
+VEHICLES_COUNT=2000 USERS_COUNT=100 bin/rails db:prepare
+```
+
+> `bin/rails db:seed` starts by deleting every brand. Don't run it on a database you want to keep.
+
+In development, emails open at `/letter_opener` instead of being sent.
 
 ---
 
 ## 🔧 Configuration
 
-### Environment variables (Stripe)
+Set these in `.env` (loaded by `bin/dev`, not by a bare `bin/rails server`) or in the deployment secrets. Each integration works on its own: without its keys, only that feature is unavailable.
 
-Add these values to your `.env`/deployment secrets:
+### OpenAI
 
 ```bash
-STRIPE_SECRET_KEY=sk_live_or_test_xxx
-STRIPE_WEBHOOK_SECRET=whsec_xxx
+OPENAI_API_KEY=sk-...
+OPENAI_LEAD_AGENT_MODEL=gpt-5-mini         # optional, this is the default
+INTERNAL_AI_API_TOKEN=...                  # protects GET /api/v1/listings
 ```
 
-### Kinko payments (buyers pay for cars)
-
-Once a seller accepts an offer, the buyer pays the agreed price with [Kinko](https://github.com/thiagohrcosta/Kinko-FinancialApp-Monorepo): a payment code, a QR code or Kinko's hosted checkout. The money goes to Iron Cars Shop's **Kinko business account**; the shop keeps a 10% platform fee (`Payment::PLATFORM_FEE_PERCENT`) and records the seller's share. Paying the seller out automatically is phase 2 (#78).
+### Kinko
 
 ```bash
 KINKO_API_URL=http://localhost:3000        # Kinko API
@@ -116,61 +181,23 @@ KINKO_SECRET_KEY=kinko_sk_test_...         # business account → API & webhooks
 KINKO_WEBHOOK_SECRET=kinko_whsec_...       # signing secret of the webhook endpoint below
 ```
 
-Webhook endpoint (set it in Kinko under **API & webhooks**): `POST /webhooks/kinko`. Events used: `payment_request.paid`, `payment_request.canceled`, `payment_request.expired`. A payment is marked paid only from the signed webhook or from `GET /merchant/payment_requests/:id`, never from the success redirect.
+Webhook endpoint (set it in Kinko under **API & webhooks**): `POST /webhooks/kinko`. Events used: `payment_request.paid`, `.canceled`, `.expired`, `.refunded`, `payout.paid` and `payout.failed`.
 
 Running both apps locally: Kinko runs in Docker, so its webhook URL is `http://host.docker.internal:<port>/webhooks/kinko` (allowed in development). With a test key, open the checkout link and click **Simulate successful payment**.
 
-### Stripe products/prices
+### Stripe
 
-Create 3 monthly recurring prices in Stripe with the following **lookup keys**:
-
-- `iron_cars_pro_monthly`
-- `iron_cars_premium_monthly`
-- `iron_cars_premium_ai_monthly`
-
-### Webhook
-
-Set up the Stripe webhook endpoint:
-
-- `POST /webhooks/stripe`
-
-Recommended events:
-- `checkout.session.completed`
-- `customer.subscription.created`
-- `customer.subscription.updated`
-- `customer.subscription.deleted`
-
-### Database
-
-Run the migrations:
+Create one product per plan, each with a monthly price:
 
 ```bash
-bin/rails db:migrate
+STRIPE_SECRET_KEY=sk_test_...
+STRIPE_WEBHOOK_SECRET=whsec_...
+STRIPE_PRODUCT_ID_PRO=prod_...
+STRIPE_PRODUCT_ID_PREMIUM=prod_...
+STRIPE_PRODUCT_ID_PREMIUM_AI=prod_...
 ```
 
-This creates the `subscriptions` table and adds Stripe customer support to the `users` table.
-
----
-
-## 🚀 Running locally
-
-```bash
-# clone the repository
-git clone <repository-url>
-cd iron-cars-shop
-
-# install dependencies
-bundle install
-
-# set up the database
-bin/rails db:setup
-
-# run the migrations
-bin/rails db:migrate
-
-# start the server
-bin/rails server
-```
+Webhook endpoint: `POST /webhooks/stripe`. Events: `checkout.session.completed` and `customer.subscription.created`, `.updated` and `.deleted`.
 
 ---
 

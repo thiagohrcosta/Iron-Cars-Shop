@@ -95,6 +95,11 @@ class Vehicle < ApplicationRecord
   scope :by_drivetrain,       ->(type) { where(drivetrain: type) }
   scope :by_transmission,     ->(type) { where(transmission: type) }
   scope :by_exterior_color,   ->(color) { where("lower(exterior_color) = ?", color.downcase) }
+  scope :matching,            ->(text) {
+    left_joins(car_model: :brand).where(
+      "CONCAT_WS(' ', vehicles.year, brands.name, car_models.name, vehicles.vin) ILIKE ?", "%#{sanitize_sql_like(text)}%"
+    )
+  }
   scope :recent,              -> { order(created_at: :desc) }
 
   delegate :name,  to: :car_model, prefix: :car_model, allow_nil: true

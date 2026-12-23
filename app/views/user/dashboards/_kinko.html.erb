@@ -1,0 +1,21 @@
+<%# locals: (overview:) %>
+<section class="panel kinko-panel" aria-labelledby="kinko-title">
+  <%= image_tag "kinko/logo-white.webp", alt: "Kinko", width: 849, height: 222 %>
+  <% if overview.seller.kinko_payouts? %>
+    <div>
+      <h2 id="kinko-title"><%= icon "check" %> Automatic payouts are on</h2>
+      <p>Your share of every Kinko sale is sent as soon as the buyer pays.</p>
+    </div>
+    <dl>
+      <div><dt>Received in <%= overview.month.strftime("%B") %></dt><dd><%= cents_to_currency(overview.payouts_received_cents) %></dd></div>
+      <div><dt>On the way</dt><dd><%= cents_to_currency(overview.payouts_pending_cents) %></dd></div>
+    </dl>
+    <%= link_to "Manage", edit_user_kinko_account_path, class: "button button--ghost button--small" %>
+  <% else %>
+    <div>
+      <h2 id="kinko-title">Get paid the moment you sell</h2>
+      <p>Add your Kinko account: buyers pay with Kinko and <%= 100 - Payment::PLATFORM_FEE_PERCENT %>% of the sale is sent to you automatically.</p>
+    </div>
+    <%= link_to "Connect Kinko", edit_user_kinko_account_path, class: "button button--kinko button--small" %>
+  <% end %>
+</section>

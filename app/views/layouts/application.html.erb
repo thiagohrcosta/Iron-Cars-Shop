@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <title><%= content_for(:title) || "Iron Cars Shop" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -8,6 +8,10 @@
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
+    <%= tag.meta name: "description", content: content_for(:description) || "Buy and sell cars across the U.S. and Canada with curated listings and direct negotiation." %>
+    <%= tag.meta name: "theme-color", content: "#020b1d" %>
+
+    <%= preload_link_tag "roboto.woff2" %>
     <%= yield :head %>
 
     <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
@@ -19,16 +23,25 @@
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
-    <%= stylesheet_link_tag :application, "data-turbo-track": "reload" %>
 
     <%= javascript_importmap_tags %>
   </head>
 
-  <body>
+  <body class="<%= "site" if public_page? || devise_controller? %>">
     <main class="mx-auto">
-      <%= render "shared/navbar" if ["pages", "cars"].include?(controller_name) %>
-      <%= yield %>
-      <%= render "shared/footer" %>
+      <% if marketplace_in_shell? %>
+        <div class="app-shell">
+          <%= render "shared/user_sidebar" %>
+          <div class="app-main">
+            <%= render "shared/app_topbar" %>
+            <%= yield %>
+          </div>
+        </div>
+      <% else %>
+        <%= render "shared/navbar" if public_page? %>
+        <%= yield %>
+        <%= render "shared/footer" unless content_for?(:app_shell) %>
+      <% end %>
     </main>
     <%= render "shared/lead_chat_widget" unless user_signed_in? %>
   </body>

@@ -1,0 +1,62 @@
+<%# locals: (lead:, lead_counter: nil, lead_iteration: nil) %>
+<article id="<%= dom_id(lead) %>" class="lead-card" data-filter-target="item" data-filter-text="<%= lead_search_text(lead) %>">
+  <header>
+    <%= render "shared/avatar", name: lead.name %>
+    <div>
+      <h3><%= lead.name %></h3>
+      <p><%= lead.source.humanize %> · <%= time_ago_in_words lead.updated_at %> ago</p>
+    </div>
+  </header>
+
+  <ul class="lead-card__interests" aria-label="Looking for">
+    <% lead.interests.each do |interest| %><li><%= interest %></li><% end %>
+  </ul>
+
+  <p class="lead-card__contact">
+    <%= mail_to lead.email do %><%= icon "mail" %> <span><%= lead.email %></span><% end %>
+    <% if lead.phone %><%= phone_to lead.phone do %><%= icon "phone" %> <span><%= lead.phone %></span><% end %><% end %>
+  </p>
+
+  <% if lead.distributed? && lead.matched_vehicle_listing %>
+    <p class="lead-card__match">
+      <%= icon "car" %>
+      <span><strong><%= lead.matched_vehicle_listing.vehicle.full_name %></strong>Seller: <%= lead.matched_seller&.full_name.presence || lead.matched_seller&.email %></span>
+    </p>
+  <% end %>
+
+  <% if lead.latest_negotiation %>
+    <p class="lead-card__status"><%= lead_negotiation_summary lead.latest_negotiation %></p>
+  <% elsif lead.status_qualified? %>
+    <p class="lead-card__status">Qualified</p>
+  <% end %>
+
+  <% if lead.movable? || !lead.distributed? %>
+    <footer>
+      <% unless lead.distributed? %>
+        <%= button_to distribute_admin_lead_path(lead), form: { data: { turbo: false } }, class: "button button--primary button--small" do %><%= icon "spark" %> Distribute with AI<% end %>
+        <button
+          type="button"
+          class="lead-card__action"
+          data-action="manual-lead#openEdit"
+          data-lead-name="<%= lead.name %>"
+          data-lead-email="<%= lead.email %>"
+          data-lead-phone="<%= lead.phone %>"
+          data-lead-interested-in="<%= lead.interested_in.to_json %>"
+          data-lead-source-label="<%= lead.source.humanize %>"
+          data-lead-update-url="<%= admin_lead_path(lead) %>"
+        >Edit</button>
+      <% end %>
+
+      <% if lead.movable? %>
+        <details class="lead-card__move">
+          <summary class="lead-card__action">Mark as <%= icon "chevron" %></summary>
+          <div>
+            <% Lead.statuses.keys.without(lead.status).each do |status| %>
+              <%= button_to status.humanize, update_status_admin_lead_path(lead, status: status), method: :patch, class: "lead-card__action" %>
+            <% end %>
+          </div>
+        </details>
+      <% end %>
+    </footer>
+  <% end %>
+</article>

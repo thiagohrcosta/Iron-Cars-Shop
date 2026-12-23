@@ -1,0 +1,22 @@
+<% unread = Negotiation.unread_count_for(current_user) %>
+<nav class="app-nav" aria-label="Dashboard">
+  <%= app_nav_link "Dashboard", user_dashboard_path, icon: "home" %>
+
+  <p>Marketplace</p>
+  <%= app_nav_link "My Listings", user_vehicles_path, icon: "car", badge: current_user.vehicles.count %>
+  <%= app_nav_link "Add Vehicle", new_user_vehicle_path, icon: "plus" %>
+  <%= app_nav_link "Marketplace", cars_path, icon: "search", active: controller_path == "cars" %>
+
+  <p>CRM &amp; Sales</p>
+  <%= app_nav_link "Leads & Offers", user_negotiations_path, icon: "users", badge: unread, active: controller_path.start_with?("user/negotiations") %>
+  <%= app_nav_link "Sales Funnel", user_dashboard_path(anchor: "funnel"), icon: "funnel" %>
+
+  <p>Reports &amp; AI</p>
+  <%= app_nav_link "Analytics", user_analytics_path, icon: "chart" %>
+  <%= app_nav_link "IRON AI", crm_path(anchor: "funnel"), icon: "spark" %>
+
+  <p>Account</p>
+  <%= app_nav_link "Kinko Payouts", edit_user_kinko_account_path, icon: "card" %>
+  <%= app_nav_link "Settings", edit_user_registration_path, icon: "settings" %>
+  <%= button_to destroy_user_session_path, method: :delete, class: "app-nav__link" do %><%= icon "logout" %> <span>Log out</span><% end %>
+</nav>

@@ -68,16 +68,19 @@
           </div>
         </div>
 
-        <%= form_with url: cars_path, method: :get, class: "filter-form", local: true do |f| %>
+        <%= form_with url: cars_path, method: :get, class: "filter-form", local: true, data: { controller: "model-filter" } do |f| %>
           <%= f.hidden_field :body_type, value: params[:body_type] if params[:body_type].present? %>
           
-          <div class="filter-row">
+          <div class="filter-row <%= "open" if params[:brand_id].present? || params[:car_model_id].present? %>">
             <div class="filter-header" onclick="this.parentElement.classList.toggle('open')">
-              Brand
+              Brand &amp; Model
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
             </div>
             <div class="filter-body">
-              <%= f.collection_select :brand_id, Brand.order(:name), :id, :name, { prompt: "Any Brand", selected: params[:brand_id] }, { class: "w-full rounded border-gray-300 shadow-sm text-sm", onchange: "this.form.requestSubmit()" } %>
+              <%= f.collection_select :brand_id, @brands, :id, :name, { include_blank: "Any Brand", selected: params[:brand_id] },
+                    { "aria-label": "Brand", class: "w-full rounded border-gray-300 shadow-sm text-sm", data: { model_filter_target: "brand", action: "model-filter#narrow model-filter#submit" } } %>
+              <%= f.grouped_collection_select :car_model_id, @brands, :car_models, :name, :id, :name, { include_blank: "Any Model", selected: params[:car_model_id].to_i },
+                    { "aria-label": "Model", class: "mt-2 w-full rounded border-gray-300 shadow-sm text-sm", data: { model_filter_target: "model", action: "model-filter#submit" } } %>
             </div>
           </div>
 
@@ -217,7 +220,7 @@
               <article>
                 <% if index == 0 %><span class="tag featured">Featured</span><% end %>
                 <% if index == 1 %><span class="tag special">Special offer</span><% end %>
-                <%= image_tag(vehicle.photos.attached? ? url_for(vehicle.photos.first) : "carbanner.png", alt: vehicle.full_name) %>
+                <%= vehicle_cover(vehicle, loading: (index < 3 ? "eager" : "lazy")) %>
                 <h3><%= vehicle.full_name %></h3>
                 <p class="meta"><%= number_with_delimiter(vehicle.mileage) %> mi - <%= vehicle.user&.address_city.presence || "Los Angeles" %></p>
                 <p class="price"><%= number_to_currency(vehicle.price_cents / 100.0, precision: 0) %></p>
@@ -229,7 +232,7 @@
               <article>
                 <% if index == 0 %><span class="tag featured">Featured</span><% end %>
                 <% if index == 1 %><span class="tag special">Special offer</span><% end %>
-                <%= image_tag "carbanner.png", alt: "Car" %>
+                <%= image_tag "vehicles/coupe.webp", alt: "" %>
                 <h3>Tesla Model 3 <%= 2022 - (index % 3) %></h3>
                 <p class="meta">44,000 mi - San Francisco</p>
                 <p class="price"><%= number_to_currency(44_500 - ((index % 4) * 1_100), precision: 0) %></p>

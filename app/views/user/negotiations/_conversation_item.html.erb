@@ -5,13 +5,9 @@
 <% counterpart_name = negotiation.counterpart_name_for(current_user) %>
 <% unread_count = negotiation.unread_messages_count_for(current_user) %>
 
-<%= link_to user_negotiation_path(negotiation), class: "conversation-item #{'active' if active}" do %>
+<%= link_to user_negotiation_path(negotiation), class: "conversation-item #{'active' if active}", data: { filter_target: "item" } do %>
   <div class="conversation-avatar">
-    <% if counterpart&.respond_to?(:photo) && counterpart.photo&.attached? %>
-      <%= image_tag counterpart.photo, alt: counterpart.full_name %>
-    <% else %>
-      <%= image_tag(vehicle&.photos&.attached? ? url_for(vehicle.photos.first) : "carbanner.png", alt: counterpart_name) %>
-    <% end %>
+    <%= render "shared/avatar", name: counterpart_name, photo: counterpart&.photo %>
   </div>
 
   <div class="conversation-copy">

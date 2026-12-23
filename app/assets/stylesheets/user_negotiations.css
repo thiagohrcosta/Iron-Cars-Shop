@@ -1,11 +1,9 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800;900&display=swap');
-
 .negotiations-page {
   min-height: 100vh;
   padding: 2rem 0 3rem;
-  background: radial-gradient(circle at top center, #f8fbff 0%, #dfe8f4 100%);
+  background: radial-gradient(60% 500px at 60% 0, #041a40, transparent), var(--ink);
   font-family: 'Roboto', sans-serif;
-  color: #1e365f;
+  color: var(--text);
 }
 
 .negotiations-wrap {
@@ -22,7 +20,7 @@
 }
 
 .negotiations-header .eyebrow {
-  color: #3d5f95;
+  color: #6cb0ff;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-size: 0.78rem;
@@ -35,12 +33,12 @@
   letter-spacing: -0.03em;
   font-weight: 900;
   line-height: 1;
-  color: #172c4d;
+  color: var(--text);
 }
 
 .negotiations-header .subtitle {
   margin-top: 0.5rem;
-  color: #5b6f8d;
+  color: var(--text-soft);
   font-weight: 500;
 }
 
@@ -70,22 +68,22 @@
 }
 
 .negotiations-stats article {
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  border: 1px solid var(--line);
   border-radius: 16px;
   padding: 1rem 1.1rem;
-  background: rgba(255, 255, 255, 0.72);
+  background: rgb(8 24 52 / 0.7);
   backdrop-filter: blur(8px);
   box-shadow: 0 10px 30px rgba(10, 29, 65, 0.07), inset 0 2px 4px rgba(255, 255, 255, 0.8);
 }
 
 .negotiations-stats p {
-  color: #5d7291;
+  color: var(--text-soft);
   font-size: 0.88rem;
   margin-bottom: 0.3rem;
 }
 
 .negotiations-stats strong {
-  color: #12386c;
+  color: var(--text);
   font-weight: 900;
   font-size: 1.8rem;
   line-height: 1;
@@ -100,9 +98,9 @@
   display: grid;
   grid-template-columns: 180px minmax(0, 1fr);
   gap: 1.1rem;
-  border: 1px solid rgba(255, 255, 255, 0.45);
+  border: 1px solid var(--line);
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.75);
+  background: rgb(8 24 52 / 0.7);
   backdrop-filter: blur(8px);
   box-shadow: 0 10px 24px rgba(15, 39, 80, 0.08);
   overflow: hidden;
@@ -128,7 +126,7 @@
 }
 
 .deal-role {
-  color: #4f6485;
+  color: var(--text-soft);
   font-size: 0.88rem;
   font-weight: 700;
 }
@@ -145,22 +143,22 @@
 }
 
 .status-pending {
-  color: #7a5400;
-  background: #fff2cc;
+  color: #ffc861;
+  background: rgb(255 176 32 / 0.18);
 }
 
 .status-accepted {
-  color: #0c703f;
-  background: #d7f5e3;
+  color: #5fe3a5;
+  background: rgb(52 211 140 / 0.18);
 }
 
 .status-rejected {
-  color: #a22a2a;
-  background: #fce0e0;
+  color: #ff9c9c;
+  background: rgb(255 107 107 / 0.18);
 }
 
 .deal-content h2 {
-  color: #163360;
+  color: var(--text);
   font-size: 1.3rem;
   font-weight: 800;
   letter-spacing: -0.01em;
@@ -168,7 +166,7 @@
 
 .deal-meta {
   margin-top: 0.3rem;
-  color: #6a7e9b;
+  color: var(--text-soft);
   font-size: 0.92rem;
 }
 
@@ -180,21 +178,21 @@
 }
 
 .deal-grid div {
-  background: linear-gradient(180deg, #ffffff 0%, #f2f6fc 100%);
-  border: 1px solid #e3ebf6;
+  background: rgb(10 28 58 / 0.65);
+  border: 1px solid var(--line);
   border-radius: 10px;
   padding: 0.6rem 0.7rem;
 }
 
 .deal-grid span {
   display: block;
-  color: #6a7e9b;
+  color: var(--text-soft);
   font-size: 0.78rem;
   margin-bottom: 0.2rem;
 }
 
 .deal-grid strong {
-  color: #1b3968;
+  color: var(--text);
   font-size: 0.96rem;
   font-weight: 800;
 }
@@ -220,9 +218,9 @@
 }
 
 .chat-shell {
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  border: 1px solid var(--line);
   border-radius: 18px;
-  background: rgba(255, 255, 255, 0.72);
+  background: rgb(8 24 52 / 0.7);
   backdrop-filter: blur(8px);
   box-shadow: 0 10px 30px rgba(10, 29, 65, 0.09);
   overflow: hidden;
@@ -234,8 +232,8 @@
   gap: 1rem;
   align-items: center;
   padding: 1rem 1.2rem;
-  border-bottom: 1px solid #dde6f4;
-  background: linear-gradient(180deg, #ffffff 0%, #f3f7fd 100%);
+  border-bottom: 1px solid var(--line);
+  background: rgb(10 28 58 / 0.65);
 }
 
 .chat-header-main {
@@ -252,7 +250,7 @@
 }
 
 .chat-header-main h1 {
-  color: #172c4d;
+  color: var(--text);
   font-size: clamp(1.3rem, 3.2vw, 1.9rem);
   font-weight: 900;
   letter-spacing: -0.02em;
@@ -267,7 +265,7 @@
 
 .chat-back-btn {
   text-decoration: none;
-  color: #1f5cb8;
+  color: #6cb0ff;
   font-weight: 700;
 }
 
@@ -282,7 +280,7 @@
   height: 100%;
   max-height: none;
   overflow-y: auto;
-  background: linear-gradient(180deg, #edf3fb 0%, #e6effb 100%);
+  background: rgb(10 28 58 / 0.65);
 }
 
 .chat-bubble-row {
@@ -311,37 +309,46 @@
 }
 
 .chat-bubble-row.theirs .chat-bubble {
-  background: #ffffff;
-  color: #203b67;
-  border: 1px solid #d9e4f4;
+  background: #0b1d3b;
+  color: var(--text);
+  border: 1px solid var(--line);
   border-bottom-left-radius: 4px;
 }
 
 .chat-author {
-  font-size: 0.72rem;
+  font-size: 0.9rem;
   font-weight: 800;
   margin-bottom: 0.25rem;
   opacity: 0.9;
 }
 
 .chat-text {
-  font-size: 0.95rem;
+  font-size: 1.1rem;
   line-height: 1.5;
   word-break: break-word;
+}
+
+/* simple_format wraps each paragraph in a span */
+.chat-text > span {
+  display: block;
+}
+
+.chat-text > span + span {
+  margin-top: 0.8rem;
 }
 
 .chat-time {
   display: block;
   margin-top: 0.3rem;
-  font-size: 0.7rem;
+  font-size: 0.84rem;
   text-align: right;
   opacity: 0.85;
 }
 
 .chat-form-wrap {
   padding: 0.85rem;
-  border-top: 1px solid #dbe5f3;
-  background: #f8fbff;
+  border-top: 1px solid var(--line);
+  background: #0b1d3b;
 }
 
 .chat-input-bar {
@@ -352,14 +359,18 @@
 }
 
 .chat-input {
-  border: 1px solid #c7d7ee;
+  border: 1px solid var(--line);
   border-radius: 12px;
   padding: 0.65rem 0.75rem;
-  color: #1d3964;
-  background: #fff;
+  color: var(--text);
+  background: #0b1d3b;
+  /* Starts at three lines and grows with the text; then it scrolls. */
+  field-sizing: content;
+  min-height: 6.2rem;
+  max-height: 16rem;
+  font-size: 1.1rem;
+  line-height: 1.5;
   resize: vertical;
-  min-height: 52px;
-  max-height: 160px;
 }
 
 .chat-send-btn {
@@ -377,17 +388,17 @@
   border-radius: 16px;
   padding: 2.2rem 1.2rem;
   text-align: center;
-  background: rgba(255, 255, 255, 0.55);
+  background: rgb(8 24 52 / 0.7);
 }
 
 .negotiations-empty h2 {
-  color: #1a3054;
+  color: var(--text);
   font-size: 1.6rem;
   font-weight: 800;
 }
 
 .negotiations-empty p {
-  color: #5f7392;
+  color: var(--text-soft);
   margin: 0.65rem 0 1rem;
 }
 
@@ -460,16 +471,16 @@
   display: grid;
   grid-template-columns: 320px minmax(0, 1fr);
   gap: 1rem;
-  min-height: calc(100vh - 150px);
-  height: calc(100vh - 150px);
+  min-height: 480px;
+  height: calc(100vh - 175px);
 }
 
 .conversation-rail,
 .conversation-stage,
 .inbox-chat-shell {
-  border: 1px solid rgba(255, 255, 255, 0.48);
+  border: 1px solid var(--line);
   border-radius: 20px;
-  background: rgba(255, 255, 255, 0.74);
+  background: rgb(8 24 52 / 0.7);
   backdrop-filter: blur(10px);
   box-shadow: 0 10px 28px rgba(14, 38, 82, 0.08);
 }
@@ -496,8 +507,8 @@
   margin-top: 0.85rem;
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.95);
-  color: #23406e;
+  background: rgb(120 160 220 / 0.12);
+  color: var(--text);
   padding: 0.7rem 0.85rem;
 }
 
@@ -515,10 +526,10 @@
   gap: 0.75rem;
   align-items: center;
   text-decoration: none;
-  border: 1px solid #e2e9f4;
+  border: 1px solid var(--line);
   border-radius: 16px;
   padding: 0.7rem;
-  background: linear-gradient(180deg, #ffffff 0%, #f6f9fd 100%);
+  background: rgb(10 28 58 / 0.65);
 }
 
 .conversation-item.active {
@@ -541,8 +552,8 @@
 }
 
 .conversation-title-row strong {
-  color: #1b3155;
-  font-size: 0.98rem;
+  color: var(--text);
+  font-size: 1.05rem;
   font-weight: 800;
 }
 
@@ -550,23 +561,34 @@
 .conversation-vehicle,
 .conversation-preview,
 .conversation-empty-list {
-  color: #607492;
+  color: var(--text-soft);
 }
 
 .conversation-title-row span {
-  font-size: 0.72rem;
+  font-size: 0.84rem;
   white-space: nowrap;
 }
 
 .conversation-vehicle {
-  font-size: 0.82rem;
+  font-size: 0.95rem;
   font-weight: 700;
   margin-top: 0.08rem;
 }
 
 .conversation-preview {
-  font-size: 0.8rem;
+  font-size: 0.94rem;
   margin-top: 0.18rem;
+}
+
+/* One line, and never under the badge in the corner */
+.conversation-preview {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conversation-item:has(.conversation-flag) .conversation-preview {
+  padding-right: 4.6rem;
 }
 
 .conversation-flag {
@@ -575,20 +597,20 @@
   bottom: 0.7rem;
   border-radius: 999px;
   padding: 0.18rem 0.45rem;
-  font-size: 0.68rem;
+  font-size: 0.76rem;
   font-weight: 800;
   text-transform: uppercase;
 }
 
 .conversation-flag.sold,
 .status-sold {
-  color: #a11d2d;
-  background: #ffd8dd;
+  color: #ff9c9c;
+  background: rgb(255 107 107 / 0.18);
 }
 
 .conversation-flag.offer {
-  color: #7a5400;
-  background: #fff0bd;
+  color: #ffc861;
+  background: rgb(255 176 32 / 0.18);
 }
 
 .conversation-stage {
@@ -611,8 +633,8 @@
   gap: 1rem;
   align-items: center;
   padding: 1rem 1.1rem;
-  border-bottom: 1px solid #dbe5f3;
-  background: linear-gradient(180deg, #ffffff 0%, #f5f8fd 100%);
+  border-bottom: 1px solid var(--line);
+  background: rgb(10 28 58 / 0.65);
 }
 
 .chat-contact-block {
@@ -629,14 +651,14 @@
 }
 
 .chat-contact-block h2 {
-  color: #1b3155;
+  color: var(--text);
   font-size: 1.8rem;
   font-weight: 900;
   letter-spacing: -0.02em;
 }
 
 .chat-contact-block p {
-  color: #647899;
+  color: var(--text-soft);
   font-weight: 600;
 }
 
@@ -657,8 +679,8 @@
 }
 
 .chat-column-side {
-  border-left: 1px solid #dbe5f3;
-  background: linear-gradient(180deg, #fbfdff 0%, #f3f7fc 100%);
+  border-left: 1px solid var(--line);
+  background: rgb(10 28 58 / 0.65);
   padding: 1rem;
   display: flex;
   flex-direction: column;
@@ -670,8 +692,8 @@
 .vehicle-topic-card {
   border-radius: 18px;
   overflow: hidden;
-  border: 1px solid #dce6f5;
-  background: #fff;
+  border: 1px solid var(--line);
+  background: #0b1d3b;
   box-shadow: 0 12px 24px rgba(15, 39, 80, 0.06);
 }
 
@@ -686,13 +708,13 @@
 }
 
 .vehicle-topic-copy h3 {
-  color: #1d345b;
+  color: var(--text);
   font-size: 1.25rem;
   font-weight: 800;
 }
 
 .vehicle-topic-copy p {
-  color: #657995;
+  color: var(--text-soft);
   font-size: 0.9rem;
   margin-top: 0.3rem;
 }
@@ -700,27 +722,27 @@
 .vehicle-topic-copy strong {
   display: block;
   margin-top: 0.6rem;
-  color: #114184;
+  color: var(--text);
   font-size: 1.9rem;
   font-weight: 900;
 }
 
 .offer-panel-card {
   border-radius: 18px;
-  border: 1px solid #dae5f5;
-  background: #fff;
+  border: 1px solid var(--line);
+  background: #0b1d3b;
   padding: 1rem;
 }
 
 .offer-panel-state strong {
   display: block;
-  color: #1a3156;
+  color: var(--text);
   font-size: 1rem;
   font-weight: 900;
 }
 
 .offer-panel-state p {
-  color: #667a97;
+  color: var(--text-soft);
   font-size: 0.9rem;
   margin-top: 0.35rem;
 }
@@ -735,23 +757,23 @@
 }
 
 .offer-panel-state.pending-state {
-  background: #fff7d7;
+  background: rgb(255 176 32 / 0.14);
 }
 
 .offer-panel-state.neutral-state {
-  background: #eef4fc;
+  background: rgb(120 160 220 / 0.12);
 }
 
 .offer-panel-state.success-state {
-  background: #def5e5;
+  background: rgb(52 211 140 / 0.14);
 }
 
 .offer-panel-state.danger-state {
-  background: #fce2e2;
+  background: rgb(255 107 107 / 0.14);
 }
 
 .offer-panel-state.sold-state {
-  background: #ffe1e5;
+  background: rgb(255 107 107 / 0.14);
 }
 
 .offer-panel-actions {
@@ -780,9 +802,9 @@
 }
 
 .offer-action-btn.reject {
-  background: #fff;
-  color: #a02a2a;
-  border: 1px solid #edb3b3;
+  background: #0b1d3b;
+  color: #ff9c9c;
+  border: 1px solid rgb(255 107 107 / 0.5);
 }
 
 .offer-form-state {
@@ -799,9 +821,9 @@
 .offer-price-input {
   width: 100%;
   border-radius: 12px;
-  border: 1px solid #c5d5ed;
+  border: 1px solid var(--line);
   padding: 0.7rem 0.8rem;
-  color: #1c3863;
+  color: var(--text);
 }
 
 .offer-submit-btn {
@@ -824,13 +846,13 @@
 }
 
 .chat-empty-state h2 {
-  color: #1a3054;
+  color: var(--text);
   font-size: 2rem;
   font-weight: 900;
 }
 
 .chat-empty-state p {
-  color: #627795;
+  color: var(--text-soft);
 }
 
 @media (max-width: 1180px) {
@@ -841,7 +863,7 @@
 
   .chat-column-side {
     border-left: 0;
-    border-top: 1px solid #dbe5f3;
+    border-top: 1px solid var(--line);
   }
 }
 
@@ -868,20 +890,24 @@
 /* Kinko payment: panel in the negotiation sidebar and the payment page */
 .payment-panel {
   margin-top: 0.85rem;
-  border: 1px solid #d6e2f3;
+  border: 1px solid var(--line);
   border-radius: 14px;
   padding: 0.9rem;
-  background: #ffffff;
+  background: #0b1d3b;
 }
 
-.payment-panel-brand,
+.payment-panel-brand {
+  display: block;
+  margin-bottom: 0.7rem;
+}
+
 .payment-test-badge {
   display: inline-block;
   margin-bottom: 0.45rem;
   border-radius: 999px;
   padding: 0.15rem 0.6rem;
-  background: #fbe4ec;
-  color: #b0315f;
+  background: rgb(245 47 54 / 0.18);
+  color: #ff8a8f;
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -890,12 +916,12 @@
 
 .payment-panel strong {
   display: block;
-  color: #1a3156;
+  color: var(--text);
   font-weight: 900;
 }
 
 .payment-panel p {
-  color: #667a97;
+  color: var(--text-soft);
   font-size: 0.9rem;
   margin-top: 0.35rem;
 }
@@ -908,7 +934,7 @@
   border: 0;
   border-radius: 12px;
   padding: 0.8rem 1rem;
-  background: linear-gradient(135deg, #d94a7b, #b0315f);
+  background: linear-gradient(135deg, #e0242b, #b9151c);
   color: #ffffff;
   font-weight: 800;
   text-align: center;
@@ -922,7 +948,7 @@
 }
 
 .payment-back {
-  color: #3d5f95;
+  color: #6cb0ff;
   font-weight: 700;
   text-decoration: none;
 }
@@ -932,7 +958,7 @@
 }
 
 .payment-header .eyebrow {
-  color: #b0315f;
+  color: #ff8a8f;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-size: 0.78rem;
@@ -943,20 +969,20 @@
   font-size: clamp(1.8rem, 3.6vw, 2.6rem);
   font-weight: 900;
   letter-spacing: -0.03em;
-  color: #172c4d;
+  color: var(--text);
 }
 
 .payment-amount {
   margin-top: 0.3rem;
   font-size: 1.6rem;
   font-weight: 900;
-  color: #1e365f;
+  color: var(--text);
 }
 
 .payment-card {
   border-radius: 20px;
   padding: 1.5rem;
-  background: #ffffff;
+  background: #0b1d3b;
   box-shadow: 0 18px 40px rgba(23, 44, 77, 0.12);
 }
 
@@ -969,21 +995,21 @@
 
 .payment-qr {
   text-align: center;
-  color: #667a97;
+  color: var(--text-soft);
   font-size: 0.85rem;
 }
 
 .payment-qr img {
-  border: 1px solid #d6e2f3;
+  border: 1px solid var(--line);
   border-radius: 14px;
   padding: 0.6rem;
-  background: #ffffff;
+  background: #fff;
 }
 
 .payment-steps ol {
   padding-left: 1.2rem;
   list-style: decimal;
-  color: #33496d;
+  color: var(--text);
   line-height: 1.7;
 }
 
@@ -994,7 +1020,7 @@
   margin-top: 1rem;
   border-radius: 12px;
   padding: 0.6rem 0.7rem;
-  background: #eef4fc;
+  background: rgb(120 160 220 / 0.12);
 }
 
 .payment-code code {
@@ -1002,44 +1028,124 @@
   font-size: 1.05rem;
   font-weight: 800;
   letter-spacing: 0.08em;
-  color: #172c4d;
+  color: var(--text);
   word-break: break-all;
 }
 
 .payment-code button {
-  border: 1px solid #c4d4ec;
+  border: 1px solid var(--line);
   border-radius: 10px;
   padding: 0.45rem 0.8rem;
-  background: #ffffff;
-  color: #1e365f;
+  background: #0b1d3b;
+  color: var(--text);
   font-weight: 700;
   cursor: pointer;
 }
 
 .payment-hint {
   margin-top: 0.8rem;
-  color: #667a97;
+  color: var(--text-soft);
   font-size: 0.85rem;
 }
 
 .payment-state {
   border-radius: 14px;
   padding: 1rem;
-  background: #eef4fc;
+  background: rgb(120 160 220 / 0.12);
 }
 
 .payment-state.success {
-  background: #def5e5;
+  background: rgb(52 211 140 / 0.14);
 }
 
 .payment-state p {
   margin-top: 0.35rem;
-  color: #556a89;
+  color: var(--text-soft);
 }
 
 @media (max-width: 640px) {
   .payment-pay-grid {
     grid-template-columns: 1fr;
     justify-items: center;
+  }
+}
+
+/* Inside the signed-in shell the page background and the height come from the shell. */
+.app-main .negotiations-page {
+  min-height: 0;
+  padding-block: 1.2rem 2rem;
+  background: none;
+}
+
+.inbox-header-bar h1 {
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.inbox-header-bar .subtitle {
+  color: var(--text-soft);
+}
+
+.conversation-avatar .avatar {
+  width: 54px;
+  height: 54px;
+}
+
+.chat-contact-avatar .avatar {
+  width: 58px;
+  height: 58px;
+  font-size: 1.2rem;
+}
+
+.conversation-item[hidden] {
+  display: none;
+}
+
+.conversation-item:hover {
+  border-color: var(--blue-bright);
+}
+
+.conversation-item.active {
+  background: rgb(11 92 230 / 0.28);
+}
+
+.chat-empty-state .icon {
+  width: 64px;
+  height: 64px;
+  padding: 1rem;
+  border-radius: 50%;
+  background: rgb(11 92 230 / 0.28);
+  color: #6cb0ff;
+}
+
+.payment-panel-brand img {
+  height: 22px;
+  width: auto;
+}
+
+.payment-header > img {
+  height: 38px;
+  width: auto;
+  margin-bottom: 0.8rem;
+}
+
+@media (max-width: 1180px) {
+  .messages-workspace {
+    height: auto;
+  }
+
+  .conversation-rail {
+    max-height: 320px;
+  }
+
+  .conversation-stage,
+  .inbox-chat-shell,
+  .chat-body-grid,
+  .chat-column-main {
+    height: auto;
+  }
+
+  .chat-messages {
+    height: 55vh;
   }
 }

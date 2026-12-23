@@ -9,6 +9,7 @@ class User::VehiclesController < ApplicationController
       .includes(:vehicle_listing, car_model: :brand)
       .where("veihcle_listings.id IS NULL OR veihcle_listings.status != ? OR veihcle_listings.expires_at >= ?", "sold", Time.current)
       .order(created_at: :desc)
+    @vehicles = @vehicles.matching(params[:q].to_s) if params[:q].present?
   end
 
   def new
@@ -23,7 +24,7 @@ class User::VehiclesController < ApplicationController
     @vehicle = current_user.vehicles.build(vehicle_params)
 
     if @vehicle.save
-      redirect_to user_dashboard_path, notice: "Vehicle listing created successfully."
+      redirect_to user_dashboard_path, notice: "Vehicle saved. List it on the marketplace when you are ready."
     else
       render :new, status: :unprocessable_entity
     end

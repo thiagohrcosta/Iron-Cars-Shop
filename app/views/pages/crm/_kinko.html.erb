@@ -1,0 +1,48 @@
+<% sale_cents = 35_500_00 %>
+<% points = [
+  { icon: "electric", title: "Paid out right away", text: "The moment Kinko confirms the buyer's payment, your share is sent. No withdrawal request, no payout calendar." },
+  { icon: "shield-check", title: "Never paid twice, never forgotten", text: "Each payout carries its own unique key, and a check every 15 minutes picks up anything that got stuck on the way." },
+  { icon: "chart", title: "Built for volume", text: "One sale or fifty in a day: every deal shows what was paid, the fee and what landed in your account." }
+] %>
+
+<section class="kinko" id="kinko" aria-labelledby="kinko-title">
+  <div class="container crm-section">
+    <%= image_tag "kinko/logo-white.webp", alt: "Kinko", class: "kinko__logo", width: 849, height: 222, loading: "lazy" %>
+    <h2 class="display" id="kinko-title">Sell the car. <em>The money is already on its way.</em></h2>
+    <p class="lead">Kinko is our integrated payment gateway. The buyer pays with Kinko, Iron Cars Shop keeps its <%= Payment::PLATFORM_FEE_PERCENT %>% and the rest goes straight to your Kinko account. Nobody has to press a button.</p>
+
+    <ol class="kinko-flow">
+      <li>
+        <span class="kinko-flow__icon"><%= icon "user" %></span>
+        <p>Buyer pays with Kinko</p>
+        <strong><%= cents_to_currency(sale_cents) %></strong>
+        <small>Code, QR code or checkout</small>
+      </li>
+      <li>
+        <span class="kinko-flow__icon kinko-flow__icon--shop"><%= image_tag "logo.webp", alt: "", width: 618, height: 206, loading: "lazy" %></span>
+        <p>Iron Cars Shop keeps <%= Payment::PLATFORM_FEE_PERCENT %>%</p>
+        <strong><%= cents_to_currency(Payment.platform_fee_for(sale_cents)) %></strong>
+        <small>Split automatically</small>
+      </li>
+      <li class="kinko-flow__seller">
+        <span class="kinko-flow__icon"><%= image_tag "kinko/mark.webp", alt: "", width: 192, height: 186, loading: "lazy" %></span>
+        <p>You receive on Kinko</p>
+        <strong><%= cents_to_currency(Payment.seller_share_of(sale_cents)) %></strong>
+        <small><%= icon "check" %> Payout sent</small>
+      </li>
+    </ol>
+    <p class="kinko__note">Example of a <%= cents_to_currency(sale_cents) %> sale. Buyer and seller each need a Kinko account.</p>
+
+    <div class="crm-features">
+      <% points.each do |point| %>
+        <article class="benefit-card reveal">
+          <span class="benefit-card__icon"><%= icon point[:icon] %></span>
+          <h3><%= point[:title] %></h3>
+          <p><%= point[:text] %></p>
+        </article>
+      <% end %>
+    </div>
+
+    <%= link_to edit_user_kinko_account_path, class: "button button--kinko" do %>Connect my Kinko account <%= icon "arrow-right" %><% end %>
+  </div>
+</section>
