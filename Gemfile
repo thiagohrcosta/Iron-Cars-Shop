@@ -70,7 +70,7 @@ group :test do
   # Code coverage report, only when COVERAGE is set (CI sets it)
   gem "simplecov", require: false
   # The Rails test runner (8.0 and 8.1) does not work with minitest 6 yet; remove once supported.
-  gem "minitest", "< 6"
+  gem "minitest", "< 7"
 end
 
 gem "tailwindcss-rails", "~> 4.4"
