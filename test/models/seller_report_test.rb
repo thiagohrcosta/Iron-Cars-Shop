@@ -51,6 +51,35 @@ class SellerReportTest < ActiveSupport::TestCase
     assert_equal [ popular, unlisted ], SellerReport.new(seller: @seller, days: 30).top_vehicles.to_a
   end
 
+  test "reports where the leads came from, the interest per vehicle and the funnel" do
+    buyer = create_user("report-buyer@example.com", "Report Buyer")
+    vehicle = create_vehicle(@seller)
+    listing = VehicleListing.create!(vehicle: vehicle, seller: @seller, status: :published)
+    lead = Lead.create!(name: "Emma", email: "emma@example.com", interested_in: [ "SUV" ], source: :agent_lead)
+    Negotiation.create!(vehicle_listing: listing, vehicle: vehicle, seller: @seller, lead: lead, price_cents: 100, status: :pending)
+    Negotiation.create!(vehicle_listing: listing, vehicle: vehicle, seller: @seller, lead: lead, price_cents: 100, status: :pending, created_at: 60.days.ago)
+    Negotiation.open!(listing: listing, buyer: buyer).submit_offer!(by: buyer, price_cents: 90)
+
+    report = SellerReport.new(seller: @seller, days: 30)
+
+    assert_equal [ [ "AI assistant", 50 ], [ "Marketplace", 50 ] ], report.lead_sources.map { |source| source.values_at(:name, :percent) }.sort
+    assert_equal({ vehicle.id => { leads: 3, offers: 1 } }, report.interest_in([ vehicle ]))
+    assert_equal [ 2, 1, 1, 0, 0 ], report.funnel.values
+    assert_equal 0.0, report.stats[:conversion_rate]
+
+    seller_negotiation = @seller.negotiations_as_seller.find_by!(buyer: buyer)
+    seller_negotiation.accept!(by: @seller)
+    assert_equal 50.0, report.stats[:conversion_rate]
+  end
+
+  test "groups the published cars by time on the marketplace" do
+    [ 1, 10, 20, 45 ].each do |days|
+      VehicleListing.create!(vehicle: create_vehicle(@seller), seller: @seller, status: :published, published_at: days.days.ago)
+    end
+
+    assert_equal [ 1, 2, 1 ], SellerReport.new(seller: @seller, days: 30).inventory_ages.values
+  end
+
   private
 
   def sell(price_cents:, sold_for:, at:, seller: @seller)

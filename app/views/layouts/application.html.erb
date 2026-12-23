@@ -29,9 +29,19 @@
 
   <body class="<%= "site" if public_page? || devise_controller? %>">
     <main class="mx-auto">
-      <%= render "shared/navbar" if public_page? %>
-      <%= yield %>
-      <%= render "shared/footer" unless content_for?(:app_shell) %>
+      <% if marketplace_in_shell? %>
+        <div class="app-shell">
+          <%= render "shared/user_sidebar" %>
+          <div class="app-main">
+            <%= render "shared/app_topbar" %>
+            <%= yield %>
+          </div>
+        </div>
+      <% else %>
+        <%= render "shared/navbar" if public_page? %>
+        <%= yield %>
+        <%= render "shared/footer" unless content_for?(:app_shell) %>
+      <% end %>
     </main>
     <%= render "shared/lead_chat_widget" unless user_signed_in? %>
   </body>

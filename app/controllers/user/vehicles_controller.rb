@@ -24,7 +24,7 @@ class User::VehiclesController < ApplicationController
     @vehicle = current_user.vehicles.build(vehicle_params)
 
     if @vehicle.save
-      redirect_to user_dashboard_path, notice: "Vehicle listing created successfully."
+      redirect_to user_dashboard_path, notice: "Vehicle saved. List it on the marketplace when you are ready."
     else
       render :new, status: :unprocessable_entity
     end

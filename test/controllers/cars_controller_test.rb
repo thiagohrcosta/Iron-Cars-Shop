@@ -1,6 +1,8 @@
 require "test_helper"
 
 class CarsControllerTest < ActionDispatch::IntegrationTest
+  include Devise::Test::IntegrationHelpers
+
   test "index filters by car model and keeps the filter in the sidebar form" do
     seller = create_user
     wanted, other = 2.times.map { publish(create_vehicle(seller)) }
@@ -28,6 +30,27 @@ class CarsControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select ".gallery-cover img[src*=?]", "vehicles/coupe"
+  end
+
+  test "signed-in users keep their side menu while visitors get the public one" do
+    vehicle = publish(create_vehicle(create_user))
+
+    [ cars_path, car_path(vehicle) ].each do |path|
+      get path
+      assert_select ".site-nav"
+      assert_select ".app-sidebar", 0
+    end
+
+    sign_in vehicle.user
+    [ cars_path, car_path(vehicle) ].each do |path|
+      get path
+      assert_select ".site-nav", 0
+      assert_select ".app-sidebar [aria-current=page]", /Marketplace/
+    end
+
+    sign_in create_user(role: :admin)
+    get cars_path
+    assert_select ".app-sidebar", /Payouts/
   end
 
   private

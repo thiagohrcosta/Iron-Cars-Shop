@@ -5,7 +5,7 @@
   <p>Marketplace</p>
   <%= app_nav_link "My Listings", user_vehicles_path, icon: "car", badge: current_user.vehicles.count %>
   <%= app_nav_link "Add Vehicle", new_user_vehicle_path, icon: "plus" %>
-  <%= app_nav_link "Marketplace", cars_path, icon: "search" %>
+  <%= app_nav_link "Marketplace", cars_path, icon: "search", active: controller_path == "cars" %>
 
   <p>CRM &amp; Sales</p>
   <%= app_nav_link "Leads & Offers", user_negotiations_path, icon: "users", badge: unread, active: controller_path.start_with?("user/negotiations") %>

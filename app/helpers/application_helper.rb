@@ -9,6 +9,11 @@ module ApplicationHelper
     controller_name.in?(%w[ pages cars ])
   end
 
+  # Signed-in users browse the marketplace without leaving their area.
+  def marketplace_in_shell?
+    controller_name == "cars" && user_signed_in?
+  end
+
   def dashboard_sidebar_icon(name)
     icons = {
       dashboard: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h8V3H3v10Zm10 8h8V3h-8v18ZM3 21h8v-6H3v6Z" fill="currentColor"/></svg>',

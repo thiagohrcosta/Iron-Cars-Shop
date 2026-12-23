@@ -1,0 +1,26 @@
+<%# locals: (points:) %>
+<%# points: [ { label:, title:, value: } ], in dollars %>
+<% values = points.pluck(:value) %>
+<% ceiling = chart_ceiling(values) %>
+<% spots = chart_points(values, width: 400, height: 130, ceiling: ceiling) %>
+<% line = spots.map { |spot| spot.join(",") }.join(" ") %>
+<div class="line-chart <%= "line-chart--dense" if points.size > 12 %>">
+  <ul class="line-chart__scale" aria-hidden="true">
+    <% [ 1, 0.5, 0 ].each do |ratio| %><li><%= number_to_human(ceiling * ratio, format: "$%n%u", units: { thousand: "K", million: "M" }) %></li><% end %>
+  </ul>
+  <div class="line-chart__plot">
+    <svg viewBox="0 0 400 130" preserveAspectRatio="none" aria-hidden="true">
+      <path class="line-chart__grid" d="M0 0H400M0 65H400M0 130H400" />
+      <polygon points="0,130 <%= line %> 400,130" />
+      <polyline points="<%= line %>" />
+    </svg>
+    <ol style="--slot: <%= (100.0 / points.size).round(2) %>%">
+      <% points.zip(spots) do |point, (x, y)| %>
+        <li tabindex="0" style="--x: <%= x / 4.0 %>%; --y: <%= y / 1.3 %>%">
+          <span><%= point[:label] %></span>
+          <b><%= "#{point[:title]}: " if point[:title] %><%= number_to_currency(point[:value], precision: 0) %></b>
+        </li>
+      <% end %>
+    </ol>
+  </div>
+</div>

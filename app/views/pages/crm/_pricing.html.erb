@@ -4,20 +4,6 @@
     <h2 class="display" id="pricing-title">Simple monthly pricing. <em>Pick your size.</em></h2>
     <p class="lead">Billed monthly through Stripe.</p>
 
-    <div class="pricing">
-      <% plans.each do |plan| %>
-        <% with_ai = plan[:key] == "iron_cars_premium_ai" %>
-        <article class="plan <%= "plan--ai" if with_ai %>">
-          <% if with_ai %><span class="plan__tag"><%= icon "spark" %> With AI</span><% end %>
-          <h3><%= plan[:title] %></h3>
-          <p class="plan__price"><%= plan[:price] %></p>
-          <p><%= plan[:description] %></p>
-          <ul>
-            <% plan[:features].each do |feature| %><li><%= icon "check" %> <%= feature %></li><% end %>
-          </ul>
-          <%= link_to "Choose plan", user_analytics_path, class: "button #{with_ai ? "button--primary" : "button--ghost"}", "aria-label": "Choose plan #{plan[:title]}" %>
-        </article>
-      <% end %>
-    </div>
+    <%= render "shared/plans", plans: plans %>
   </div>
 </section>

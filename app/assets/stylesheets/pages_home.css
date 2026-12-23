@@ -1021,6 +1021,15 @@
   margin-top: 0.9rem;
 }
 
+.dealers__price {
+  margin-top: 0.9rem;
+  color: var(--text-soft);
+}
+
+.dealers__price strong {
+  color: var(--text);
+}
+
 .journey {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));

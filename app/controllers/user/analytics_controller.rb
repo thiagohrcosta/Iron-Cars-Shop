@@ -10,11 +10,10 @@ class User::AnalyticsController < ApplicationController
     "12m" => 365
   }.freeze
 
-  LEAD_SOURCES = [ "Website", "Instagram", "Facebook Ads", "Referral", "Direct" ].freeze
-
   def show
     if current_user.can_access_analytics?
       load_analytics_data
+      load_panels
       render :show
     else
       @plans = Subscription::PLANS
@@ -42,15 +41,21 @@ class User::AnalyticsController < ApplicationController
     redirect_to admin_dashboard_path if current_user.admin?
   end
 
+  def load_panels
+    @funnel = @report.funnel
+    @inventory_ages = @report.inventory_ages
+    @top_vehicles = @report.top_vehicles.load
+    @interest = @report.interest_in(@top_vehicles)
+  end
+
   def load_analytics_data
     @selected_range = normalize_range(params[:range])
-    report = SellerReport.new(seller: current_user, days: TIME_FILTERS.fetch(@selected_range))
+    @report = SellerReport.new(seller: current_user, days: TIME_FILTERS.fetch(@selected_range))
 
-    @revenue_series = report.revenue_series
-    @daily_sales_series = report.daily_sales_series
-    @stats = report.stats
-    @top_vehicles = report.top_vehicles
-    @lead_sources = LEAD_SOURCES.map { |name| { name: name, percent: 0 } }
+    @revenue_series = @report.revenue_series
+    @daily_sales_series = @report.daily_sales_series
+    @stats = @report.stats
+    @lead_sources = @report.lead_sources
     @time_filters = TIME_FILTERS.keys.map { |key| { key: key, label: filter_label(key), active: key == @selected_range } }
   end
 

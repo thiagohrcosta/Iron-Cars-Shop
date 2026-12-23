@@ -56,19 +56,8 @@ class SellerOverview
     @active_listings ||= listings.published.count
   end
 
-  # Each stage includes every deal that went further, so the funnel only narrows.
   def funnel
-    @funnel ||= begin
-      cohort = seller.negotiations_as_seller.where(created_at: month.in_time_zone.all_month)
-      messages = NegotiationMessage.where(negotiation: cohort)
-      paid = Payment.paid.where(negotiation: cohort).distinct.pluck(:negotiation_id)
-      accepted = paid | cohort.accepted.ids
-      offered = accepted | messages.where("content LIKE ?", "#{Negotiation::OFFER_MESSAGE_PREFIX}%").distinct.pluck(:negotiation_id)
-      talking = offered | messages.where("user_id IS DISTINCT FROM ?", seller.id).distinct.pluck(:negotiation_id)
-
-      { "Leads" => cohort.count, "In conversation" => talking.size, "Offer made" => offered.size,
-        "Accepted" => accepted.size, "Paid" => paid.size }
-    end
+    @funnel ||= SalesFunnel.new(seller.negotiations_as_seller.where(created_at: month.in_time_zone.all_month)).stages
   end
 
   # The goal is simple: beat last month.

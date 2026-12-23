@@ -33,6 +33,17 @@ module DashboardsHelper
     end
   end
 
+  # Sums a daily series into at most 31 points, and labels about six of them.
+  def chart_buckets(series)
+    buckets = series.each_slice((series.size / 31.0).ceil).to_a
+    label_every = (buckets.size / 6.0).ceil
+
+    buckets.each_with_index.map do |days, index|
+      first, last = days.values_at(0, -1).map { |day| Date.parse(day[:date]).strftime("%b %-d") }
+      { label: (first if (index % label_every).zero?), title: [ first, last ].uniq.join(" – "), value: days.sum { |day| day[:value] } }
+    end
+  end
+
   # Turns values into "x,y" points for an SVG viewBox, leaving room for the stroke.
   def chart_points(values, width:, height:, ceiling: values.max)
     step = width / [ values.size - 1, 1 ].max.to_f

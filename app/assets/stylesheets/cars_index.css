@@ -1,4 +1,5 @@
 .cars-index-page {
+  container-type: inline-size;
   background: radial-gradient(90% 600px at 50% 0, #052357, transparent), var(--ink);
   min-height: 100vh;
   padding: 1.5rem 0 3.5rem;
@@ -427,7 +428,7 @@
   cursor: pointer;
 }
 
-@media (max-width: 1120px) {
+@container (max-width: 1120px) {
   .content-grid {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -437,7 +438,7 @@
   }
 }
 
-@media (max-width: 780px) {
+@container (max-width: 780px) {
   .headline-box {
     flex-direction: column;
     align-items: flex-start;
