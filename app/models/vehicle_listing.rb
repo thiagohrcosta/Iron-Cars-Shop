@@ -1,9 +1,6 @@
 class VehicleListing < ApplicationRecord
-  self.table_name = if connection.data_source_exists?("vehicle_listings")
-    "vehicle_listings"
-  else
-    "veihcle_listings"
-  end
+  # The table was created with this typo. Drop this line once a migration renames it.
+  self.table_name = "veihcle_listings"
 
   belongs_to :vehicle
   belongs_to :seller, class_name: "User"

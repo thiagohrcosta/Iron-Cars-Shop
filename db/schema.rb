@@ -141,7 +141,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_21_120000) do
     t.datetime "updated_at", null: false
     t.index ["kinko_charge_id"], name: "index_payments_on_kinko_charge_id", unique: true
     t.index ["negotiation_id"], name: "index_payments_on_negotiation_id"
-    t.index ["negotiation_id"], name: "index_payments_on_negotiation_id_open", unique: true, where: "((status)::text = ANY ((ARRAY['pending'::character varying, 'paid'::character varying])::text[]))"
+    t.index ["negotiation_id"], name: "index_payments_on_negotiation_id_open", unique: true, where: "((status)::text = ANY (ARRAY[('pending'::character varying)::text, ('paid'::character varying)::text]))"
   end
 
   create_table "subscriptions", force: :cascade do |t|

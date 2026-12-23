@@ -1,0 +1,7 @@
+# Dockerfile lint rules, checked by the "Lint workflows and Dockerfile" CI job.
+failure-threshold: warning
+
+ignored:
+  # Pinning apt package versions breaks the build whenever Debian ships a security update.
+  # The base image is pinned instead (RUBY_VERSION), and Dependabot keeps it current.
+  - DL3008

@@ -1,0 +1,4 @@
+# Gitleaks false positives, one fingerprint per line, each with the reason it is safe.
+
+# Commented-out example key written by the Devise generator; Devise uses secret_key_base instead.
+790986e6918847db12919b468a52813c999ffa75:config/initializers/devise.rb:generic-api-key:17
