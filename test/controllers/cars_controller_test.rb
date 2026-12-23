@@ -12,7 +12,7 @@ class CarsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select ".cards-grid h3", wanted.full_name
     assert_select ".cards-grid h3", text: other.full_name, count: 0
-    assert_select "form.filter-form input[type=hidden][name=car_model_id][value=?]", wanted.car_model_id.to_s
+    assert_select "form.filter-form select[name=car_model_id] option[selected][value=?]", wanted.car_model_id.to_s
   end
 
   test "index ignores the blank filters the home search sends" do
@@ -30,6 +30,15 @@ class CarsControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select ".gallery-cover img[src*=?]", "vehicles/coupe"
+  end
+
+  test "the filters keep the chosen brand and model selected" do
+    model = publish(create_vehicle(create_user)).car_model
+
+    get cars_path(brand_id: model.brand_id, car_model_id: model.id)
+
+    assert_select "select[name=brand_id] option[selected][value=?]", model.brand_id.to_s
+    assert_select "optgroup[label=?] option[selected][value=?]", model.brand.name, model.id.to_s
   end
 
   test "signed-in users keep their side menu while visitors get the public one" do

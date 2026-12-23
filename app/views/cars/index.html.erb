@@ -68,17 +68,19 @@
           </div>
         </div>
 
-        <%= form_with url: cars_path, method: :get, class: "filter-form", local: true do |f| %>
+        <%= form_with url: cars_path, method: :get, class: "filter-form", local: true, data: { controller: "model-filter" } do |f| %>
           <%= f.hidden_field :body_type, value: params[:body_type] if params[:body_type].present? %>
-          <%= f.hidden_field :car_model_id, value: params[:car_model_id] if params[:car_model_id].present? %>
           
-          <div class="filter-row">
+          <div class="filter-row <%= "open" if params[:brand_id].present? || params[:car_model_id].present? %>">
             <div class="filter-header" onclick="this.parentElement.classList.toggle('open')">
-              Brand
+              Brand &amp; Model
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
             </div>
             <div class="filter-body">
-              <%= f.collection_select :brand_id, Brand.order(:name), :id, :name, { prompt: "Any Brand", selected: params[:brand_id] }, { class: "w-full rounded border-gray-300 shadow-sm text-sm", onchange: "this.form.requestSubmit()" } %>
+              <%= f.collection_select :brand_id, @brands, :id, :name, { include_blank: "Any Brand", selected: params[:brand_id] },
+                    { "aria-label": "Brand", class: "w-full rounded border-gray-300 shadow-sm text-sm", data: { model_filter_target: "brand", action: "model-filter#narrow model-filter#submit" } } %>
+              <%= f.grouped_collection_select :car_model_id, @brands, :car_models, :name, :id, :name, { include_blank: "Any Model", selected: params[:car_model_id].to_i },
+                    { "aria-label": "Model", class: "mt-2 w-full rounded border-gray-300 shadow-sm text-sm", data: { model_filter_target: "model", action: "model-filter#submit" } } %>
             </div>
           </div>
 

@@ -2,6 +2,8 @@ require "digest"
 
 class CarsController < ApplicationController
   def index
+    @brands = Brand.includes(:car_models).order(:name)
+
     # We build the base query. We DO NOT use .includes() here because it causes massive memory
     # overhead for .count and forces implicit cross-joins when we .pluck(:id) later.
     @vehicles_query = Vehicle.published_on_marketplace
