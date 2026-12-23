@@ -8,7 +8,7 @@
   <%= app_nav_link "Marketplace", cars_path, icon: "search" %>
 
   <p>CRM &amp; Sales</p>
-  <%= app_nav_link "Leads & Offers", user_negotiations_path, icon: "users", badge: unread %>
+  <%= app_nav_link "Leads & Offers", user_negotiations_path, icon: "users", badge: unread, active: controller_path.start_with?("user/negotiations") %>
   <%= app_nav_link "Sales Funnel", user_dashboard_path(anchor: "funnel"), icon: "funnel" %>
 
   <p>Reports &amp; AI</p>

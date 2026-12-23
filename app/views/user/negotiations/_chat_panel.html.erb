@@ -8,11 +8,7 @@
     <div class="chat-topbar">
       <div class="chat-contact-block">
         <div class="chat-contact-avatar">
-          <% if counterpart&.respond_to?(:photo) && counterpart.photo&.attached? %>
-            <%= image_tag counterpart.photo, alt: counterpart.full_name %>
-          <% else %>
-            <%= image_tag(vehicle&.photos&.attached? ? url_for(vehicle.photos.first) : "carbanner.png", alt: counterpart_name) %>
-          <% end %>
+          <%= render "shared/avatar", name: counterpart_name, photo: counterpart&.photo %>
         </div>
         <div>
           <h2><%= counterpart_name %></h2>
@@ -43,7 +39,7 @@
 
       <aside class="chat-column-side">
         <article class="vehicle-topic-card">
-          <%= image_tag(vehicle&.photos&.attached? ? url_for(vehicle.photos.first) : "carbanner.png", alt: vehicle&.full_name || "Vehicle") %>
+          <%= vehicle_cover vehicle %>
           <div class="vehicle-topic-copy">
             <h3><%= vehicle&.full_name || "Vehicle ##{selected_negotiation.vehicle_id}" %></h3>
             <p><%= number_with_delimiter(vehicle&.mileage || 0) %> miles · <%= vehicle&.transmission.to_s.humanize %> · <%= vehicle&.fuel_type.to_s.humanize %></p>
@@ -59,8 +55,12 @@
   </div>
 <% else %>
   <div class="chat-empty-state">
+    <%= icon "chat" %>
     <h2>No conversations yet</h2>
-    <p>Start a negotiation from a vehicle page to open a live chat here.</p>
-    <%= link_to "Explore Marketplace", cars_path, class: "negotiations-cta" %>
+    <p>Buyers show up here when they ask about one of your cars, and so do the cars you negotiate.</p>
+    <div class="button-row">
+      <%= link_to "Add a vehicle", new_user_vehicle_path, class: "button button--primary button--small" %>
+      <%= link_to "Explore Marketplace", cars_path, class: "button button--ghost button--small" %>
+    </div>
   </div>
 <% end %>

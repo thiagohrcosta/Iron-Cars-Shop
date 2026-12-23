@@ -8,8 +8,8 @@ module DashboardsHelper
     lead: "New lead"
   }.freeze
 
-  def app_nav_link(label, path, icon:, badge: nil)
-    link_to path, class: "app-nav__link", "aria-current": ("page" if current_page?(path) && !path.include?("#")) do
+  def app_nav_link(label, path, icon:, badge: nil, active: current_page?(path) && !path.include?("#"))
+    link_to path, class: "app-nav__link", "aria-current": ("page" if active) do
       safe_join([ icon(icon), tag.span(label), (tag.b(number_with_delimiter(badge)) if badge.to_i.positive?) ].compact, " ")
     end
   end

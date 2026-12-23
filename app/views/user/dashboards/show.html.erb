@@ -36,6 +36,8 @@
               change: change_tag((@overview.conversion.values.last - @overview.conversion.values[-2]).round(1), suffix: " pp") %>
       </section>
 
+      <%= render "user/dashboards/kinko", overview: @overview %>
+
       <div class="dash__row dash__row--charts">
         <div class="panel panel--split">
           <%= render "user/dashboards/funnel", funnel: @overview.funnel %>

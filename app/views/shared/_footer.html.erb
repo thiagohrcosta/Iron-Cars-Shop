@@ -54,6 +54,7 @@
 
   <div class="site-footer__bottom container">
     <p>© <%= Date.current.year %> Iron Cars Shop. All rights reserved.</p>
+    <%= link_to crm_path(anchor: "kinko"), class: "site-footer__kinko" do %>Payments by <%= image_tag "kinko/logo-white.webp", alt: "Kinko", width: 849, height: 222, loading: "lazy" %><% end %>
     <div>
       <a href="mailto:support@ironcars.com">Support</a>
       <a href="mailto:support@ironcars.com">Privacy</a>

@@ -43,6 +43,15 @@ class User::DashboardsControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "offers Kinko until the seller has an account, then shows the payouts" do
+    get user_dashboard_path
+    assert_select ".kinko-panel a[href='#{edit_user_kinko_account_path}']", "Connect Kinko"
+
+    @seller.update!(kinko_account_uuid: SELLER_KINKO_ACCOUNT)
+    get user_dashboard_path
+    assert_select ".kinko-panel", /Automatic payouts are on.*On the way/m
+  end
+
   test "sends visitors to the login page" do
     sign_out @seller
     get user_dashboard_path

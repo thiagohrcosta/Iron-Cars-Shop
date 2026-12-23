@@ -10,13 +10,13 @@
     </header>
 
     <% if flash[:notice].present? %>
-      <div class="rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-emerald-700"><%= flash[:notice] %></div>
+      <div class="offer-panel-state success-state"><%= flash[:notice] %></div>
     <% end %>
 
     <div class="chat-shell mt-6">
       <div class="chat-header">
         <div class="chat-header-main">
-          <%= image_tag(@negotiation.vehicle&.photos&.attached? ? url_for(@negotiation.vehicle.photos.first) : "carbanner.png", alt: @negotiation.vehicle.full_name) %>
+          <%= vehicle_cover @negotiation.vehicle %>
           <div>
             <h1><%= @negotiation.vehicle.full_name %></h1>
             <p><%= @negotiation.seller.full_name.presence || @negotiation.seller.email %></p>
@@ -52,9 +52,9 @@
       </div>
     </div>
 
-    <div class="mt-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-      <h2 class="text-2xl font-bold text-slate-900">Ready to make an offer?</h2>
-      <p class="mt-2 text-slate-600">You can keep chatting here, but to submit an official offer you need a valid Iron Cars Shop account.</p>
+    <div class="chat-shell mt-6 p-6">
+      <h2 class="text-2xl font-bold">Ready to make an offer?</h2>
+      <p class="mt-2 app-soft">You can keep chatting here, but to submit an official offer you need a valid Iron Cars Shop account.</p>
       <div class="mt-4 flex gap-3">
         <%= link_to "Create account", new_user_registration_path, class: "negotiations-cta" %>
         <%= link_to "Log in", new_user_session_path, class: "deal-chat-btn" %>

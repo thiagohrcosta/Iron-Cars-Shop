@@ -1,11 +1,13 @@
-<div class="min-h-screen bg-slate-100 flex">
+<% content_for :app_shell, true %>
+<div class="app-shell">
   <%= render "shared/user_sidebar" %>
 
-  <main class="flex-1">
+  <main class="app-main">
+    <%= render "shared/app_topbar" %>
     <section class="negotiations-page kinko-settings-page">
       <div class="payment-wrap">
         <header class="payment-header">
-          <p class="eyebrow">Settings</p>
+          <%= image_tag "kinko/logo-white.webp", alt: "Kinko", width: 849, height: 222 %>
           <h1>Get paid with Kinko</h1>
           <p class="kinko-settings-lead">
             When a buyer pays for your car with Kinko, Iron Cars Shop keeps a <%= Payment::PLATFORM_FEE_PERCENT %>% platform fee
@@ -14,9 +16,6 @@
         </header>
 
         <div class="payment-card">
-          <% if notice %>
-            <div class="kinko-settings-notice" role="status"><%= notice %></div>
-          <% end %>
 
           <%= form_with model: current_user, url: user_kinko_account_path, method: :patch, scope: :user, class: "kinko-settings-form" do |f| %>
             <% if current_user.errors.any? %>

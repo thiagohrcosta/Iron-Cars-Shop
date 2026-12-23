@@ -351,6 +351,78 @@
   font-size: 0.88rem;
 }
 
+/* Before and after */
+
+.versus {
+  margin-top: 2.2rem;
+}
+
+.versus table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+}
+
+.versus :is(th, td) {
+  padding: 1rem 1.3rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.versus td {
+  color: var(--text-soft);
+}
+
+.versus :is(th, td):last-child {
+  border-inline: 1px solid var(--blue-bright);
+  background: rgb(11 92 230 / 0.16);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.versus thead :last-child {
+  border-top: 1px solid var(--blue-bright);
+  border-radius: 14px 14px 0 0;
+}
+
+.versus tbody tr:last-child :last-child {
+  border-bottom-color: var(--blue-bright);
+  border-radius: 0 0 14px 14px;
+}
+
+.versus td .icon {
+  display: inline;
+  margin-right: 0.4rem;
+  color: #5fe3a5;
+  stroke-width: 3;
+}
+
+@media (max-width: 760px) {
+  .versus thead {
+    display: none;
+  }
+
+  .versus tr {
+    display: grid;
+    margin-bottom: 1rem;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+
+  .versus tbody :is(th, td) {
+    padding: 0.7rem 1rem;
+    border: 0;
+    border-radius: 0 !important;
+  }
+
+  .versus td:not(:last-child) {
+    padding-top: 0;
+    text-decoration: line-through;
+    text-decoration-color: rgb(255 106 111 / 0.8);
+  }
+}
+
 /* Features and plans */
 
 .crm-features,

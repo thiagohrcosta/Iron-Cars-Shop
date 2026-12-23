@@ -4,7 +4,7 @@
 <% seller_ready = negotiation.seller.kinko_payouts? %>
 
 <div class="payment-panel">
-  <span class="payment-panel-brand">Kinko</span>
+  <span class="payment-panel-brand"><%= image_tag "kinko/logo-white.webp", alt: "Kinko", width: 849, height: 222 %></span>
 
   <% if payment&.paid? %>
     <strong>Paid with Kinko</strong>

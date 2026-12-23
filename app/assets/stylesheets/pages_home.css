@@ -717,10 +717,6 @@
   line-height: 1.65;
 }
 
-.benefits__crm {
-  margin-top: 1.75rem;
-}
-
 /* Reviews */
 
 .reviews {
@@ -1011,5 +1007,94 @@
 
   .hero__sheen {
     display: none;
+  }
+}
+
+/* Customer journey, shared by the home and the CRM page */
+
+.dealers {
+  padding: 3.6rem 0 1rem;
+  text-align: center;
+}
+
+.dealers .display {
+  margin-top: 0.9rem;
+}
+
+.journey {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin-block: 2.4rem 2rem;
+  text-align: center;
+}
+
+.journey li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+}
+
+.journey li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 21px;
+  left: calc(50% + 32px);
+  width: calc(100% - 45px);
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue), rgb(11 107 255 / 0.25));
+}
+
+.journey .benefit-card__icon {
+  margin: 0 0 0.9rem;
+}
+
+.journey li:last-child .benefit-card__icon {
+  background: linear-gradient(180deg, #e0242b, #b9151c);
+}
+
+.journey h3 {
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+
+.journey p {
+  max-width: 13rem;
+  margin-top: 0.25rem;
+  color: #d5e0f3;
+  font-size: 0.93rem;
+  line-height: 1.45;
+}
+
+@media (max-width: 960px) {
+  .journey {
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+    max-width: 420px;
+    margin-inline: auto;
+    text-align: left;
+  }
+
+  .journey li {
+    grid-template-columns: auto 1fr;
+    justify-items: start;
+    column-gap: 1.1rem;
+  }
+
+  .journey .benefit-card__icon {
+    grid-row: 1 / 3;
+    margin: 0;
+  }
+
+  .journey p {
+    max-width: none;
+  }
+
+  .journey li:not(:last-child)::before {
+    top: 46px;
+    left: 21px;
+    width: 2px;
+    height: calc(100% - 24px);
   }
 }

@@ -81,4 +81,19 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     ActiveSupport::Notifications.subscribed(counter, "sql.active_record", &block)
     count
   end
+
+  test "crm page shows how a sale is split with Kinko" do
+    get crm_path
+
+    assert_select "#kinko .kinko-flow strong", 3
+    assert_select "#kinko .kinko-flow", /\$35,500\.00.*\$3,550\.00.*\$31,950\.00/m
+  end
+
+  test "home and crm pages show the customer journey up to the Kinko payout" do
+    [ root_path, crm_path ].each do |path|
+      get path
+      assert_select ".journey li", 6
+      assert_select ".journey li:last-child", /Kinko pays/
+    end
+  end
 end

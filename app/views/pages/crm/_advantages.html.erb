@@ -1,0 +1,23 @@
+<% rows = [
+  [ "Leads", "Wait until someone is free to answer", "Answered and qualified by AI around the clock" ],
+  [ "Customer data", "Retyped from chat to spreadsheet", "Written by the conversation itself" ],
+  [ "Finding the car", "Someone searches the stock by hand", "Inventory scored in one click" ],
+  [ "Conversation", "Spread across apps and inboxes", "One thread per vehicle, with email alerts" ],
+  [ "Getting paid", "Chase the transfer, calculate the commission", "Split and paid out automatically with Kinko" ]
+] %>
+
+<section class="crm-section container" aria-labelledby="advantages-title">
+  <p class="kicker">Why it pays off</p>
+  <h2 class="display" id="advantages-title">Less admin work. <em>More cars sold.</em></h2>
+
+  <div class="versus">
+    <table>
+      <thead><tr><td></td><th scope="col">Separate tools</th><th scope="col">Iron Cars CRM</th></tr></thead>
+      <tbody>
+        <% rows.each do |topic, before, after| %>
+          <tr><th scope="row"><%= topic %></th><td><%= before %></td><td><%= icon "check" %> <%= after %></td></tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</section>

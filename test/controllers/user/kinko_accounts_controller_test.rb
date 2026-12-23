@@ -16,7 +16,7 @@ class User::KinkoAccountsControllerTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to edit_user_kinko_account_url
     follow_redirect!
-    assert_select ".kinko-settings-notice", text: /Your Kinko account was saved/
+    assert_select ".app-flash", text: /Your Kinko account was saved/
     assert_equal "0b8f8a3e-5f0c-4a52-9d53-0e3a3b1f7c11", @seller.reload.kinko_account_uuid
   end
 

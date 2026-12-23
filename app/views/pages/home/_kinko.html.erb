@@ -1,0 +1,8 @@
+<div class="kinko-strip reveal">
+  <%= image_tag "kinko/logo-white.webp", alt: "Kinko", width: 849, height: 222, loading: "lazy" %>
+  <div>
+    <h3>Sold? Get paid automatically.</h3>
+    <p>The buyer pays with Kinko and <%= 100 - Payment::PLATFORM_FEE_PERCENT %>% of the sale goes straight to the seller's Kinko account.</p>
+  </div>
+  <%= link_to crm_path(anchor: "kinko"), class: "button button--kinko" do %>See how it works <%= icon "arrow-right" %><% end %>
+</div>

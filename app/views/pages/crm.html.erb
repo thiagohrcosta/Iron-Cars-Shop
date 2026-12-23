@@ -1,11 +1,14 @@
 <% content_for :title, "Dealership CRM with AI lead capture | Iron Cars Shop" %>
-<% content_for :description, "Capture leads with an AI assistant, match them to your inventory, negotiate in real time and track every sale. Plans from #{@plans.first[:price]}." %>
+<% content_for :description, "Capture leads with an AI assistant, match them to your inventory, negotiate in real time and get paid automatically with Kinko. Plans from #{@plans.first[:price]}." %>
 <% content_for :head, preload_link_tag("montserrat-black-italic.woff2") %>
 
 <div class="home crm">
   <%= render "pages/crm/hero", plans: @plans %>
+  <%= render "pages/crm/journey" %>
   <%= render "pages/crm/funnel" %>
   <%= render "pages/crm/pipeline" %>
+  <%= render "pages/crm/kinko" %>
+  <%= render "pages/crm/advantages" %>
   <%= render "pages/crm/features" %>
   <%= render "pages/crm/pricing", plans: @plans %>
   <%= render "pages/crm/faq" %>

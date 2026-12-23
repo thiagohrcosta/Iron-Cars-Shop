@@ -1,5 +1,9 @@
 /* Shell of the signed-in area */
 
+html:has(.app-shell) {
+  color-scheme: dark;
+}
+
 .app-shell {
   display: flex;
   min-height: 100vh;

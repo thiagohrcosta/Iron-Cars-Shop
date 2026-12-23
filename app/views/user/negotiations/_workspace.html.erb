@@ -2,17 +2,16 @@
   <div class="negotiations-wrap wide">
     <header class="inbox-header-bar">
       <div>
-        <p class="eyebrow">User Area</p>
-        <h1>Messages</h1>
-        <p class="subtitle">Conversations grouped by each negotiation topic.</p>
+        <h1>Leads &amp; Offers</h1>
+        <p class="subtitle">Every conversation, offer and payment, one thread per vehicle.</p>
       </div>
     </header>
 
     <div class="messages-workspace">
-      <aside class="conversation-rail">
+      <aside class="conversation-rail" data-controller="filter">
         <div class="conversation-rail-header">
           <h2>Conversations</h2>
-          <input type="text" placeholder="Search..." disabled>
+          <input type="search" placeholder="Name or vehicle" aria-label="Search conversations" data-action="input->filter#apply">
         </div>
 
         <div class="conversation-list">
@@ -21,7 +20,7 @@
               <%= render "user/negotiations/conversation_item", negotiation: negotiation, selected_negotiation: @selected_negotiation, current_user: current_user %>
             <% end %>
           <% else %>
-            <div class="conversation-empty-list">No active topics yet.</div>
+            <div class="conversation-empty-list">No conversations yet.</div>
           <% end %>
         </div>
       </aside>

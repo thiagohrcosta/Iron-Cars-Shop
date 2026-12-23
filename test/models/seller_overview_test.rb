@@ -51,6 +51,19 @@ class SellerOverviewTest < ActiveSupport::TestCase
     assert_equal 0.0, @overview.conversion.values.last
   end
 
+  test "adds up the Kinko payouts received this month and the ones on the way" do
+    negotiation = create_accepted_negotiation
+    payment = negotiation.payments.create!(amount_cents: 3_200_000, status: :paid, paid_at: Time.current)
+    payout = payment.create_payout!(amount_cents: payment.seller_amount_cents, destination_account_uuid: negotiation.seller.kinko_account_uuid)
+    overview = SellerOverview.new(seller: negotiation.seller)
+
+    assert_equal [ 0, 2_880_000 ], [ overview.payouts_received_cents, overview.payouts_pending_cents ]
+
+    payout.update!(status: :paid, paid_at: Time.current)
+    assert_equal [ 2_880_000, 0 ], [ overview.payouts_received_cents, overview.payouts_pending_cents ]
+    assert_equal 0, @overview.payouts_received_cents
+  end
+
   private
 
   def publish(seller: @seller)

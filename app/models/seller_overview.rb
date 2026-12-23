@@ -85,6 +85,14 @@ class SellerOverview
     (goals.sum(&:progress) * 100 / goals.size).round
   end
 
+  def payouts_received_cents
+    payouts.paid.where(paid_at: month.in_time_zone.all_month).sum(:amount_cents)
+  end
+
+  def payouts_pending_cents
+    payouts.pending.sum(:amount_cents)
+  end
+
   def recent_leads
     seller.negotiations_as_seller
       .includes(:buyer, :lead, :payments, :negotiation_messages, vehicle: { car_model: :brand })
@@ -118,6 +126,10 @@ class SellerOverview
 
   def publications
     @publications ||= listings.where(published_at: period).pluck(:published_at, :id)
+  end
+
+  def payouts
+    Payout.joins(payment: :negotiation).where(negotiations: { seller_id: seller.id })
   end
 
   def listings
