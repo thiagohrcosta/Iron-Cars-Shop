@@ -1,0 +1,36 @@
+<%# locals: (lead:) %>
+<dialog class="lead-dialog" data-manual-lead-target="modal" aria-labelledby="lead-form-title">
+  <header>
+    <h2 id="lead-form-title" data-manual-lead-target="title">Create Manual Lead</h2>
+    <button type="button" class="lead-card__action" data-action="manual-lead#close">Close</button>
+  </header>
+
+  <%= form_with model: lead, url: admin_leads_path, method: :post, data: { manual_lead_target: "form", create_url: admin_leads_path } do |f| %>
+    <input type="hidden" name="_method" value="post" data-manual-lead-target="method">
+    <% if lead.errors.any? %><p class="vehicle-form__errors" role="alert"><%= lead.errors.full_messages.to_sentence %></p><% end %>
+
+    <div class="fields">
+      <div class="field"><%= f.label :name %><%= f.text_field :name, required: true, data: { manual_lead_target: "name" } %></div>
+      <div class="field"><%= f.label :email %><%= f.email_field :email, required: true, data: { manual_lead_target: "email" } %></div>
+      <div class="field"><%= f.label :phone %><%= f.telephone_field :phone, data: { manual_lead_target: "phone" } %></div>
+      <div class="field"><span class="lead-dialog__label">Source</span><strong class="lead-dialog__source" data-manual-lead-target="sourceLabel">Referral</strong></div>
+
+      <div class="field field--full">
+        <label for="lead-interest">Looking for</label>
+        <div class="lead-dialog__interest">
+          <input type="text" id="lead-interest" placeholder="Ex: brand:BMW, model:M4, city:New York"
+            data-manual-lead-target="input" data-action="input->manual-lead#updateDraft keydown->manual-lead#maybeAddTag">
+          <button type="button" class="button button--ghost button--small" data-action="manual-lead#addCurrentTag">Add</button>
+        </div>
+        <small data-manual-lead-target="preview" hidden></small>
+        <div class="lead-dialog__tags" data-manual-lead-target="tags"></div>
+        <div data-manual-lead-target="hiddenInputs"></div>
+      </div>
+    </div>
+
+    <footer>
+      <button type="button" class="button button--ghost button--small" data-action="manual-lead#close">Cancel</button>
+      <%= f.submit "Create Lead", class: "button button--primary button--small", data: { manual_lead_target: "submit" } %>
+    </footer>
+  <% end %>
+</dialog>

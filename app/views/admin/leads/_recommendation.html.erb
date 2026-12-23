@@ -1,0 +1,44 @@
+<%# locals: (recommendation:) %>
+<% lead, listing = recommendation.lead, recommendation.listing %>
+<% vehicle, seller = listing.vehicle, listing.seller %>
+<dialog class="lead-dialog" data-controller="dialog" aria-labelledby="match-title">
+  <header>
+    <div>
+      <h2 id="match-title">Confirm Suggested Match</h2>
+      <p><%= recommendation.message %></p>
+    </div>
+    <%= link_to "Close", admin_leads_path(anchor: dom_id(lead)), class: "lead-card__action" %>
+  </header>
+
+  <div class="lead-match">
+    <div>
+      <h3><%= vehicle.full_name %></h3>
+      <p><%= number_to_currency(vehicle.price_cents / 100.0, precision: 0) %> · Seller: <%= seller.full_name.presence || seller.email %></p>
+      <p><%= [ seller.address_city, seller.address_state ].compact_blank.join(", ") %></p>
+    </div>
+    <p class="lead-match__score"><strong><%= recommendation.score %></strong> Match score</p>
+  </div>
+
+  <div class="lead-match__reasons">
+    <section>
+      <h3><%= icon "check" %> What matched</h3>
+      <ul><% recommendation.matched_preferences.each do |item| %><li><%= item %></li><% end %></ul>
+    </section>
+    <section>
+      <h3><%= icon "help" %> Tradeoffs</h3>
+      <% if recommendation.tradeoffs.any? %>
+        <ul><% recommendation.tradeoffs.each do |item| %><li><%= item %></li><% end %></ul>
+      <% else %>
+        <p>None found. The score was just too low to distribute without asking you.</p>
+      <% end %>
+    </section>
+  </div>
+
+  <footer>
+    <%= link_to "Keep Unassigned", admin_leads_path(anchor: dom_id(lead)), class: "button button--ghost button--small" %>
+    <% if recommendation.strategy.to_s != "expanded" %>
+      <%= button_to "Try Broader Search", retry_distribution_admin_lead_path(lead), form: { data: { turbo: false } }, class: "button button--ghost button--small" %>
+    <% end %>
+    <%= button_to "Confirm and Distribute", confirm_distribution_admin_lead_path(lead, listing_id: listing.id), form: { data: { turbo: false } }, class: "button button--primary button--small" %>
+  </footer>
+</dialog>
